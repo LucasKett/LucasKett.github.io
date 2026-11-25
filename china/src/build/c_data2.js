@@ -1,5 +1,5 @@
 TRIP.stops.push(
-{n:15,name:"Shaxi",what:"old tea-horse caravan village in a farming valley",zh:"沙溪古镇",cc:"China",lat:26.312,lon:99.850,pid:"",q:"Shaxi ancient town Yunnan",kind:"stay",
+{n:13,name:"Shaxi",what:"old tea-horse caravan village in a farming valley",zh:"沙溪古镇",cc:"China",lat:26.312,lon:99.850,pid:"",q:"Shaxi ancient town Yunnan",kind:"stay",
  dates:"Sun 29 Nov – Tue 1 Dec",len:"2 nights",
  blurb:"A Bai village with a restored caravan-trail market square, a Ming theatre and temple, rice fields and pine hills all round. Busier than it was, but still a quiet base for a couple of days.",
  plan:[["Sun 29 Nov","Off the K691 at Kunming main station at about 06:00, fast train to Dali (about 2 h), then the bus via Jianchuan. In by mid-afternoon."],
@@ -17,7 +17,7 @@ TRIP.stops.push(
   ["warn","No dorm beds found online here. Arriving and asking around is normal."]],
  links:[]},
 
-{n:16,name:"Tiger Leaping Gorge",what:"one of the world's deepest gorges, walked on a trail high above the Jinsha River",zh:"虎跳峡",cc:"China",lat:27.205,lon:100.12,pid:"",q:"Tiger Leaping Gorge High Trail",kind:"stay",
+{n:14,name:"Tiger Leaping Gorge",what:"one of the world's deepest gorges, walked on a trail high above the Jinsha River",zh:"虎跳峡",cc:"China",lat:27.205,lon:100.12,pid:"",q:"Tiger Leaping Gorge High Trail",kind:"stay",
  dates:"Tue 1 – Thu 3 Dec",len:"2 nights",
  blurb:"The Jinsha (the upper Yangtze) cuts between the Jade Dragon and Haba snow mountains, nearly 4 km deep. The High Trail runs along the north side for about 22–25 km. A night in Lijiang first, a night halfway along the trail, and your big bag waits in Lijiang.",
  plan:[["Tue 1 Dec","Bus from Shaxi to [[Lijiang|Naxi old-town city]], about 2.5 h. Leave the big bag at the hostel until Thursday."],
@@ -36,7 +36,7 @@ TRIP.stops.push(
   ["info","Lijiang hostel not researched yet."]],
  links:[]},
 
-{n:17,name:"Kunming",what:"Yunnan's capital",zh:"昆明",cc:"China",lat:25.040,lon:102.708,pid:"",q:"Kunming Green Lake",kind:"pass",
+{n:15,name:"Kunming",what:"Yunnan's capital",zh:"昆明",cc:"China",lat:25.040,lon:102.708,pid:"",q:"Kunming Green Lake",kind:"pass",
  dates:"Sun 29 Nov · Fri 4 Dec",len:"Change here",
  blurb:"Two changes of train: off the K691 on Sunday 29th, and off the K6141 night train on Friday 4th for the border train. The night train saves a hostel night.",
  plan:[["Sun 29 Nov","Off the K691 at Kunming main station at about 06:00, fast train on to Dali."],
@@ -50,7 +50,7 @@ TRIP.stops.push(
  tips:[["info","Fallback: the C595 from Lijiang at 19:12, in 23:40 at Kunming main station, then a short night at one of these hostels."]],
  links:[]},
 
-{n:18,name:"Hekou–Lao Cai border",what:"Red River crossing between China and Vietnam",zh:"河口口岸",cc:"China ⇄ Vietnam",lat:22.506,lon:103.957,pid:"",q:"Hekou Lao Cai border gate",kind:"pass",
+{n:16,name:"Hekou–Lao Cai border",what:"Red River crossing between China and Vietnam",zh:"河口口岸",cc:"China ⇄ Vietnam",lat:22.506,lon:103.957,pid:"",q:"Hekou Lao Cai border gate",kind:"pass",
  dates:"Fri 4 · Mon 7 · Sun 20 – Mon 21 Dec",len:"Border, 3 times",
  blurb:"Walk across the bridge over the Red River. You use it three times: out to Bac Ha to reset the visa clock, back in, and out for good. One night in Hekou, at the very end.",
  plan:[["Fri 4 Dec","Exit China, a day before your 30 days end."],["Mon 7 Dec","Back into China in the morning: a new 30 days starts. Straight on to the 13:30 train."],["Sun 20 Dec","Bus in from Jinping. Last night in China."],["Mon 21 Dec","Out for good in the morning, bus to Hanoi."]],
@@ -63,7 +63,7 @@ TRIP.stops.push(
   ["info","Taxi from Hekou North station to the border about ¥14 (£1.60). In Lao Cai, buses to Bac Ha go from Pho Moi bus station, 306 Khanh Yen Street, a short taxi from the bridge."]],
  links:[]},
 
-{n:19,name:"Bac Ha",what:"Hmong highland town with a big Sunday market",zh:"",cc:"Vietnam",lat:22.5385,lon:104.2903,pid:"",q:"Bac Ha Lao Cai",kind:"stay",
+{n:17,name:"Bac Ha",what:"Hmong highland town with a big Sunday market",zh:"",cc:"Vietnam",lat:22.5385,lon:104.2903,pid:"",q:"Bac Ha Lao Cai",kind:"stay",
  dates:"Fri 4 – Mon 7 Dec",len:"3 nights",
  blurb:"The visa reset, timed for a market weekend: Can Cau on the Saturday, Bac Ha on the Sunday, when Flower Hmong come in from the hills to trade buffalo, horses and cloth.",
  plan:[["Fri 4 Dec","Bus from Lao Cai, arriving late afternoon."],
@@ -81,7 +81,7 @@ TRIP.stops.push(
   ["warn","Can Cau has no bus: a motorbike taxi or the homestay's driver there and back, est. 200,000–300,000 dong (£6–9). Not checked."]],
  links:[]},
 
-{n:20,name:"Jianshui",what:"Ming-era walled town with merchant mansions and old bridges",zh:"建水",cc:"China",lat:23.618,lon:102.827,pid:"",q:"Jianshui ancient town",kind:"stay",
+{n:18,name:"Jianshui",what:"Ming-era walled town with merchant mansions and old bridges",zh:"建水",cc:"China",lat:23.618,lon:102.827,pid:"",q:"Jianshui ancient town",kind:"stay",
  dates:"Mon 7 – Thu 10 Dec",len:"3 nights",
  blurb:"Back in China on a new 30 days. A lived-in old town with one of China's biggest Confucian temples, on the old Yunnan–Vietnam railway.",
  plan:[["Mon 7 Dec","Early bus from Bac Ha and over the bridge, then train C560 from Hekou North, 13:30 → 16:00."],
@@ -97,7 +97,7 @@ TRIP.stops.push(
  tips:[],
  links:[]},
 
-{n:21,name:"Yuanyang terraces",what:"Hani rice terraces, flooded and mirror-like in winter",zh:"元阳梯田 普高老寨",cc:"China",lat:23.08,lon:102.78,pid:"",q:"Pugaolao Yuanyang rice terraces",kind:"stay",
+{n:19,name:"Yuanyang terraces",what:"Hani rice terraces, flooded and mirror-like in winter",zh:"元阳梯田 普高老寨",cc:"China",lat:23.08,lon:102.78,pid:"",q:"Pugaolao Yuanyang rice terraces",kind:"stay",
  dates:"Thu 10 – Thu 17 Dec",len:"7 nights",
  blurb:"The second long stay. December is the season: the terraces are flooded and catch the sunrise. Base in Pugaolao village, walking distance from the Duoyishu viewpoint, and walk village to village.",
  plan:[["Thu 10 Dec","Bus to Xinjie (about every 30 min, 3 h), then a minivan to Pugaolao."],
@@ -116,7 +116,7 @@ TRIP.stops.push(
   ["info","Shared vans between villages and viewpoints about ¥10–20 (£1–2) a person; a car for the day about ¥300 (£34) split four ways."]],
  links:[]},
 
-{n:22,name:"Jinping",what:"border county of Red-headed Yao, Sha Yao and Dai villages and markets",zh:"金平",cc:"China",lat:22.78,lon:103.23,pid:"",q:"Jinping county Yunnan Yao",kind:"stay",
+{n:20,name:"Jinping",what:"border county of Red-headed Yao, Sha Yao and Dai villages and markets",zh:"金平",cc:"China",lat:22.78,lon:103.23,pid:"",q:"Jinping county Yunnan Yao",kind:"stay",
  dates:"Thu 17 – Sun 20 Dec",len:"3 nights",
  blurb:"Hardly any foreign visitors. Yao women in red headdresses and silver come in to markets that run on the 12-day animal calendar, and one on the Vietnam border runs on Saturdays.",
  plan:[["Thu 17 Dec","Bus from Yuanyang (not checked: via Nansha, est. 3–4 h)."],
@@ -133,7 +133,7 @@ TRIP.stops.push(
   ["info","If no bed turns up, stay on in Yuanyang and go straight to Hekou on Sun 20 Dec."]],
  links:[]},
 
-{n:23,name:"Hanoi",what:"Vietnam's capital, your Christmas base",zh:"",cc:"Vietnam",lat:21.0285,lon:105.8542,pid:"",q:"Hanoi Old Quarter",kind:"stay",
+{n:21,name:"Hanoi",what:"Vietnam's capital, your Christmas base",zh:"",cc:"Vietnam",lat:21.0285,lon:105.8542,pid:"",q:"Hanoi Old Quarter",kind:"stay",
  dates:"From Mon 21 Dec",len:"Christmas",
  blurb:"End of the China leg. Arrive in the afternoon by bus from Lao Cai.",
  plan:[["Mon 21 Dec","Bus from Lao Cai, about 4.5–5.5 h."]],
