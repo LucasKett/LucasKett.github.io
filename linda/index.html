@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Linda's Daily Twelve</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="Linda's daily routine for strong bones, steady balance and easy movement.">
+<meta name="theme-color" content="#0e6b5b">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Daily Twelve">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fraunces:opsz,wght@9..144,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* layout idea: one calm column, big tap targets, today's session first */
+  --bg:#f1f5f2; --surface:#ffffff; --ink:#142e29; --muted:#4f645d; --line:#d3dfd8;
+  --brand:#0e6b5b; --brand-ink:#ffffff; --soft:#e2eee8; --accent:#c9741a; --accent-soft:#fbeedd;
+  --fig:#0e6b5b; --figfar:#8fb8ae; --prop:#6b7f78; --mat:#cfe3db; --step:#9bb3aa; --focus:#1456d6;
+  --display:"Fraunces",Georgia,"Times New Roman",serif; --body:"Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0e1a17; --surface:#16251f; --ink:#e7f2ed; --muted:#9fb5ac; --line:#29403a;
+  --brand:#52c4aa; --brand-ink:#06201a; --soft:#1c2f29; --accent:#f0a45a; --accent-soft:#33261a;
+  --fig:#6fd3ba; --figfar:#3d6a5e; --prop:#8fa59d; --mat:#233b34; --step:#46605a; --focus:#8ab4ff; color-scheme:dark;}}
+:root[data-theme="dark"]{
+  --bg:#0e1a17; --surface:#16251f; --ink:#e7f2ed; --muted:#9fb5ac; --line:#29403a;
+  --brand:#52c4aa; --brand-ink:#06201a; --soft:#1c2f29; --accent:#f0a45a; --accent-soft:#33261a;
+  --fig:#6fd3ba; --figfar:#3d6a5e; --prop:#8fa59d; --mat:#233b34; --step:#46605a; --focus:#8ab4ff; color-scheme:dark;}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 18px/1.55 var(--body);padding-bottom:24px}
+.wrap{max-width:720px;margin:0 auto;padding:0 18px}
+h1,h2,h3{font-family:var(--display);font-weight:600;line-height:1.15;margin:0;text-wrap:balance}
+p{margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:6px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* header */
+.top{padding:28px 0 16px;display:grid;gap:18px}
+.top .kicker{margin-bottom:6px;color:var(--accent)}
+.top h1{font-size:clamp(2.1rem,8vw,3rem);letter-spacing:-.01em}
+.lede{color:var(--muted);max-width:34em;margin-top:8px}
+.weekbar{display:none;align-items:center;justify-content:space-between;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:8px}
+.js .weekbar{display:flex}
+.weekbar button{appearance:none;border:0;background:var(--soft);color:var(--ink);width:48px;height:48px;border-radius:12px;font:700 26px/1 var(--body);cursor:pointer}
+.weekbar button:disabled{opacity:.35;cursor:default}
+.wkmid{text-align:center}
+.wkmid strong{display:block;font-family:var(--display);font-size:1.25rem}
+.wkmid span{color:var(--muted);font-size:.95rem}
+.overall{display:none;color:var(--muted);font-size:.95rem;text-align:center}
+.js .overall{display:block}
+
+/* day tabs */
+.days{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0;display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.day{display:flex;flex-direction:column;align-items:center;gap:2px;padding:9px 2px 8px;border-radius:14px;background:var(--surface);border:1.5px solid var(--line);text-decoration:none;min-height:60px;position:relative}
+.dn{font-weight:700;font-size:.98rem}
+.dl{display:none;font-size:.78rem;color:var(--muted)}
+.dd{width:14px;height:14px;border-radius:50%;border:2px solid var(--line);margin-top:3px;display:grid;place-items:center}
+.day.done .dd{background:var(--brand);border-color:var(--brand)}
+.day.done .dd::after{content:"";width:4px;height:7px;border:solid var(--brand-ink);border-width:0 2px 2px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.day.today .dn::after{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--accent);margin-left:3px;vertical-align:middle}
+.day[aria-current="true"]{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
+.day[aria-current="true"] .dl{color:var(--brand-ink)}
+.day[aria-current="true"] .dd{border-color:var(--brand-ink)}
+.day.done[aria-current="true"] .dd{background:var(--brand-ink)}
+.day.done[aria-current="true"] .dd::after{border-color:var(--brand)}
+@media(min-width:560px){.dl{display:block}.day{padding-top:11px}}
+
+/* sessions */
+.js .session{display:none}
+.js .session.active{display:block}
+.session{margin-top:14px}
+.shead{display:flex;gap:16px;align-items:flex-start;justify-content:space-between;padding:6px 0 14px}
+.kicker{font-size:.88rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.shead h2{font-size:clamp(1.8rem,6.5vw,2.3rem);margin:6px 0 8px}
+.why{color:var(--muted);max-width:30em}
+.ring{display:none;position:relative;width:64px;height:64px;flex:none}
+.js .ring{display:block}
+.ring svg{width:64px;height:64px;transform:rotate(-90deg)}
+.rbg,.rfg{fill:none;stroke-width:5}
+.rbg{stroke:var(--line)}
+.rfg{stroke:var(--brand);stroke-linecap:round;stroke-dasharray:0 100;transition:stroke-dasharray .4s}
+.rt{position:absolute;inset:0;display:grid;place-items:center;font-weight:700;font-size:.95rem}
+.exlist{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.ex{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:16px}
+.ex.is-done{border-color:var(--brand)}
+.exhead{display:flex;gap:14px;align-items:center}
+.tick{position:relative;flex:none;width:52px;height:52px;display:block;cursor:pointer}
+.js .tick{display:block}
+.tick input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer}
+.box{position:absolute;inset:0;border-radius:50%;border:3px solid var(--brand);background:var(--surface);display:grid;place-items:center;transition:background .15s}
+.tick input:checked + .box{background:var(--brand)}
+.tick input:checked + .box::after{content:"";width:12px;height:22px;border:solid var(--brand-ink);border-width:0 4px 4px 0;transform:rotate(45deg) translate(-2px,-3px)}
+.tick input:focus-visible + .box{outline:3px solid var(--focus);outline-offset:3px}
+.exname h3{font-size:1.4rem}
+.dose{margin-top:4px;font-weight:700;color:var(--accent);font-size:1.15rem}
+.frames{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.frames figure{margin:0;background:var(--soft);border-radius:14px;padding:8px 6px 10px;min-width:0}
+.frames svg{display:block;width:100%;height:auto}
+.frames figcaption{font-size:.9rem;line-height:1.35;color:var(--muted);padding:6px 6px 0}
+.frames figcaption b{display:inline-grid;place-items:center;width:1.35em;height:1.35em;border-radius:50%;background:var(--brand);color:var(--brand-ink);font-size:.8em;margin-right:.4em}
+.how{margin:0 0 12px;padding-left:1.25em}
+.how li{margin:4px 0}
+.tip{background:var(--accent-soft);border-radius:12px;padding:10px 14px;font-size:.98rem}
+.tip b{color:var(--accent);margin-right:.35em;text-transform:uppercase;letter-spacing:.05em;font-size:.8em}
+.prog{margin-top:12px}
+.prog summary{cursor:pointer;color:var(--muted);font-weight:700;font-size:.95rem;padding:6px 0}
+.pcs{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pc{display:flex;flex-direction:column;background:var(--soft);border-radius:10px;padding:8px 10px;border:2px solid transparent}
+.pw{font-size:.8rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;font-weight:700}
+.pd{font-weight:700}
+body[data-phase="1"] .pc[data-p="1"],body[data-phase="2"] .pc[data-p="2"],body[data-phase="3"] .pc[data-p="3"],body[data-phase="4"] .pc[data-p="4"]{border-color:var(--brand);background:var(--surface)}
+.banner{margin-top:16px;padding:16px 18px;border-radius:16px;background:var(--brand);color:var(--brand-ink);font-family:var(--display);font-size:1.25rem;text-align:center}
+.banner[hidden]{display:none}
+
+/* figure paint */
+.floor{stroke:var(--line);stroke-width:3;stroke-linecap:round}
+.limb{fill:none;stroke:var(--fig);stroke-width:7;stroke-linecap:round;stroke-linejoin:round}
+.limb.far{stroke:var(--figfar)}
+.torso{fill:none;stroke:var(--fig);stroke-width:10;stroke-linecap:round}
+.head{fill:var(--fig)}
+.prop{fill:none;stroke:var(--prop);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.wallx{stroke:var(--prop);stroke-width:4;stroke-linecap:round}
+.mat{fill:var(--mat)}
+.step{fill:var(--step)}
+.db{fill:var(--accent)}
+.band{fill:none;stroke:var(--accent);stroke-width:3;stroke-linecap:round}
+
+/* plan + notes */
+.block{margin-top:44px}
+.block h2{font-size:1.7rem;margin-bottom:6px}
+.block > p{color:var(--muted);max-width:34em}
+.phasegrid{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:10px}
+.pcard{background:var(--surface);border:2px solid var(--line);border-radius:16px;padding:14px 16px}
+.pcard h3{font-size:1.25rem;margin:2px 0 4px}
+.pcard p:last-child{color:var(--muted)}
+body[data-phase="1"] .pcard[data-p="1"],body[data-phase="2"] .pcard[data-p="2"],body[data-phase="3"] .pcard[data-p="3"],body[data-phase="4"] .pcard[data-p="4"]{border-color:var(--brand)}
+.kit{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:14px 0 0;padding:0}
+.kit li{background:var(--soft);border-radius:999px;padding:7px 14px;font-size:.98rem}
+.care{margin-top:16px;border-left:5px solid var(--accent);background:var(--surface);border-radius:0 14px 14px 0;padding:14px 16px}
+.care p+p{margin-top:8px}
+.print-note{margin-top:18px;font-size:.92rem;color:var(--muted)}
+footer{margin-top:36px;color:var(--muted);font-size:.9rem}
+
+/* rest timer */
+.timer{display:none;position:fixed;left:0;right:0;bottom:0;z-index:9;padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px));background:var(--surface);border-top:1px solid var(--line)}
+.js .timer{display:block}
+.timer .in{max-width:720px;margin:0 auto;display:flex;align-items:center;gap:8px}
+.timer .lbl{font-weight:700;margin-right:auto;min-width:0}
+@media(max-width:520px){.timer .lbl small{display:none!important}}
+.timer .lbl small{display:block;color:var(--muted);font-weight:400;font-size:.82rem}
+.timer button{appearance:none;border:0;border-radius:12px;min-height:46px;padding:0 12px;flex:none;font:700 1rem var(--body);background:var(--soft);color:var(--ink);cursor:pointer}
+.timer button.stop{background:transparent;color:var(--muted)}
+.timer .count{font:600 1.7rem var(--display);min-width:3.2ch;text-align:center;font-variant-numeric:tabular-nums}
+.timer.run{background:var(--brand);color:var(--brand-ink);border-top-color:var(--brand)}
+.timer.run .lbl small{color:var(--brand-ink)}
+.timer.run button{background:rgba(255,255,255,.2);color:var(--brand-ink)}
+.timer.fin{background:var(--accent);color:#fff}
+body.hastimer{padding-bottom:90px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* print: whole week on paper */
+@media print{
+  :root,:root[data-theme="dark"]{--bg:#fff;--surface:#fff;--ink:#111;--muted:#444;--line:#bbb;--brand:#0e6b5b;--brand-ink:#fff;--soft:#eef4f1;--accent:#a85a0c;--accent-soft:#f6ece0;--fig:#0e6b5b;--figfar:#8fb8ae;--prop:#666;--mat:#cfe3db;--step:#9bb3aa}
+  body{font-size:12pt;background:#fff}
+  .days,.weekbar,.overall,.timer,.ring,.print-note,.prog summary{display:none!important}
+  .js .session,.session{display:block!important;break-before:page}
+  .session:first-of-type{break-before:auto}
+  .ex{break-inside:avoid;border-radius:8px;padding:10px}
+  .frames{grid-template-columns:1fr 1fr}
+  .frames svg{max-height:120px}
+  .prog{display:block}.prog:not([open]) .pcs{display:grid}
+  .banner{display:none!important}
+  .tick{width:26px;height:26px}.box{border-width:2px}
+  .block{break-before:page}
+}
+</style>
+</head>
+<body data-phase="1">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><symbol id="sit_to_stand-0" viewBox="0 0 240 160"><line class="floor" x1="6" y1="151" x2="234" y2="151"/><g class="prop"><path d="M78 68 V120 H130"/><path d="M82 120 V150 M127 120 V150"/></g><path class="limb far" d="M108 113 L137.7 117.1 L140 146 L151 146"/><path class="torso" d="M108 113 Q113 93.5 118 74"/><path class="limb" d="M108 113 L137.7 117.2 L134 146 L145 146"/><path class="limb" d="M118 74 L132.5 90.5 L152 86"/><circle class="head" cx="121" cy="62.4" r="8.5"/></symbol><symbol id="sit_to_stand-1" viewBox="0 0 240 160"><line class="floor" x1="6" y1="151" x2="234" y2="151"/><g class="prop"><path d="M78 68 V120 H130"/><path d="M82 120 V150 M127 120 V150"/></g><path class="limb far" d="M134 87 L138.1 116.7 L141 145.6 L152 145.6"/><path class="torso" d="M134 87 Q136 67 138 47"/><path class="limb" d="M134 87 L135.6 117 L136 146 L147 146"/><path class="limb" d="M138 47 L152.1 63.9 L172 62"/><circle class="head" cx="139.2" cy="35.1" r="8.5"/></symbol><symbol id="glute_bridge-0" viewBox="0 0 240 160"><line class="floor" x1="6" y1="151" x2="234" y2="151"/><rect class="mat" x="34" y="148" width="172" height="6" rx="3"/><path class="limb far" d="M120 141.5 L137.3 117 L152 142 L163 142"/><path class="limb far" d="M80 141.5 L102 141.6 L122 142.5"/><path class="torso" d="M120 141.5 Q100 141.5 80 141.5"/><path class="limb" d="M120 141.5 L134.6 115.3 L146 142 L157 142"/><circle class="head" cx="68" cy="141" r="8.5"/></symbol><symbol id="glute_bridge-1" viewBox="0 0 240 160"><line class="floor" x1="6" y1="151" x2="234" y2="151"/><rect class="mat" x="34" y="148" width="172" height="6" rx="3"/><path class="limb far" d="M122 116 L151.9 117.8 L136 142 L147 142"/><path class="limb far" d="M88 141.5 L107.5 131.2 L124 142.5"/><path class="torso" d="M122 116 Q105 128.8 88 141.5"/><path class="limb" d="M122 116 L151.3 122.3 L130 142 L141 142"/><circle class="head" cx="76" cy="140" r="8.5"/></symbol><symbol id="calf_raise-0" viewBox="0 0 240 160"><line class="floor" x1="6" y1="151" x2="234" y2="151"/><line class="wallx" x1="140" y1="14" x2="140" y2="150"/><path class="limb far" d="M100 87 L103.1 116.8 L105 145.8 L116 145.8"/><path class="torso" d="M100 87 Q100 67 100 47"/><path class="limb" d="M100 87 L100.5 117 L100 146 L111 146"/><path class="limb" d="M100 47 L116.5 61.6 L136 66"/><circle class="head" cx="100" cy="35" r="8.5"/></symbol><symbol id="calf_raise-1" viewBox="0 0 240 160"><line class="floor" x1="6" y1="151" x2="234" y2="151"/><line class="wallx" x1="140" y1="14" x2="140" y2="150"/><path class="limb far" d="M100 79 L103.1 108.8 L105 137.8 L111.3 146.8"/><path class="torso" d="M100 79 Q100 59 100 39"/><path class="limb" d="M100 79 L100.5 109 L100 138 L106.3 147"/><path class="limb" d="M100 39 L117.6 52.2 L136 60"/><circle class="head" cx="100" cy="27" r="8.5"/></symbol><symbol id="heel_drop-0" viewBox="0 0 240 160"><line class="floor" x1="6" y1="151" x2="234" y2="151"/><path class="limb far" d="M100 87 L103.1 116.8 L105 145.8 L116 145.8"/><path class="torso" d="M100 87 Q100 67 100 47"/><path class="limb" d="M100 87 L100.5 117 L100 146 L111 146"/><path class="limb" d="M100 47 L96.6 68.7 L102 88"/><circle class="head" cx="100" cy="35" r="8.5"/></symbol><symbol id="heel_drop-1" viewBox="0 0 240 160"><line class="floor" x1="6" y1="151" x2="234" y2="151"/><path class="limb far" d="M100 79 L103.1 108.8 L105 137.8 L111.3 146.8"/><path class="torso" d="M100 79 Q100 59 100 39"/><path class="limb" d="M100 79 L100.5 109 L100 138 L106.3 147"/><path class="limb" d="M100 39 L96.6 60.7 L102 80"/><circle class="head" cx="100" cy="27" r="8.5"/></symbol><symbol id="split_squat-0" viewBox="0 0 240 160"><line class="floor" x1="6" y1="151" x2="234" y2="151"/><path class="limb far" d="M101 92 L100.2 122 L76 138 L82.3 147"/><path class="torso" d="M101 92 Q101 72 101 52"/><path class="limb" d="M101 92 L114.5 118.8 L126.6 145.2 L137.6 145.2"/><path class="limb" d="M101 52 L93.5 72.7 L110 84"/><circle class="head" cx="101" cy="40" r="8.5"/></symbol><symbol id="split_squat-1" viewBox="0 0 240 160"><line class="floor" x1="6" y1="151" x2="234" y2="151"/><path class="limb far" d="M101 112 L104.8 141.8 L76 138 L82.3 147"/><path class="torso" d="M101 112 Q101 92 101 72"/><path class="limb" d="M101 112 L130.5 117.2 L127 146 L138 146"/><path class="limb" d="M101 72 L93.5 92.7 L110 104"/><circle class="head" cx="101" cy="60" r="8.5"/></symbol><symbol id="cat_cow-0" viewBox="0 0 240 160"><line class="floor" x1="6" y1="151" x2="234" y2="151"/><rect class="mat" x="34" y="148" width="172" height="6" rx="3"/><path class="limb far" d="M100 114 L104.9 143.6 L76 146 L65 146"/><path class="torso" d="M100 114 Q121.1 96.1 146 108"/><path class="limb" d="M100 114 L98.9 144 L70 146 L59 146"/><path class="limb" d="M146 108 L138.7 128.8 L148 146.5"/><circle class="head" cx="154" cy="120" r="8.5"/></symbol><symbol id="cat_cow-1" viewBox="0 0 240 160"><line class="floor" x1="6" y1="151" x2="234" y2="151"/><rect class="mat" x="34" y="148" width="172" height="6" rx="3"/><path class="limb far" d="M100 114 L104.9 143.6 L76 146 L65 146"/><path class="torso" d="M100 114 Q125.8 121.7 146 104"/><path class="limb" d="M100 114 L98.9 144 L70 146 L59 146"/><path class="limb" d="M146 104 L146.6 126 L148 145.9"/><circle class="head" cx="157" cy="96" r="8.5"/></symbol><symbol id="hip_flexor-0" viewBox="0 0 240 160"><line class="floor" x1="6" y1="151" x2="234" y2="151"/><rect class="mat" x="60" y="148" width="60" height="6" rx="3"/><path class="limb far" d="M98 114 L96.9 144 L68 146 L57 146"/><path class="torso" d="M98 114 Q98.5 94 99 74"/><path class="limb" d="M98 114 L127.8 117.1 L130 146 L141 146"/><path class="limb" d="M99 74 L90.7 94.4 L107 106"/><circle class="head" cx="99.3" cy="62" r="8.5"/></symbol><symbol id="hip_flexor-1" viewBox="0 0 240 160"><line class="floor" x1="6" y1="151" x2="234" y2="151"/><rect class="mat" x="60" y="148" width="60" height="6" rx="3"/><path class="limb far" d="M110 119 L97 146 L68 146 L57 146"/><path class="torso" d="M110 119 Q110.5 99 111 79"/><path class="limb" d="M110 119 L140 118.8 L130 146 L141 146"/><path class="limb" d="M111 79 L102.7 99.4 L119 111"/><circle class="head" cx="111.3" cy="67" r="8.5"/></symbol><symbol id="side_bend-0" viewBox="0 0 240 160"><line class="floor" x1="6" y1="151" x2="234" y2="151"/><path class="torso" d="M120 87 Q120 67 120 47"/><path class="limb" d="M120 87 L115.5 116.7 L110.1 145.2 L99.1 145.2"/><path class="limb" d="M120 87 L125.5 116.5 L129.9 145.2 L140.9 145.2"/><path class="limb" d="M120 47 L117.5 25.1 L116 5.2"/><path class="limb" d="M120 47 L121.6 25.1 L124 5.2"/><circle class="head" cx="120" cy="35" r="8.5"/></symbol><symbol id="side_bend-1" viewBox="0 0 240 160"><line class="floor" x1="6" y1="151" x2="234" y2="151"/><path class="limb far" d="M129 49 L137.6 28.7 L153 16"/><path class="torso" d="M120 87 Q117.7 66.4 129 49"/><path class="limb" d="M120 87 L115.5 116.7 L110.1 145.2 L99.1 145.2"/><path class="limb" d="M120 87 L125.5 116.5 L129.9 145.2 L140.9 145.2"/><path class="limb" d="M129 49 L131.9 27.2 L146 13"/><circle class="head" cx="135" cy="38" r="8.5"/></symbol><symbol id="childs_pose-0" viewBox="0 0 240 160"><line class="floor" x1="6" y1="151" x2="234" y2="151"/><rect class="mat" x="34" y="148" width="172" height="6" rx="3"/><path class="limb far" d="M100 114 L104.9 143.6 L76 146 L65 146"/><path class="torso" d="M100 114 Q123 110.5 146 107"/><path class="limb" d="M100 114 L98.9 144 L70 146 L59 146"/><path class="limb" d="M146 107 L140 128.2 L148 146.5"/><circle class="head" cx="156" cy="117" r="8.5"/></symbol><symbol id="childs_pose-1" viewBox="0 0 240 160"><line class="floor" x1="6" y1="151" x2="234" y2="151"/><rect class="mat" x="34" y="148" width="172" height="6" rx="3"/><path class="limb far" d="M90 127 L110.9 148.5 L82 146 L71 146"/><path class="torso" d="M90 127 Q111.8 133 132 123"/><path class="limb" d="M90 127 L106.3 152.2 L78 146 L67 146"/><path class="limb" d="M132 123 L151.4 133.3 L168.6 143.5"/><circle class="head" cx="143" cy="132" r="8.5"/></symbol><symbol id="hamstring-0" viewBox="0 0 240 160"><line class="floor" x1="6" y1="151" x2="234" y2="151"/><g class="prop"><path d="M66 68 V120 H122"/><path d="M70 120 V150 M119 120 V150"/></g><path class="limb far" d="M96 114 L125.8 117.1 L124 146 L135 146"/><path class="torso" d="M96 114 Q96.5 94 97 74"/><path class="limb" d="M96 114 L122.9 127.3 L148.4 141.1 L152.2 130.7"/><path class="limb" d="M97 74 L100.3 95.7 L112 112"/><circle class="head" cx="97.3" cy="62" r="8.5"/></symbol><symbol id="hamstring-1" viewBox="0 0 240 160"><line class="floor" x1="6" y1="151" x2="234" y2="151"/><g class="prop"><path d="M66 68 V120 H122"/><path d="M70 120 V150 M119 120 V150"/></g><path class="limb far" d="M96 114 L125.8 117.1 L124 146 L135 146"/><path class="torso" d="M96 114 Q112 102 128 90"/><path class="limb" d="M96 114 L122.9 127.3 L148.4 141.1 L152.2 130.7"/><path class="limb" d="M128 90 L137.1 110 L144.5 128.6"/><circle class="head" cx="140" cy="97" r="8.5"/></symbol><symbol id="wall_pushup-0" viewBox="0 0 240 160"><line class="floor" x1="6" y1="151" x2="234" y2="151"/><line class="wallx" x1="160" y1="14" x2="160" y2="150"/><path class="limb far" d="M97 96 L92.7 125.7 L72 146 L83 146"/><path class="torso" d="M97 96 Q107.5 79 118 62"/><path class="limb" d="M97 96 L83.1 122.6 L66 146 L77 146"/><path class="limb" d="M118 62 L136.4 74 L156 70"/><circle class="head" cx="124.3" cy="51.8" r="8.5"/></symbol><symbol id="wall_pushup-1" viewBox="0 0 240 160"><line class="floor" x1="6" y1="151" x2="234" y2="151"/><line class="wallx" x1="160" y1="14" x2="160" y2="150"/><path class="limb far" d="M110 105 L97.6 132.3 L72 146 L83 146"/><path class="torso" d="M110 105 Q124 92 138 79"/><path class="limb" d="M110 105 L88.4 125.8 L66.8 145.2 L77.8 145.2"/><path class="limb" d="M138 79 L157.1 90 L156 70"/><circle class="head" cx="146.8" cy="70.8" r="8.5"/></symbol><symbol id="band_row-0" viewBox="0 0 240 160"><line class="floor" x1="6" y1="151" x2="234" y2="151"/><path class="limb far" d="M86 141 L116 142.3 L144.9 144.7 L155.9 144.7"/><path class="torso" d="M86 141 Q86 121 86 101"/><path class="limb" d="M86 141 L116 142.3 L144.9 144.7 L155.9 144.7"/><path class="limb" d="M86 101 L106.6 108.8 L125.5 115.1"/><circle class="head" cx="86" cy="89" r="8.5"/><path class="band" d="M128 116 L150 143"/><circle class="db" cx="150" cy="143" r="4"/></symbol><symbol id="band_row-1" viewBox="0 0 240 160"><line class="floor" x1="6" y1="151" x2="234" y2="151"/><path class="limb far" d="M86 141 L116 142.3 L144.9 144.7 L155.9 144.7"/><path class="torso" d="M86 141 Q84.5 121 83 101"/><path class="limb" d="M86 141 L116 142.3 L144.9 144.7 L155.9 144.7"/><path class="limb" d="M83 101 L78.5 122.5 L98 118"/><circle class="head" cx="82.1" cy="89" r="8.5"/><path class="band" d="M98 118 L150 143"/><circle class="db" cx="150" cy="143" r="4"/></symbol><symbol id="shoulder_press-0" viewBox="0 0 240 160"><line class="floor" x1="6" y1="151" x2="234" y2="151"/><path class="limb far" d="M110 87 L113.1 116.8 L115 145.8 L126 145.8"/><path class="torso" d="M110 87 Q110 67 110 47"/><path class="limb" d="M110 87 L110.5 117 L110 146 L121 146"/><path class="limb" d="M110 47 L124.6 63.5 L120 44"/><circle class="head" cx="110" cy="35" r="8.5"/><circle class="db" cx="120" cy="44" r="6.5"/></symbol><symbol id="shoulder_press-1" viewBox="0 0 240 160"><line class="floor" x1="6" y1="151" x2="234" y2="151"/><path class="limb far" d="M110 87 L113.1 116.8 L115 145.8 L126 145.8"/><path class="torso" d="M110 87 Q110 67 110 47"/><path class="limb" d="M110 87 L110.5 117 L110 146 L121 146"/><path class="limb" d="M110 47 L104.6 25.7 L114 8"/><circle class="head" cx="110" cy="35" r="8.5"/><circle class="db" cx="114" cy="8" r="6.5"/></symbol><symbol id="bicep_curl-0" viewBox="0 0 240 160"><line class="floor" x1="6" y1="151" x2="234" y2="151"/><path class="limb far" d="M110 87 L113.1 116.8 L115 145.8 L126 145.8"/><path class="torso" d="M110 87 Q110 67 110 47"/><path class="limb" d="M110 87 L110.5 117 L110 146 L121 146"/><path class="limb" d="M110 47 L110.6 69 L112 88.9"/><circle class="head" cx="110" cy="35" r="8.5"/><circle class="db" cx="112" cy="88.9" r="6.5"/></symbol><symbol id="bicep_curl-1" viewBox="0 0 240 160"><line class="floor" x1="6" y1="151" x2="234" y2="151"/><path class="limb far" d="M110 87 L113.1 116.8 L115 145.8 L126 145.8"/><path class="torso" d="M110 87 Q110 67 110 47"/><path class="limb" d="M110 87 L110.5 117 L110 146 L121 146"/><path class="limb" d="M110 47 L114.7 68.5 L126 52"/><circle class="head" cx="110" cy="35" r="8.5"/><circle class="db" cx="126" cy="52" r="6.5"/></symbol><symbol id="single_leg-0" viewBox="0 0 240 160"><line class="floor" x1="6" y1="151" x2="234" y2="151"/><path class="limb far" d="M110 87 L113.1 116.8 L115 145.8 L126 145.8"/><path class="torso" d="M110 87 Q110 67 110 47"/><path class="limb" d="M110 87 L110.5 117 L110 146 L121 146"/><path class="limb" d="M110 47 L126 62.1 L146 62"/><circle class="head" cx="110" cy="35" r="8.5"/></symbol><symbol id="single_leg-1" viewBox="0 0 240 160"><line class="floor" x1="6" y1="151" x2="234" y2="151"/><path class="limb far" d="M110 87 L140 85.3 L136 114 L145.5 119.5"/><path class="torso" d="M110 87 Q110 67 110 47"/><path class="limb" d="M110 87 L110.5 117 L110 146 L121 146"/><path class="limb" d="M110 47 L126 62.1 L146 62"/><circle class="head" cx="110" cy="35" r="8.5"/></symbol><symbol id="bird_dog-0" viewBox="0 0 240 160"><line class="floor" x1="6" y1="151" x2="234" y2="151"/><rect class="mat" x="34" y="148" width="172" height="6" rx="3"/><path class="limb far" d="M100 114 L104.9 143.6 L76 146 L65 146"/><path class="torso" d="M100 114 Q123 110 146 106"/><path class="limb" d="M100 114 L98.9 144 L70 146 L59 146"/><path class="limb" d="M146 106 L141.6 127.6 L148 146.5"/><circle class="head" cx="158" cy="104" r="8.5"/></symbol><symbol id="bird_dog-1" viewBox="0 0 240 160"><line class="floor" x1="6" y1="151" x2="234" y2="151"/><rect class="mat" x="34" y="148" width="172" height="6" rx="3"/><path class="limb far" d="M100 114 L70 112.5 L41 112 L30 112"/><path class="limb far" d="M146 106 L141.6 127.6 L148 146.5"/><path class="torso" d="M100 114 Q123 110 146 106"/><path class="limb" d="M100 114 L98.9 144 L70 146 L59 146"/><path class="limb" d="M146 106 L168 104.5 L187.9 104.1"/><circle class="head" cx="158" cy="104" r="8.5"/></symbol><symbol id="dead_bug-0" viewBox="0 0 240 160"><line class="floor" x1="6" y1="151" x2="234" y2="151"/><rect class="mat" x="34" y="148" width="172" height="6" rx="3"/><path class="limb far" d="M120 141.5 L123.3 111.7 L152 116 L163 116"/><path class="limb far" d="M80 141.5 L72.9 120.7 L84 104"/><path class="torso" d="M120 141.5 Q100 141.5 80 141.5"/><path class="limb" d="M120 141.5 L120.4 111.5 L149 116 L160 116"/><path class="limb" d="M80 141.5 L89.4 121.6 L80 104"/><circle class="head" cx="68" cy="141" r="8.5"/></symbol><symbol id="dead_bug-1" viewBox="0 0 240 160"><line class="floor" x1="6" y1="151" x2="234" y2="151"/><rect class="mat" x="34" y="148" width="172" height="6" rx="3"/><path class="limb far" d="M120 141.5 L120.4 111.5 L149 116 L160 116"/><path class="limb far" d="M80 141.5 L89.4 121.6 L80 104"/><path class="torso" d="M120 141.5 Q100 141.5 80 141.5"/><path class="limb" d="M120 141.5 L147.4 129.3 L176 134 L187 134"/><path class="limb" d="M80 141.5 L58 141.3 L38 142"/><circle class="head" cx="68" cy="141" r="8.5"/></symbol><symbol id="goblet_squat-0" viewBox="0 0 240 160"><line class="floor" x1="6" y1="151" x2="234" y2="151"/><g class="prop"><path d="M50 68 V120 H100"/><path d="M54 120 V150 M97 120 V150"/></g><path class="limb far" d="M124 87 L127.1 116.8 L129 145.8 L140 145.8"/><path class="torso" d="M124 87 Q124 67 124 47"/><path class="limb" d="M124 87 L124.5 117 L124 146 L135 146"/><path class="limb" d="M124 47 L112.9 66 L132 60"/><circle class="head" cx="124" cy="35" r="8.5"/><circle class="db" cx="132" cy="60" r="6.5"/></symbol><symbol id="goblet_squat-1" viewBox="0 0 240 160"><line class="floor" x1="6" y1="151" x2="234" y2="151"/><g class="prop"><path d="M50 68 V120 H100"/><path d="M54 120 V150 M97 120 V150"/></g><path class="limb far" d="M94 112 L123.5 117.3 L128 146 L139 146"/><path class="torso" d="M94 112 Q104 93 114 74"/><path class="limb" d="M94 112 L123.6 117 L122 146 L133 146"/><path class="limb" d="M114 74 L109.7 95.6 L126 84"/><circle class="head" cx="119.6" cy="63.4" r="8.5"/><circle class="db" cx="126" cy="84" r="6.5"/></symbol><symbol id="db_row-0" viewBox="0 0 240 160"><line class="floor" x1="6" y1="151" x2="234" y2="151"/><g class="prop"><path d="M150 70 V118 H196"/><path d="M154 118 V150 M193 118 V150"/></g><path class="limb far" d="M90 100 L114.7 117 L114 146 L125 146"/><path class="limb far" d="M128 84 L131.8 105.7 L150 114"/><path class="torso" d="M90 100 Q109 92 128 84"/><path class="limb" d="M90 100 L114.2 117.7 L108 146 L119 146"/><path class="limb" d="M128 84 L128.6 106 L130 125.9"/><circle class="head" cx="139.1" cy="79.3" r="8.5"/></symbol><symbol id="db_row-1" viewBox="0 0 240 160"><line class="floor" x1="6" y1="151" x2="234" y2="151"/><g class="prop"><path d="M150 70 V118 H196"/><path d="M154 118 V150 M193 118 V150"/></g><path class="limb far" d="M90 100 L114.7 117 L114 146 L125 146"/><path class="limb far" d="M128 84 L131.8 105.7 L150 114"/><path class="torso" d="M90 100 Q109 92 128 84"/><path class="limb" d="M90 100 L114.2 117.7 L108 146 L119 146"/><path class="limb" d="M128 84 L106.1 85.7 L120 100"/><circle class="head" cx="139.1" cy="79.3" r="8.5"/><circle class="db" cx="120" cy="100" r="6.5"/></symbol><symbol id="march-0" viewBox="0 0 240 160"><line class="floor" x1="6" y1="151" x2="234" y2="151"/><path class="limb far" d="M110 87 L109.5 117 L108 146 L119 146"/><path class="limb far" d="M110 47 L116.1 68.1 L136 70"/><path class="torso" d="M110 87 Q110 67 110 47"/><path class="limb" d="M110 87 L139.7 83.1 L142 112 L151.5 117.5"/><path class="limb" d="M110 47 L96.1 64.1 L98 84"/><circle class="head" cx="110" cy="35" r="8.5"/></symbol><symbol id="march-1" viewBox="0 0 240 160"><line class="floor" x1="6" y1="151" x2="234" y2="151"/><path class="limb far" d="M110 87 L139.7 83.1 L142 112 L151.5 117.5"/><path class="limb far" d="M110 47 L96.1 64.1 L98 84"/><path class="torso" d="M110 87 Q110 67 110 47"/><path class="limb" d="M110 87 L109.5 117 L108 146 L119 146"/><path class="limb" d="M110 47 L116.1 68.1 L136 70"/><circle class="head" cx="110" cy="35" r="8.5"/></symbol><symbol id="step_up-0" viewBox="0 0 240 160"><line class="floor" x1="6" y1="151" x2="234" y2="151"/><rect class="step" x="112" y="136" width="64" height="14" rx="3"/><path class="limb far" d="M96 88 L99 117.9 L92 146 L103 146"/><path class="torso" d="M96 88 Q97 68 98 48"/><path class="limb" d="M96 88 L121.5 103.7 L128 132 L139 132"/><path class="limb" d="M98 48 L89 68.1 L105 80"/><circle class="head" cx="98.6" cy="36" r="8.5"/></symbol><symbol id="step_up-1" viewBox="0 0 240 160"><line class="floor" x1="6" y1="151" x2="234" y2="151"/><rect class="step" x="112" y="136" width="64" height="14" rx="3"/><path class="limb far" d="M130 73 L142.5 100.3 L116 112 L125.5 117.5"/><path class="torso" d="M130 73 Q130 53 130 33"/><path class="limb" d="M130 73 L130.5 103 L130 132 L141 132"/><path class="limb" d="M130 33 L122.5 53.7 L139 65"/><circle class="head" cx="130" cy="21" r="8.5"/></symbol></defs></svg>
+<div class="wrap">
+<header class="top">
+ <div><p class="kicker" id="hello">Hello, Linda</p><h1>Daily Twelve</h1><p class="lede">A short daily routine for strong bones, steady balance and easy movement. About twelve minutes at home, building gently over eight weeks.</p></div>
+ <div class="weekbar" id="weekbar"><button id="wprev" type="button" aria-label="Previous week">‹</button><div class="wkmid"><strong id="wk">Week 1 of 8</strong><span id="ph">Foundation phase</span></div><button id="wnext" type="button" aria-label="Next week">›</button></div>
+ <p class="overall" id="overall"></p>
+</header>
+<nav class="days" aria-label="Choose a day"><a class="day" href="#mon" data-day="mon"><span class="dn">Mon</span><span class="dl">Legs</span><span class="dd" aria-hidden="true"></span></a><a class="day" href="#tue" data-day="tue"><span class="dn">Tue</span><span class="dl">Mobility</span><span class="dd" aria-hidden="true"></span></a><a class="day" href="#wed" data-day="wed"><span class="dn">Wed</span><span class="dl">Upper</span><span class="dd" aria-hidden="true"></span></a><a class="day" href="#thu" data-day="thu"><span class="dn">Thu</span><span class="dl">Balance</span><span class="dd" aria-hidden="true"></span></a><a class="day" href="#fri" data-day="fri"><span class="dn">Fri</span><span class="dl">Full body</span><span class="dd" aria-hidden="true"></span></a><a class="day" href="#sat" data-day="sat"><span class="dn">Sat</span><span class="dl">Bones</span><span class="dd" aria-hidden="true"></span></a><a class="day" href="#sun" data-day="sun"><span class="dn">Sun</span><span class="dl">Reset</span><span class="dd" aria-hidden="true"></span></a></nav>
+<main>
+<section class="session" id="mon" data-day="mon" data-n="5" aria-labelledby="h-mon">
+<div class="shead"><div><p class="kicker">Monday · about 13 minutes</p><h2 id="h-mon">Legs &amp; hips</h2><p class="why">Strong legs and hips carry your weight, load the bones that matter most and keep stairs easy.</p></div>
+<div class="ring" aria-hidden="true"><svg viewBox="0 0 44 44"><circle class="rbg" cx="22" cy="22" r="18"/><circle class="rfg" cx="22" cy="22" r="18" pathLength="100"/></svg><span class="rt">0/5</span></div></div>
+<ol class="exlist"><li class="ex">
+<div class="exhead"><label class="tick"><input type="checkbox" class="chk" data-day="mon" data-i="0" id="c-mon-0"><span class="box" aria-hidden="true"></span><span class="sr">Done: March on the spot</span></label>
+<div class="exname"><h3>March on the spot</h3><p class="dose"><span class="dnow" data-doses="[&quot;1 min&quot;, &quot;1 min&quot;, &quot;1 min&quot;, &quot;1 min&quot;]">1 min</span></p></div></div>
+<div class="frames"><figure><svg viewBox="0 0 240 160" role="img" aria-label="March on the spot, step 1: Lift one knee, swing the opposite arm"><use href="#march-0"/></svg><figcaption><b>1</b> Lift one knee, swing the opposite arm</figcaption></figure><figure><svg viewBox="0 0 240 160" role="img" aria-label="March on the spot, step 2: Switch sides, keep tall and steady"><use href="#march-1"/></svg><figcaption><b>2</b> Switch sides, keep tall and steady</figcaption></figure></div>
+<ul class="how"><li>Stand tall and march on the spot, lifting your knees comfortably.</li><li>Swing the opposite arm with each step.</li><li>Breathe easily. You should feel warmer, not out of breath.</li></ul>
+<p class="tip"><b>Tip</b> Gentle is fine. This simply wakes up your joints.</p>
+<details class="prog"><summary>How this builds over 8 weeks</summary><ol class="pcs"><li class="pc" data-p="1"><span class="pw">Weeks 1-2</span><span class="pd">1 min</span></li><li class="pc" data-p="2"><span class="pw">Weeks 3-4</span><span class="pd">1 min</span></li><li class="pc" data-p="3"><span class="pw">Weeks 5-6</span><span class="pd">1 min</span></li><li class="pc" data-p="4"><span class="pw">Weeks 7-8</span><span class="pd">1 min</span></li></ol></details>
+</li><li class="ex">
+<div class="exhead"><label class="tick"><input type="checkbox" class="chk" data-day="mon" data-i="1" id="c-mon-1"><span class="box" aria-hidden="true"></span><span class="sr">Done: Sit to stand</span></label>
+<div class="exname"><h3>Sit to stand</h3><p class="dose"><span class="dnow" data-doses="[&quot;2 \u00d7 8&quot;, &quot;2 \u00d7 10&quot;, &quot;3 \u00d7 10&quot;, &quot;3 \u00d7 12&quot;]">2 × 8</span></p></div></div>
+<div class="frames"><figure><svg viewBox="0 0 240 160" role="img" aria-label="Sit to stand, step 1: Sit tall, feet flat, arms forward"><use href="#sit_to_stand-0"/></svg><figcaption><b>1</b> Sit tall, feet flat, arms forward</figcaption></figure><figure><svg viewBox="0 0 240 160" role="img" aria-label="Sit to stand, step 2: Lean forward, press up and stand tall"><use href="#sit_to_stand-1"/></svg><figcaption><b>2</b> Lean forward, press up and stand tall</figcaption></figure></div>
+<ul class="how"><li>Sit near the front of a sturdy chair, feet hip-width apart.</li><li>Lean forward a little, press through your feet and stand fully tall.</li><li>Sit back down slowly, taking about three seconds.</li></ul>
+<p class="tip"><b>Tip</b> Use your hands on the chair at first, then try with arms crossed.</p>
+<details class="prog"><summary>How this builds over 8 weeks</summary><ol class="pcs"><li class="pc" data-p="1"><span class="pw">Weeks 1-2</span><span class="pd">2 × 8</span></li><li class="pc" data-p="2"><span class="pw">Weeks 3-4</span><span class="pd">2 × 10</span></li><li class="pc" data-p="3"><span class="pw">Weeks 5-6</span><span class="pd">3 × 10</span></li><li class="pc" data-p="4"><span class="pw">Weeks 7-8</span><span class="pd">3 × 12</span></li></ol></details>
+</li><li class="ex">
+<div class="exhead"><label class="tick"><input type="checkbox" class="chk" data-day="mon" data-i="2" id="c-mon-2"><span class="box" aria-hidden="true"></span><span class="sr">Done: Glute bridge</span></label>
+<div class="exname"><h3>Glute bridge</h3><p class="dose"><span class="dnow" data-doses="[&quot;2 \u00d7 10&quot;, &quot;2 \u00d7 12, hold 2 sec&quot;, &quot;3 \u00d7 12, hold 3 sec&quot;, &quot;3 \u00d7 15, hold 3 sec&quot;]">2 × 10</span></p></div></div>
+<div class="frames"><figure><svg viewBox="0 0 240 160" role="img" aria-label="Glute bridge, step 1: Lie back, knees bent, feet flat"><use href="#glute_bridge-0"/></svg><figcaption><b>1</b> Lie back, knees bent, feet flat</figcaption></figure><figure><svg viewBox="0 0 240 160" role="img" aria-label="Glute bridge, step 2: Squeeze and lift hips into a straight line"><use href="#glute_bridge-1"/></svg><figcaption><b>2</b> Squeeze and lift hips into a straight line</figcaption></figure></div>
+<ul class="how"><li>Lie on your back, knees bent, feet flat and hip-width apart.</li><li>Press your feet down and lift your hips until shoulders, hips and knees make one line.</li><li>Hold briefly, then lower slowly.</li></ul>
+<p class="tip"><b>Tip</b> Squeeze your bottom rather than arching your lower back.</p>
+<details class="prog"><summary>How this builds over 8 weeks</summary><ol class="pcs"><li class="pc" data-p="1"><span class="pw">Weeks 1-2</span><span class="pd">2 × 10</span></li><li class="pc" data-p="2"><span class="pw">Weeks 3-4</span><span class="pd">2 × 12, hold 2 sec</span></li><li class="pc" data-p="3"><span class="pw">Weeks 5-6</span><span class="pd">3 × 12, hold 3 sec</span></li><li class="pc" data-p="4"><span class="pw">Weeks 7-8</span><span class="pd">3 × 15, hold 3 sec</span></li></ol></details>
+</li><li class="ex">
+<div class="exhead"><label class="tick"><input type="checkbox" class="chk" data-day="mon" data-i="3" id="c-mon-3"><span class="box" aria-hidden="true"></span><span class="sr">Done: Calf raise</span></label>
+<div class="exname"><h3>Calf raise</h3><p class="dose"><span class="dnow" data-doses="[&quot;2 \u00d7 10&quot;, &quot;2 \u00d7 12&quot;, &quot;3 \u00d7 12&quot;, &quot;3 \u00d7 15&quot;]">2 × 10</span></p></div></div>
+<div class="frames"><figure><svg viewBox="0 0 240 160" role="img" aria-label="Calf raise, step 1: Stand tall, fingertips on the wall"><use href="#calf_raise-0"/></svg><figcaption><b>1</b> Stand tall, fingertips on the wall</figcaption></figure><figure><svg viewBox="0 0 240 160" role="img" aria-label="Calf raise, step 2: Rise high onto your toes, then lower slowly"><use href="#calf_raise-1"/></svg><figcaption><b>2</b> Rise high onto your toes, then lower slowly</figcaption></figure></div>
+<ul class="how"><li>Stand an arm&#x27;s length from a wall, fingertips resting on it.</li><li>Rise slowly onto your toes as high as you can.</li><li>Lower over about three seconds.</li></ul>
+<p class="tip"><b>Tip</b> Keep your weight over the big-toe side of each foot.</p>
+<details class="prog"><summary>How this builds over 8 weeks</summary><ol class="pcs"><li class="pc" data-p="1"><span class="pw">Weeks 1-2</span><span class="pd">2 × 10</span></li><li class="pc" data-p="2"><span class="pw">Weeks 3-4</span><span class="pd">2 × 12</span></li><li class="pc" data-p="3"><span class="pw">Weeks 5-6</span><span class="pd">3 × 12</span></li><li class="pc" data-p="4"><span class="pw">Weeks 7-8</span><span class="pd">3 × 15</span></li></ol></details>
+</li><li class="ex">
+<div class="exhead"><label class="tick"><input type="checkbox" class="chk" data-day="mon" data-i="4" id="c-mon-4"><span class="box" aria-hidden="true"></span><span class="sr">Done: Split squat</span></label>
+<div class="exname"><h3>Split squat</h3><p class="dose"><span class="dnow" data-doses="[&quot;2 \u00d7 6 each leg&quot;, &quot;2 \u00d7 8 each leg&quot;, &quot;3 \u00d7 8 each leg&quot;, &quot;3 \u00d7 10 each leg&quot;]">2 × 6 each leg</span></p></div></div>
+<div class="frames"><figure><svg viewBox="0 0 240 160" role="img" aria-label="Split squat, step 1: Step one foot back, hands on hips"><use href="#split_squat-0"/></svg><figcaption><b>1</b> Step one foot back, hands on hips</figcaption></figure><figure><svg viewBox="0 0 240 160" role="img" aria-label="Split squat, step 2: Bend both knees straight down, then press up"><use href="#split_squat-1"/></svg><figcaption><b>2</b> Bend both knees straight down, then press up</figcaption></figure></div>
+<ul class="how"><li>Stand with one foot a long step behind the other, hands on hips or on a chair back.</li><li>Bend both knees and lower straight down, back knee heading for the floor.</li><li>Press up through the front foot. Finish all reps, then swap legs.</li></ul>
+<p class="tip"><b>Tip</b> Keep the front knee above your ankle, not past your toes.</p>
+<details class="prog"><summary>How this builds over 8 weeks</summary><ol class="pcs"><li class="pc" data-p="1"><span class="pw">Weeks 1-2</span><span class="pd">2 × 6 each leg</span></li><li class="pc" data-p="2"><span class="pw">Weeks 3-4</span><span class="pd">2 × 8 each leg</span></li><li class="pc" data-p="3"><span class="pw">Weeks 5-6</span><span class="pd">3 × 8 each leg</span></li><li class="pc" data-p="4"><span class="pw">Weeks 7-8</span><span class="pd">3 × 10 each leg</span></li></ol></details>
+</li></ol>
+<p class="banner" role="status" hidden>That is today's session done. Lovely work.</p>
+</section>
+<section class="session" id="tue" data-day="tue" data-n="5" aria-labelledby="h-tue">
+<div class="shead"><div><p class="kicker">Tuesday · about 12 minutes</p><h2 id="h-tue">Mobility flow</h2><p class="why">A gentle flow that keeps your spine, hips and hamstrings moving freely.</p></div>
+<div class="ring" aria-hidden="true"><svg viewBox="0 0 44 44"><circle class="rbg" cx="22" cy="22" r="18"/><circle class="rfg" cx="22" cy="22" r="18" pathLength="100"/></svg><span class="rt">0/5</span></div></div>
+<ol class="exlist"><li class="ex">
+<div class="exhead"><label class="tick"><input type="checkbox" class="chk" data-day="tue" data-i="0" id="c-tue-0"><span class="box" aria-hidden="true"></span><span class="sr">Done: March on the spot</span></label>
+<div class="exname"><h3>March on the spot</h3><p class="dose"><span class="dnow" data-doses="[&quot;1 min&quot;, &quot;1 min&quot;, &quot;1 min&quot;, &quot;1 min&quot;]">1 min</span></p></div></div>
+<div class="frames"><figure><svg viewBox="0 0 240 160" role="img" aria-label="March on the spot, step 1: Lift one knee, swing the opposite arm"><use href="#march-0"/></svg><figcaption><b>1</b> Lift one knee, swing the opposite arm</figcaption></figure><figure><svg viewBox="0 0 240 160" role="img" aria-label="March on the spot, step 2: Switch sides, keep tall and steady"><use href="#march-1"/></svg><figcaption><b>2</b> Switch sides, keep tall and steady</figcaption></figure></div>
+<ul class="how"><li>Stand tall and march on the spot, lifting your knees comfortably.</li><li>Swing the opposite arm with each step.</li><li>Breathe easily. You should feel warmer, not out of breath.</li></ul>
+<p class="tip"><b>Tip</b> Gentle is fine. This simply wakes up your joints.</p>
+<details class="prog"><summary>How this builds over 8 weeks</summary><ol class="pcs"><li class="pc" data-p="1"><span class="pw">Weeks 1-2</span><span class="pd">1 min</span></li><li class="pc" data-p="2"><span class="pw">Weeks 3-4</span><span class="pd">1 min</span></li><li class="pc" data-p="3"><span class="pw">Weeks 5-6</span><span class="pd">1 min</span></li><li class="pc" data-p="4"><span class="pw">Weeks 7-8</span><span class="pd">1 min</span></li></ol></details>
+</li><li class="ex">
+<div class="exhead"><label class="tick"><input type="checkbox" class="chk" data-day="tue" data-i="1" id="c-tue-1"><span class="box" aria-hidden="true"></span><span class="sr">Done: Cat and cow</span></label>
+<div class="exname"><h3>Cat and cow</h3><p class="dose"><span class="dnow" data-doses="[&quot;6 rounds&quot;, &quot;8 rounds&quot;, &quot;10 rounds&quot;, &quot;10 slow rounds&quot;]">6 rounds</span></p></div></div>
+<div class="frames"><figure><svg viewBox="0 0 240 160" role="img" aria-label="Cat and cow, step 1: Cat: tuck chin, round your back up"><use href="#cat_cow-0"/></svg><figcaption><b>1</b> Cat: tuck chin, round your back up</figcaption></figure><figure><svg viewBox="0 0 240 160" role="img" aria-label="Cat and cow, step 2: Cow: lift chest and tailbone, belly sinks"><use href="#cat_cow-1"/></svg><figcaption><b>2</b> Cow: lift chest and tailbone, belly sinks</figcaption></figure></div>
+<ul class="how"><li>Start on hands and knees, hands under shoulders, knees under hips.</li><li>Breathe out, round your back up and tuck your chin.</li><li>Breathe in, lift your chest and tailbone and let your belly sink.</li></ul>
+<p class="tip"><b>Tip</b> Move with your breath. Slip a folded towel under your knees if they complain.</p>
+<details class="prog"><summary>How this builds over 8 weeks</summary><ol class="pcs"><li class="pc" data-p="1"><span class="pw">Weeks 1-2</span><span class="pd">6 rounds</span></li><li class="pc" data-p="2"><span class="pw">Weeks 3-4</span><span class="pd">8 rounds</span></li><li class="pc" data-p="3"><span class="pw">Weeks 5-6</span><span class="pd">10 rounds</span></li><li class="pc" data-p="4"><span class="pw">Weeks 7-8</span><span class="pd">10 slow rounds</span></li></ol></details>
+</li><li class="ex">
+<div class="exhead"><label class="tick"><input type="checkbox" class="chk" data-day="tue" data-i="2" id="c-tue-2"><span class="box" aria-hidden="true"></span><span class="sr">Done: Hip flexor stretch</span></label>
+<div class="exname"><h3>Hip flexor stretch</h3><p class="dose"><span class="dnow" data-doses="[&quot;30 sec each side&quot;, &quot;2 \u00d7 30 sec each side&quot;, &quot;2 \u00d7 40 sec each side&quot;, &quot;2 \u00d7 45 sec each side&quot;]">30 sec each side</span></p></div></div>
+<div class="frames"><figure><svg viewBox="0 0 240 160" role="img" aria-label="Hip flexor stretch, step 1: Kneel tall, hands on hips"><use href="#hip_flexor-0"/></svg><figcaption><b>1</b> Kneel tall, hands on hips</figcaption></figure><figure><svg viewBox="0 0 240 160" role="img" aria-label="Hip flexor stretch, step 2: Tuck your tailbone and glide your hips forward"><use href="#hip_flexor-1"/></svg><figcaption><b>2</b> Tuck your tailbone and glide your hips forward</figcaption></figure></div>
+<ul class="how"><li>Kneel on one knee on a cushion, the other foot flat in front.</li><li>Tuck your tailbone under and glide your hips gently forward.</li><li>Hold and breathe. You should feel a stretch at the front of the back hip.</li></ul>
+<p class="tip"><b>Tip</b> Rest a hand on a chair for balance and keep your ribs stacked over your hips.</p>
+<details class="prog"><summary>How this builds over 8 weeks</summary><ol class="pcs"><li class="pc" data-p="1"><span class="pw">Weeks 1-2</span><span class="pd">30 sec each side</span></li><li class="pc" data-p="2"><span class="pw">Weeks 3-4</span><span class="pd">2 × 30 sec each side</span></li><li class="pc" data-p="3"><span class="pw">Weeks 5-6</span><span class="pd">2 × 40 sec each side</span></li><li class="pc" data-p="4"><span class="pw">Weeks 7-8</span><span class="pd">2 × 45 sec each side</span></li></ol></details>
+</li><li class="ex">
+<div class="exhead"><label class="tick"><input type="checkbox" class="chk" data-day="tue" data-i="3" id="c-tue-3"><span class="box" aria-hidden="true"></span><span class="sr">Done: Standing side bend</span></label>
+<div class="exname"><h3>Standing side bend</h3><p class="dose"><span class="dnow" data-doses="[&quot;6 each side&quot;, &quot;8 each side&quot;, &quot;10 each side&quot;, &quot;10 each side, hold 3 sec&quot;]">6 each side</span></p></div></div>
+<div class="frames"><figure><svg viewBox="0 0 240 160" role="img" aria-label="Standing side bend, step 1: Stand tall, reach both arms overhead"><use href="#side_bend-0"/></svg><figcaption><b>1</b> Stand tall, reach both arms overhead</figcaption></figure><figure><svg viewBox="0 0 240 160" role="img" aria-label="Standing side bend, step 2: Lean gently to one side, then the other"><use href="#side_bend-1"/></svg><figcaption><b>2</b> Lean gently to one side, then the other</figcaption></figure></div>
+<ul class="how"><li>Stand tall, feet hip-width apart, arms reaching overhead.</li><li>Lean gently to one side, keeping both hips level.</li><li>Come back to the centre and lean the other way.</li></ul>
+<p class="tip"><b>Tip</b> Imagine standing between two panes of glass: no tipping forward or back.</p>
+<details class="prog"><summary>How this builds over 8 weeks</summary><ol class="pcs"><li class="pc" data-p="1"><span class="pw">Weeks 1-2</span><span class="pd">6 each side</span></li><li class="pc" data-p="2"><span class="pw">Weeks 3-4</span><span class="pd">8 each side</span></li><li class="pc" data-p="3"><span class="pw">Weeks 5-6</span><span class="pd">10 each side</span></li><li class="pc" data-p="4"><span class="pw">Weeks 7-8</span><span class="pd">10 each side, hold 3 sec</span></li></ol></details>
+</li><li class="ex">
+<div class="exhead"><label class="tick"><input type="checkbox" class="chk" data-day="tue" data-i="4" id="c-tue-4"><span class="box" aria-hidden="true"></span><span class="sr">Done: Seated hamstring stretch</span></label>
+<div class="exname"><h3>Seated hamstring stretch</h3><p class="dose"><span class="dnow" data-doses="[&quot;30 sec each leg&quot;, &quot;2 \u00d7 30 sec each leg&quot;, &quot;2 \u00d7 40 sec each leg&quot;, &quot;2 \u00d7 45 sec each leg&quot;]">30 sec each leg</span></p></div></div>
+<div class="frames"><figure><svg viewBox="0 0 240 160" role="img" aria-label="Seated hamstring stretch, step 1: Sit tall, one leg straight, heel down"><use href="#hamstring-0"/></svg><figcaption><b>1</b> Sit tall, one leg straight, heel down</figcaption></figure><figure><svg viewBox="0 0 240 160" role="img" aria-label="Seated hamstring stretch, step 2: Hinge forward from the hips, reach toward your shin"><use href="#hamstring-1"/></svg><figcaption><b>2</b> Hinge forward from the hips, reach toward your shin</figcaption></figure></div>
+<ul class="how"><li>Sit on the front edge of a chair, one leg straight with the heel on the floor.</li><li>Keeping your back flat, hinge forward from the hips until you feel a stretch behind the thigh.</li><li>Hold, then swap legs.</li></ul>
+<p class="tip"><b>Tip</b> Reaching further by rounding your back defeats the purpose. The hinge is what counts.</p>
+<details class="prog"><summary>How this builds over 8 weeks</summary><ol class="pcs"><li class="pc" data-p="1"><span class="pw">Weeks 1-2</span><span class="pd">30 sec each leg</span></li><li class="pc" data-p="2"><span class="pw">Weeks 3-4</span><span class="pd">2 × 30 sec each leg</span></li><li class="pc" data-p="3"><span class="pw">Weeks 5-6</span><span class="pd">2 × 40 sec each leg</span></li><li class="pc" data-p="4"><span class="pw">Weeks 7-8</span><span class="pd">2 × 45 sec each leg</span></li></ol></details>
+</li></ol>
+<p class="banner" role="status" hidden>That is today's session done. Lovely work.</p>
+</section>
+<section class="session" id="wed" data-day="wed" data-n="5" aria-labelledby="h-wed">
+<div class="shead"><div><p class="kicker">Wednesday · about 14 minutes</p><h2 id="h-wed">Upper body</h2><p class="why">Arms, shoulders and upper back support tall posture and make carrying shopping easier.</p></div>
+<div class="ring" aria-hidden="true"><svg viewBox="0 0 44 44"><circle class="rbg" cx="22" cy="22" r="18"/><circle class="rfg" cx="22" cy="22" r="18" pathLength="100"/></svg><span class="rt">0/5</span></div></div>
+<ol class="exlist"><li class="ex">
+<div class="exhead"><label class="tick"><input type="checkbox" class="chk" data-day="wed" data-i="0" id="c-wed-0"><span class="box" aria-hidden="true"></span><span class="sr">Done: March on the spot</span></label>
+<div class="exname"><h3>March on the spot</h3><p class="dose"><span class="dnow" data-doses="[&quot;1 min&quot;, &quot;1 min&quot;, &quot;1 min&quot;, &quot;1 min&quot;]">1 min</span></p></div></div>
+<div class="frames"><figure><svg viewBox="0 0 240 160" role="img" aria-label="March on the spot, step 1: Lift one knee, swing the opposite arm"><use href="#march-0"/></svg><figcaption><b>1</b> Lift one knee, swing the opposite arm</figcaption></figure><figure><svg viewBox="0 0 240 160" role="img" aria-label="March on the spot, step 2: Switch sides, keep tall and steady"><use href="#march-1"/></svg><figcaption><b>2</b> Switch sides, keep tall and steady</figcaption></figure></div>
+<ul class="how"><li>Stand tall and march on the spot, lifting your knees comfortably.</li><li>Swing the opposite arm with each step.</li><li>Breathe easily. You should feel warmer, not out of breath.</li></ul>
+<p class="tip"><b>Tip</b> Gentle is fine. This simply wakes up your joints.</p>
+<details class="prog"><summary>How this builds over 8 weeks</summary><ol class="pcs"><li class="pc" data-p="1"><span class="pw">Weeks 1-2</span><span class="pd">1 min</span></li><li class="pc" data-p="2"><span class="pw">Weeks 3-4</span><span class="pd">1 min</span></li><li class="pc" data-p="3"><span class="pw">Weeks 5-6</span><span class="pd">1 min</span></li><li class="pc" data-p="4"><span class="pw">Weeks 7-8</span><span class="pd">1 min</span></li></ol></details>
+</li><li class="ex">
+<div class="exhead"><label class="tick"><input type="checkbox" class="chk" data-day="wed" data-i="1" id="c-wed-1"><span class="box" aria-hidden="true"></span><span class="sr">Done: Wall push-up</span></label>
+<div class="exname"><h3>Wall push-up</h3><p class="dose"><span class="dnow" data-doses="[&quot;2 \u00d7 8&quot;, &quot;2 \u00d7 10&quot;, &quot;3 \u00d7 10&quot;, &quot;3 \u00d7 12&quot;]">2 × 8</span></p></div></div>
+<div class="frames"><figure><svg viewBox="0 0 240 160" role="img" aria-label="Wall push-up, step 1: Arms straight, body in one slanted line"><use href="#wall_pushup-0"/></svg><figcaption><b>1</b> Arms straight, body in one slanted line</figcaption></figure><figure><svg viewBox="0 0 240 160" role="img" aria-label="Wall push-up, step 2: Bend elbows, bring your chest toward the wall"><use href="#wall_pushup-1"/></svg><figcaption><b>2</b> Bend elbows, bring your chest toward the wall</figcaption></figure></div>
+<ul class="how"><li>Stand about an arm&#x27;s length from a wall, hands on it at shoulder height.</li><li>Bend your elbows and bring your chest toward the wall, body in one straight line.</li><li>Push back to straight arms.</li></ul>
+<p class="tip"><b>Tip</b> Step your feet further from the wall to make it harder.</p>
+<details class="prog"><summary>How this builds over 8 weeks</summary><ol class="pcs"><li class="pc" data-p="1"><span class="pw">Weeks 1-2</span><span class="pd">2 × 8</span></li><li class="pc" data-p="2"><span class="pw">Weeks 3-4</span><span class="pd">2 × 10</span></li><li class="pc" data-p="3"><span class="pw">Weeks 5-6</span><span class="pd">3 × 10</span></li><li class="pc" data-p="4"><span class="pw">Weeks 7-8</span><span class="pd">3 × 12</span></li></ol></details>
+</li><li class="ex">
+<div class="exhead"><label class="tick"><input type="checkbox" class="chk" data-day="wed" data-i="2" id="c-wed-2"><span class="box" aria-hidden="true"></span><span class="sr">Done: Seated band row</span></label>
+<div class="exname"><h3>Seated band row</h3><p class="dose"><span class="dnow" data-doses="[&quot;2 \u00d7 10&quot;, &quot;2 \u00d7 12&quot;, &quot;3 \u00d7 12&quot;, &quot;3 \u00d7 12, firmer band&quot;]">2 × 10</span></p></div></div>
+<div class="frames"><figure><svg viewBox="0 0 240 160" role="img" aria-label="Seated band row, step 1: Sit tall, band round your feet, arms long"><use href="#band_row-0"/></svg><figcaption><b>1</b> Sit tall, band round your feet, arms long</figcaption></figure><figure><svg viewBox="0 0 240 160" role="img" aria-label="Seated band row, step 2: Pull elbows back, squeeze shoulder blades"><use href="#band_row-1"/></svg><figcaption><b>2</b> Pull elbows back, squeeze shoulder blades</figcaption></figure></div>
+<ul class="how"><li>Sit on the mat, legs out, a band looped round your feet and an end in each hand.</li><li>Sit tall and pull your elbows straight back, squeezing your shoulder blades together.</li><li>Let your hands return slowly.</li></ul>
+<p class="tip"><b>Tip</b> Keep your shoulders down, away from your ears.</p>
+<details class="prog"><summary>How this builds over 8 weeks</summary><ol class="pcs"><li class="pc" data-p="1"><span class="pw">Weeks 1-2</span><span class="pd">2 × 10</span></li><li class="pc" data-p="2"><span class="pw">Weeks 3-4</span><span class="pd">2 × 12</span></li><li class="pc" data-p="3"><span class="pw">Weeks 5-6</span><span class="pd">3 × 12</span></li><li class="pc" data-p="4"><span class="pw">Weeks 7-8</span><span class="pd">3 × 12, firmer band</span></li></ol></details>
+</li><li class="ex">
+<div class="exhead"><label class="tick"><input type="checkbox" class="chk" data-day="wed" data-i="3" id="c-wed-3"><span class="box" aria-hidden="true"></span><span class="sr">Done: Shoulder press</span></label>
+<div class="exname"><h3>Shoulder press</h3><p class="dose"><span class="dnow" data-doses="[&quot;2 \u00d7 8 (1-2 kg)&quot;, &quot;2 \u00d7 10 (2 kg)&quot;, &quot;3 \u00d7 10 (2-3 kg)&quot;, &quot;3 \u00d7 10 (3 kg)&quot;]">2 × 8 (1-2 kg)</span></p></div></div>
+<div class="frames"><figure><svg viewBox="0 0 240 160" role="img" aria-label="Shoulder press, step 1: Weights at shoulder height"><use href="#shoulder_press-0"/></svg><figcaption><b>1</b> Weights at shoulder height</figcaption></figure><figure><svg viewBox="0 0 240 160" role="img" aria-label="Shoulder press, step 2: Press straight up overhead, then lower"><use href="#shoulder_press-1"/></svg><figcaption><b>2</b> Press straight up overhead, then lower</figcaption></figure></div>
+<ul class="how"><li>Stand tall with a light weight in each hand at shoulder height.</li><li>Press up until your arms are straight, without arching your back.</li><li>Lower with control.</li></ul>
+<p class="tip"><b>Tip</b> Pick a weight that makes the last two reps hard but smooth. Two tins of beans will do in week one.</p>
+<details class="prog"><summary>How this builds over 8 weeks</summary><ol class="pcs"><li class="pc" data-p="1"><span class="pw">Weeks 1-2</span><span class="pd">2 × 8 (1-2 kg)</span></li><li class="pc" data-p="2"><span class="pw">Weeks 3-4</span><span class="pd">2 × 10 (2 kg)</span></li><li class="pc" data-p="3"><span class="pw">Weeks 5-6</span><span class="pd">3 × 10 (2-3 kg)</span></li><li class="pc" data-p="4"><span class="pw">Weeks 7-8</span><span class="pd">3 × 10 (3 kg)</span></li></ol></details>
+</li><li class="ex">
+<div class="exhead"><label class="tick"><input type="checkbox" class="chk" data-day="wed" data-i="4" id="c-wed-4"><span class="box" aria-hidden="true"></span><span class="sr">Done: Bicep curl</span></label>
+<div class="exname"><h3>Bicep curl</h3><p class="dose"><span class="dnow" data-doses="[&quot;2 \u00d7 10&quot;, &quot;2 \u00d7 12&quot;, &quot;3 \u00d7 12&quot;, &quot;3 \u00d7 12, slow lowering&quot;]">2 × 10</span></p></div></div>
+<div class="frames"><figure><svg viewBox="0 0 240 160" role="img" aria-label="Bicep curl, step 1: Arms by your sides, elbows tucked in"><use href="#bicep_curl-0"/></svg><figcaption><b>1</b> Arms by your sides, elbows tucked in</figcaption></figure><figure><svg viewBox="0 0 240 160" role="img" aria-label="Bicep curl, step 2: Curl the weight up toward your shoulder"><use href="#bicep_curl-1"/></svg><figcaption><b>2</b> Curl the weight up toward your shoulder</figcaption></figure></div>
+<ul class="how"><li>Stand tall, a weight in each hand, elbows tucked at your sides.</li><li>Bend your elbows to bring the weights up to your shoulders.</li><li>Lower for a count of three.</li></ul>
+<p class="tip"><b>Tip</b> Keep your elbows still. Only the forearms move.</p>
+<details class="prog"><summary>How this builds over 8 weeks</summary><ol class="pcs"><li class="pc" data-p="1"><span class="pw">Weeks 1-2</span><span class="pd">2 × 10</span></li><li class="pc" data-p="2"><span class="pw">Weeks 3-4</span><span class="pd">2 × 12</span></li><li class="pc" data-p="3"><span class="pw">Weeks 5-6</span><span class="pd">3 × 12</span></li><li class="pc" data-p="4"><span class="pw">Weeks 7-8</span><span class="pd">3 × 12, slow lowering</span></li></ol></details>
+</li></ol>
+<p class="banner" role="status" hidden>That is today's session done. Lovely work.</p>
+</section>
+<section class="session" id="thu" data-day="thu" data-n="5" aria-labelledby="h-thu">
+<div class="shead"><div><p class="kicker">Thursday · about 12 minutes</p><h2 id="h-thu">Balance &amp; core</h2><p class="why">Steadiness on one leg and a firm centre are your best protection against falls.</p></div>
+<div class="ring" aria-hidden="true"><svg viewBox="0 0 44 44"><circle class="rbg" cx="22" cy="22" r="18"/><circle class="rfg" cx="22" cy="22" r="18" pathLength="100"/></svg><span class="rt">0/5</span></div></div>
+<ol class="exlist"><li class="ex">
+<div class="exhead"><label class="tick"><input type="checkbox" class="chk" data-day="thu" data-i="0" id="c-thu-0"><span class="box" aria-hidden="true"></span><span class="sr">Done: March on the spot</span></label>
+<div class="exname"><h3>March on the spot</h3><p class="dose"><span class="dnow" data-doses="[&quot;1 min&quot;, &quot;1 min&quot;, &quot;1 min&quot;, &quot;1 min&quot;]">1 min</span></p></div></div>
+<div class="frames"><figure><svg viewBox="0 0 240 160" role="img" aria-label="March on the spot, step 1: Lift one knee, swing the opposite arm"><use href="#march-0"/></svg><figcaption><b>1</b> Lift one knee, swing the opposite arm</figcaption></figure><figure><svg viewBox="0 0 240 160" role="img" aria-label="March on the spot, step 2: Switch sides, keep tall and steady"><use href="#march-1"/></svg><figcaption><b>2</b> Switch sides, keep tall and steady</figcaption></figure></div>
+<ul class="how"><li>Stand tall and march on the spot, lifting your knees comfortably.</li><li>Swing the opposite arm with each step.</li><li>Breathe easily. You should feel warmer, not out of breath.</li></ul>
+<p class="tip"><b>Tip</b> Gentle is fine. This simply wakes up your joints.</p>
+<details class="prog"><summary>How this builds over 8 weeks</summary><ol class="pcs"><li class="pc" data-p="1"><span class="pw">Weeks 1-2</span><span class="pd">1 min</span></li><li class="pc" data-p="2"><span class="pw">Weeks 3-4</span><span class="pd">1 min</span></li><li class="pc" data-p="3"><span class="pw">Weeks 5-6</span><span class="pd">1 min</span></li><li class="pc" data-p="4"><span class="pw">Weeks 7-8</span><span class="pd">1 min</span></li></ol></details>
+</li><li class="ex">
+<div class="exhead"><label class="tick"><input type="checkbox" class="chk" data-day="thu" data-i="1" id="c-thu-1"><span class="box" aria-hidden="true"></span><span class="sr">Done: Single-leg stand</span></label>
+<div class="exname"><h3>Single-leg stand</h3><p class="dose"><span class="dnow" data-doses="[&quot;15 sec each leg, twice&quot;, &quot;20 sec each leg, twice&quot;, &quot;20 sec each leg, 3 times&quot;, &quot;30 sec each leg, 3 times&quot;]">15 sec each leg, twice</span></p></div></div>
+<div class="frames"><figure><svg viewBox="0 0 240 160" role="img" aria-label="Single-leg stand, step 1: Stand tall beside a chair or wall"><use href="#single_leg-0"/></svg><figcaption><b>1</b> Stand tall beside a chair or wall</figcaption></figure><figure><svg viewBox="0 0 240 160" role="img" aria-label="Single-leg stand, step 2: Lift one knee and hold your balance"><use href="#single_leg-1"/></svg><figcaption><b>2</b> Lift one knee and hold your balance</figcaption></figure></div>
+<ul class="how"><li>Stand beside a chair or wall with one hand resting on it.</li><li>Lift one knee in front of you and hold, eyes on a spot ahead.</li><li>Lower, then do the other leg.</li></ul>
+<p class="tip"><b>Tip</b> As it gets easier, rest only a fingertip on the support.</p>
+<details class="prog"><summary>How this builds over 8 weeks</summary><ol class="pcs"><li class="pc" data-p="1"><span class="pw">Weeks 1-2</span><span class="pd">15 sec each leg, twice</span></li><li class="pc" data-p="2"><span class="pw">Weeks 3-4</span><span class="pd">20 sec each leg, twice</span></li><li class="pc" data-p="3"><span class="pw">Weeks 5-6</span><span class="pd">20 sec each leg, 3 times</span></li><li class="pc" data-p="4"><span class="pw">Weeks 7-8</span><span class="pd">30 sec each leg, 3 times</span></li></ol></details>
+</li><li class="ex">
+<div class="exhead"><label class="tick"><input type="checkbox" class="chk" data-day="thu" data-i="2" id="c-thu-2"><span class="box" aria-hidden="true"></span><span class="sr">Done: Bird dog</span></label>
+<div class="exname"><h3>Bird dog</h3><p class="dose"><span class="dnow" data-doses="[&quot;2 \u00d7 6 each side&quot;, &quot;2 \u00d7 8 each side&quot;, &quot;3 \u00d7 8 each side, hold 3 sec&quot;, &quot;3 \u00d7 10 each side, hold 3 sec&quot;]">2 × 6 each side</span></p></div></div>
+<div class="frames"><figure><svg viewBox="0 0 240 160" role="img" aria-label="Bird dog, step 1: Hands under shoulders, knees under hips"><use href="#bird_dog-0"/></svg><figcaption><b>1</b> Hands under shoulders, knees under hips</figcaption></figure><figure><svg viewBox="0 0 240 160" role="img" aria-label="Bird dog, step 2: Reach one arm and the opposite leg long"><use href="#bird_dog-1"/></svg><figcaption><b>2</b> Reach one arm and the opposite leg long</figcaption></figure></div>
+<ul class="how"><li>Start on hands and knees, back flat like a tabletop.</li><li>Reach one arm forward and the opposite leg back, hips level.</li><li>Hold a moment, return, then swap sides.</li></ul>
+<p class="tip"><b>Tip</b> If it feels wobbly, lift only the leg or only the arm for now.</p>
+<details class="prog"><summary>How this builds over 8 weeks</summary><ol class="pcs"><li class="pc" data-p="1"><span class="pw">Weeks 1-2</span><span class="pd">2 × 6 each side</span></li><li class="pc" data-p="2"><span class="pw">Weeks 3-4</span><span class="pd">2 × 8 each side</span></li><li class="pc" data-p="3"><span class="pw">Weeks 5-6</span><span class="pd">3 × 8 each side, hold 3 sec</span></li><li class="pc" data-p="4"><span class="pw">Weeks 7-8</span><span class="pd">3 × 10 each side, hold 3 sec</span></li></ol></details>
+</li><li class="ex">
+<div class="exhead"><label class="tick"><input type="checkbox" class="chk" data-day="thu" data-i="3" id="c-thu-3"><span class="box" aria-hidden="true"></span><span class="sr">Done: Dead bug</span></label>
+<div class="exname"><h3>Dead bug</h3><p class="dose"><span class="dnow" data-doses="[&quot;2 \u00d7 6 each side&quot;, &quot;2 \u00d7 8 each side&quot;, &quot;3 \u00d7 8 each side&quot;, &quot;3 \u00d7 10 each side&quot;]">2 × 6 each side</span></p></div></div>
+<div class="frames"><figure><svg viewBox="0 0 240 160" role="img" aria-label="Dead bug, step 1: Arms up, knees bent over hips"><use href="#dead_bug-0"/></svg><figcaption><b>1</b> Arms up, knees bent over hips</figcaption></figure><figure><svg viewBox="0 0 240 160" role="img" aria-label="Dead bug, step 2: Lower opposite arm and leg, then switch"><use href="#dead_bug-1"/></svg><figcaption><b>2</b> Lower opposite arm and leg, then switch</figcaption></figure></div>
+<ul class="how"><li>Lie on your back, arms pointing at the ceiling, knees bent above your hips.</li><li>Slowly lower one arm overhead and the opposite leg out straight.</li><li>Return to the start and switch sides.</li></ul>
+<p class="tip"><b>Tip</b> Keep your lower back gently pressed toward the floor.</p>
+<details class="prog"><summary>How this builds over 8 weeks</summary><ol class="pcs"><li class="pc" data-p="1"><span class="pw">Weeks 1-2</span><span class="pd">2 × 6 each side</span></li><li class="pc" data-p="2"><span class="pw">Weeks 3-4</span><span class="pd">2 × 8 each side</span></li><li class="pc" data-p="3"><span class="pw">Weeks 5-6</span><span class="pd">3 × 8 each side</span></li><li class="pc" data-p="4"><span class="pw">Weeks 7-8</span><span class="pd">3 × 10 each side</span></li></ol></details>
+</li><li class="ex">
+<div class="exhead"><label class="tick"><input type="checkbox" class="chk" data-day="thu" data-i="4" id="c-thu-4"><span class="box" aria-hidden="true"></span><span class="sr">Done: Slow march with a pause</span></label>
+<div class="exname"><h3>Slow march with a pause</h3><p class="dose"><span class="dnow" data-doses="[&quot;20 steps&quot;, &quot;24 steps&quot;, &quot;30 steps&quot;, &quot;30 steps, 3 sec pauses&quot;]">20 steps</span></p></div></div>
+<div class="frames"><figure><svg viewBox="0 0 240 160" role="img" aria-label="Slow march with a pause, step 1: Lift one knee, swing the opposite arm"><use href="#march-0"/></svg><figcaption><b>1</b> Lift one knee, swing the opposite arm</figcaption></figure><figure><svg viewBox="0 0 240 160" role="img" aria-label="Slow march with a pause, step 2: Switch sides, keep tall and steady"><use href="#march-1"/></svg><figcaption><b>2</b> Switch sides, keep tall and steady</figcaption></figure></div>
+<ul class="how"><li>March slowly, holding each lifted knee for two seconds.</li><li>Stay tall and look at a point ahead.</li><li>Stand beside a counter or chair if you need it.</li></ul>
+<p class="tip"><b>Tip</b> The pause is the exercise. It is what trains balance.</p>
+<details class="prog"><summary>How this builds over 8 weeks</summary><ol class="pcs"><li class="pc" data-p="1"><span class="pw">Weeks 1-2</span><span class="pd">20 steps</span></li><li class="pc" data-p="2"><span class="pw">Weeks 3-4</span><span class="pd">24 steps</span></li><li class="pc" data-p="3"><span class="pw">Weeks 5-6</span><span class="pd">30 steps</span></li><li class="pc" data-p="4"><span class="pw">Weeks 7-8</span><span class="pd">30 steps, 3 sec pauses</span></li></ol></details>
+</li></ol>
+<p class="banner" role="status" hidden>That is today's session done. Lovely work.</p>
+</section>
+<section class="session" id="fri" data-day="fri" data-n="5" aria-labelledby="h-fri">
+<div class="shead"><div><p class="kicker">Friday · about 14 minutes</p><h2 id="h-fri">Full body</h2><p class="why">A whole-body strength day that pulls the week together.</p></div>
+<div class="ring" aria-hidden="true"><svg viewBox="0 0 44 44"><circle class="rbg" cx="22" cy="22" r="18"/><circle class="rfg" cx="22" cy="22" r="18" pathLength="100"/></svg><span class="rt">0/5</span></div></div>
+<ol class="exlist"><li class="ex">
+<div class="exhead"><label class="tick"><input type="checkbox" class="chk" data-day="fri" data-i="0" id="c-fri-0"><span class="box" aria-hidden="true"></span><span class="sr">Done: March on the spot</span></label>
+<div class="exname"><h3>March on the spot</h3><p class="dose"><span class="dnow" data-doses="[&quot;1 min&quot;, &quot;1 min&quot;, &quot;1 min&quot;, &quot;1 min&quot;]">1 min</span></p></div></div>
+<div class="frames"><figure><svg viewBox="0 0 240 160" role="img" aria-label="March on the spot, step 1: Lift one knee, swing the opposite arm"><use href="#march-0"/></svg><figcaption><b>1</b> Lift one knee, swing the opposite arm</figcaption></figure><figure><svg viewBox="0 0 240 160" role="img" aria-label="March on the spot, step 2: Switch sides, keep tall and steady"><use href="#march-1"/></svg><figcaption><b>2</b> Switch sides, keep tall and steady</figcaption></figure></div>
+<ul class="how"><li>Stand tall and march on the spot, lifting your knees comfortably.</li><li>Swing the opposite arm with each step.</li><li>Breathe easily. You should feel warmer, not out of breath.</li></ul>
+<p class="tip"><b>Tip</b> Gentle is fine. This simply wakes up your joints.</p>
+<details class="prog"><summary>How this builds over 8 weeks</summary><ol class="pcs"><li class="pc" data-p="1"><span class="pw">Weeks 1-2</span><span class="pd">1 min</span></li><li class="pc" data-p="2"><span class="pw">Weeks 3-4</span><span class="pd">1 min</span></li><li class="pc" data-p="3"><span class="pw">Weeks 5-6</span><span class="pd">1 min</span></li><li class="pc" data-p="4"><span class="pw">Weeks 7-8</span><span class="pd">1 min</span></li></ol></details>
+</li><li class="ex">
+<div class="exhead"><label class="tick"><input type="checkbox" class="chk" data-day="fri" data-i="1" id="c-fri-1"><span class="box" aria-hidden="true"></span><span class="sr">Done: Goblet squat to chair</span></label>
+<div class="exname"><h3>Goblet squat to chair</h3><p class="dose"><span class="dnow" data-doses="[&quot;2 \u00d7 8 (2 kg)&quot;, &quot;2 \u00d7 10 (3 kg)&quot;, &quot;3 \u00d7 10 (3-4 kg)&quot;, &quot;3 \u00d7 12 (4 kg)&quot;]">2 × 8 (2 kg)</span></p></div></div>
+<div class="frames"><figure><svg viewBox="0 0 240 160" role="img" aria-label="Goblet squat to chair, step 1: Hold a weight at your chest"><use href="#goblet_squat-0"/></svg><figcaption><b>1</b> Hold a weight at your chest</figcaption></figure><figure><svg viewBox="0 0 240 160" role="img" aria-label="Goblet squat to chair, step 2: Sit back toward the chair, chest up"><use href="#goblet_squat-1"/></svg><figcaption><b>2</b> Sit back toward the chair, chest up</figcaption></figure></div>
+<ul class="how"><li>Stand in front of a chair, feet shoulder-width apart, a weight held at your chest.</li><li>Sit your hips back and down until you lightly tap the chair.</li><li>Drive through your feet to stand.</li></ul>
+<p class="tip"><b>Tip</b> Keep your chest up and your knees tracking over your toes.</p>
+<details class="prog"><summary>How this builds over 8 weeks</summary><ol class="pcs"><li class="pc" data-p="1"><span class="pw">Weeks 1-2</span><span class="pd">2 × 8 (2 kg)</span></li><li class="pc" data-p="2"><span class="pw">Weeks 3-4</span><span class="pd">2 × 10 (3 kg)</span></li><li class="pc" data-p="3"><span class="pw">Weeks 5-6</span><span class="pd">3 × 10 (3-4 kg)</span></li><li class="pc" data-p="4"><span class="pw">Weeks 7-8</span><span class="pd">3 × 12 (4 kg)</span></li></ol></details>
+</li><li class="ex">
+<div class="exhead"><label class="tick"><input type="checkbox" class="chk" data-day="fri" data-i="2" id="c-fri-2"><span class="box" aria-hidden="true"></span><span class="sr">Done: One-arm row</span></label>
+<div class="exname"><h3>One-arm row</h3><p class="dose"><span class="dnow" data-doses="[&quot;2 \u00d7 8 each arm&quot;, &quot;2 \u00d7 10 each arm&quot;, &quot;3 \u00d7 10 each arm&quot;, &quot;3 \u00d7 12 each arm&quot;]">2 × 8 each arm</span></p></div></div>
+<div class="frames"><figure><svg viewBox="0 0 240 160" role="img" aria-label="One-arm row, step 1: One hand on the chair, weight hanging"><use href="#db_row-0"/></svg><figcaption><b>1</b> One hand on the chair, weight hanging</figcaption></figure><figure><svg viewBox="0 0 240 160" role="img" aria-label="One-arm row, step 2: Pull the weight to your hip, elbow back"><use href="#db_row-1"/></svg><figcaption><b>2</b> Pull the weight to your hip, elbow back</figcaption></figure></div>
+<ul class="how"><li>Rest one hand on a chair, bend forward from the hips with a flat back, weight hanging in the other hand.</li><li>Pull the weight toward your hip, elbow leading.</li><li>Lower slowly. Finish all reps, then swap sides.</li></ul>
+<p class="tip"><b>Tip</b> Keep both shoulders pointing at the floor. Don&#x27;t twist.</p>
+<details class="prog"><summary>How this builds over 8 weeks</summary><ol class="pcs"><li class="pc" data-p="1"><span class="pw">Weeks 1-2</span><span class="pd">2 × 8 each arm</span></li><li class="pc" data-p="2"><span class="pw">Weeks 3-4</span><span class="pd">2 × 10 each arm</span></li><li class="pc" data-p="3"><span class="pw">Weeks 5-6</span><span class="pd">3 × 10 each arm</span></li><li class="pc" data-p="4"><span class="pw">Weeks 7-8</span><span class="pd">3 × 12 each arm</span></li></ol></details>
+</li><li class="ex">
+<div class="exhead"><label class="tick"><input type="checkbox" class="chk" data-day="fri" data-i="3" id="c-fri-3"><span class="box" aria-hidden="true"></span><span class="sr">Done: Shoulder press</span></label>
+<div class="exname"><h3>Shoulder press</h3><p class="dose"><span class="dnow" data-doses="[&quot;2 \u00d7 8 (1-2 kg)&quot;, &quot;2 \u00d7 10 (2 kg)&quot;, &quot;3 \u00d7 10 (2-3 kg)&quot;, &quot;3 \u00d7 10 (3 kg)&quot;]">2 × 8 (1-2 kg)</span></p></div></div>
+<div class="frames"><figure><svg viewBox="0 0 240 160" role="img" aria-label="Shoulder press, step 1: Weights at shoulder height"><use href="#shoulder_press-0"/></svg><figcaption><b>1</b> Weights at shoulder height</figcaption></figure><figure><svg viewBox="0 0 240 160" role="img" aria-label="Shoulder press, step 2: Press straight up overhead, then lower"><use href="#shoulder_press-1"/></svg><figcaption><b>2</b> Press straight up overhead, then lower</figcaption></figure></div>
+<ul class="how"><li>Stand tall with a light weight in each hand at shoulder height.</li><li>Press up until your arms are straight, without arching your back.</li><li>Lower with control.</li></ul>
+<p class="tip"><b>Tip</b> Pick a weight that makes the last two reps hard but smooth. Two tins of beans will do in week one.</p>
+<details class="prog"><summary>How this builds over 8 weeks</summary><ol class="pcs"><li class="pc" data-p="1"><span class="pw">Weeks 1-2</span><span class="pd">2 × 8 (1-2 kg)</span></li><li class="pc" data-p="2"><span class="pw">Weeks 3-4</span><span class="pd">2 × 10 (2 kg)</span></li><li class="pc" data-p="3"><span class="pw">Weeks 5-6</span><span class="pd">3 × 10 (2-3 kg)</span></li><li class="pc" data-p="4"><span class="pw">Weeks 7-8</span><span class="pd">3 × 10 (3 kg)</span></li></ol></details>
+</li><li class="ex">
+<div class="exhead"><label class="tick"><input type="checkbox" class="chk" data-day="fri" data-i="4" id="c-fri-4"><span class="box" aria-hidden="true"></span><span class="sr">Done: Glute bridge</span></label>
+<div class="exname"><h3>Glute bridge</h3><p class="dose"><span class="dnow" data-doses="[&quot;2 \u00d7 10&quot;, &quot;2 \u00d7 12, hold 2 sec&quot;, &quot;3 \u00d7 12, hold 3 sec&quot;, &quot;3 \u00d7 15, hold 3 sec&quot;]">2 × 10</span></p></div></div>
+<div class="frames"><figure><svg viewBox="0 0 240 160" role="img" aria-label="Glute bridge, step 1: Lie back, knees bent, feet flat"><use href="#glute_bridge-0"/></svg><figcaption><b>1</b> Lie back, knees bent, feet flat</figcaption></figure><figure><svg viewBox="0 0 240 160" role="img" aria-label="Glute bridge, step 2: Squeeze and lift hips into a straight line"><use href="#glute_bridge-1"/></svg><figcaption><b>2</b> Squeeze and lift hips into a straight line</figcaption></figure></div>
+<ul class="how"><li>Lie on your back, knees bent, feet flat and hip-width apart.</li><li>Press your feet down and lift your hips until shoulders, hips and knees make one line.</li><li>Hold briefly, then lower slowly.</li></ul>
+<p class="tip"><b>Tip</b> Squeeze your bottom rather than arching your lower back.</p>
+<details class="prog"><summary>How this builds over 8 weeks</summary><ol class="pcs"><li class="pc" data-p="1"><span class="pw">Weeks 1-2</span><span class="pd">2 × 10</span></li><li class="pc" data-p="2"><span class="pw">Weeks 3-4</span><span class="pd">2 × 12, hold 2 sec</span></li><li class="pc" data-p="3"><span class="pw">Weeks 5-6</span><span class="pd">3 × 12, hold 3 sec</span></li><li class="pc" data-p="4"><span class="pw">Weeks 7-8</span><span class="pd">3 × 15, hold 3 sec</span></li></ol></details>
+</li></ol>
+<p class="banner" role="status" hidden>That is today's session done. Lovely work.</p>
+</section>
+<section class="session" id="sat" data-day="sat" data-n="5" aria-labelledby="h-sat">
+<div class="shead"><div><p class="kicker">Saturday · about 12 minutes</p><h2 id="h-sat">Bone boost</h2><p class="why">Small, safe impacts and weight-bearing work send bones the message to stay dense.</p></div>
+<div class="ring" aria-hidden="true"><svg viewBox="0 0 44 44"><circle class="rbg" cx="22" cy="22" r="18"/><circle class="rfg" cx="22" cy="22" r="18" pathLength="100"/></svg><span class="rt">0/5</span></div></div>
+<ol class="exlist"><li class="ex">
+<div class="exhead"><label class="tick"><input type="checkbox" class="chk" data-day="sat" data-i="0" id="c-sat-0"><span class="box" aria-hidden="true"></span><span class="sr">Done: March on the spot</span></label>
+<div class="exname"><h3>March on the spot</h3><p class="dose"><span class="dnow" data-doses="[&quot;1 min&quot;, &quot;1 min&quot;, &quot;1 min&quot;, &quot;1 min&quot;]">1 min</span></p></div></div>
+<div class="frames"><figure><svg viewBox="0 0 240 160" role="img" aria-label="March on the spot, step 1: Lift one knee, swing the opposite arm"><use href="#march-0"/></svg><figcaption><b>1</b> Lift one knee, swing the opposite arm</figcaption></figure><figure><svg viewBox="0 0 240 160" role="img" aria-label="March on the spot, step 2: Switch sides, keep tall and steady"><use href="#march-1"/></svg><figcaption><b>2</b> Switch sides, keep tall and steady</figcaption></figure></div>
+<ul class="how"><li>Stand tall and march on the spot, lifting your knees comfortably.</li><li>Swing the opposite arm with each step.</li><li>Breathe easily. You should feel warmer, not out of breath.</li></ul>
+<p class="tip"><b>Tip</b> Gentle is fine. This simply wakes up your joints.</p>
+<details class="prog"><summary>How this builds over 8 weeks</summary><ol class="pcs"><li class="pc" data-p="1"><span class="pw">Weeks 1-2</span><span class="pd">1 min</span></li><li class="pc" data-p="2"><span class="pw">Weeks 3-4</span><span class="pd">1 min</span></li><li class="pc" data-p="3"><span class="pw">Weeks 5-6</span><span class="pd">1 min</span></li><li class="pc" data-p="4"><span class="pw">Weeks 7-8</span><span class="pd">1 min</span></li></ol></details>
+</li><li class="ex">
+<div class="exhead"><label class="tick"><input type="checkbox" class="chk" data-day="sat" data-i="1" id="c-sat-1"><span class="box" aria-hidden="true"></span><span class="sr">Done: Heel drops</span></label>
+<div class="exname"><h3>Heel drops</h3><p class="dose"><span class="dnow" data-doses="[&quot;2 \u00d7 10&quot;, &quot;2 \u00d7 15&quot;, &quot;3 \u00d7 15&quot;, &quot;3 \u00d7 20&quot;]">2 × 10</span></p></div></div>
+<div class="frames"><figure><svg viewBox="0 0 240 160" role="img" aria-label="Heel drops, step 1: Stand tall, arms relaxed"><use href="#heel_drop-0"/></svg><figcaption><b>1</b> Stand tall, arms relaxed</figcaption></figure><figure><svg viewBox="0 0 240 160" role="img" aria-label="Heel drops, step 2: Rise onto toes, then drop your heels with a firm thud"><use href="#heel_drop-1"/></svg><figcaption><b>2</b> Rise onto toes, then drop your heels with a firm thud</figcaption></figure></div>
+<ul class="how"><li>Stand tall, holding a chair or wall lightly if you like.</li><li>Rise onto your toes.</li><li>Let your heels drop to the floor with a firm, controlled thud.</li></ul>
+<p class="tip"><b>Tip</b> That gentle jolt is the signal that keeps bone strong. Skip it if it jars your knees or hips.</p>
+<details class="prog"><summary>How this builds over 8 weeks</summary><ol class="pcs"><li class="pc" data-p="1"><span class="pw">Weeks 1-2</span><span class="pd">2 × 10</span></li><li class="pc" data-p="2"><span class="pw">Weeks 3-4</span><span class="pd">2 × 15</span></li><li class="pc" data-p="3"><span class="pw">Weeks 5-6</span><span class="pd">3 × 15</span></li><li class="pc" data-p="4"><span class="pw">Weeks 7-8</span><span class="pd">3 × 20</span></li></ol></details>
+</li><li class="ex">
+<div class="exhead"><label class="tick"><input type="checkbox" class="chk" data-day="sat" data-i="2" id="c-sat-2"><span class="box" aria-hidden="true"></span><span class="sr">Done: Step-ups</span></label>
+<div class="exname"><h3>Step-ups</h3><p class="dose"><span class="dnow" data-doses="[&quot;2 \u00d7 6 each leg&quot;, &quot;2 \u00d7 8 each leg&quot;, &quot;3 \u00d7 8 each leg&quot;, &quot;3 \u00d7 10 each leg&quot;]">2 × 6 each leg</span></p></div></div>
+<div class="frames"><figure><svg viewBox="0 0 240 160" role="img" aria-label="Step-ups, step 1: Place one whole foot on the step"><use href="#step_up-0"/></svg><figcaption><b>1</b> Place one whole foot on the step</figcaption></figure><figure><svg viewBox="0 0 240 160" role="img" aria-label="Step-ups, step 2: Press through it and stand tall"><use href="#step_up-1"/></svg><figcaption><b>2</b> Press through it and stand tall</figcaption></figure></div>
+<ul class="how"><li>Face a low step or the bottom stair, near a rail or wall if possible.</li><li>Place one whole foot on the step and press through it to stand tall.</li><li>Step down slowly. Finish all reps, then lead with the other foot.</li></ul>
+<p class="tip"><b>Tip</b> Use the rail for the first two weeks.</p>
+<details class="prog"><summary>How this builds over 8 weeks</summary><ol class="pcs"><li class="pc" data-p="1"><span class="pw">Weeks 1-2</span><span class="pd">2 × 6 each leg</span></li><li class="pc" data-p="2"><span class="pw">Weeks 3-4</span><span class="pd">2 × 8 each leg</span></li><li class="pc" data-p="3"><span class="pw">Weeks 5-6</span><span class="pd">3 × 8 each leg</span></li><li class="pc" data-p="4"><span class="pw">Weeks 7-8</span><span class="pd">3 × 10 each leg</span></li></ol></details>
+</li><li class="ex">
+<div class="exhead"><label class="tick"><input type="checkbox" class="chk" data-day="sat" data-i="3" id="c-sat-3"><span class="box" aria-hidden="true"></span><span class="sr">Done: Split squat</span></label>
+<div class="exname"><h3>Split squat</h3><p class="dose"><span class="dnow" data-doses="[&quot;2 \u00d7 6 each leg&quot;, &quot;2 \u00d7 8 each leg&quot;, &quot;3 \u00d7 8 each leg&quot;, &quot;3 \u00d7 10 each leg&quot;]">2 × 6 each leg</span></p></div></div>
+<div class="frames"><figure><svg viewBox="0 0 240 160" role="img" aria-label="Split squat, step 1: Step one foot back, hands on hips"><use href="#split_squat-0"/></svg><figcaption><b>1</b> Step one foot back, hands on hips</figcaption></figure><figure><svg viewBox="0 0 240 160" role="img" aria-label="Split squat, step 2: Bend both knees straight down, then press up"><use href="#split_squat-1"/></svg><figcaption><b>2</b> Bend both knees straight down, then press up</figcaption></figure></div>
+<ul class="how"><li>Stand with one foot a long step behind the other, hands on hips or on a chair back.</li><li>Bend both knees and lower straight down, back knee heading for the floor.</li><li>Press up through the front foot. Finish all reps, then swap legs.</li></ul>
+<p class="tip"><b>Tip</b> Keep the front knee above your ankle, not past your toes.</p>
+<details class="prog"><summary>How this builds over 8 weeks</summary><ol class="pcs"><li class="pc" data-p="1"><span class="pw">Weeks 1-2</span><span class="pd">2 × 6 each leg</span></li><li class="pc" data-p="2"><span class="pw">Weeks 3-4</span><span class="pd">2 × 8 each leg</span></li><li class="pc" data-p="3"><span class="pw">Weeks 5-6</span><span class="pd">3 × 8 each leg</span></li><li class="pc" data-p="4"><span class="pw">Weeks 7-8</span><span class="pd">3 × 10 each leg</span></li></ol></details>
+</li><li class="ex">
+<div class="exhead"><label class="tick"><input type="checkbox" class="chk" data-day="sat" data-i="4" id="c-sat-4"><span class="box" aria-hidden="true"></span><span class="sr">Done: Brisk march</span></label>
+<div class="exname"><h3>Brisk march</h3><p class="dose"><span class="dnow" data-doses="[&quot;1 min&quot;, &quot;90 sec&quot;, &quot;2 min&quot;, &quot;3 min&quot;]">1 min</span></p></div></div>
+<div class="frames"><figure><svg viewBox="0 0 240 160" role="img" aria-label="Brisk march, step 1: Lift one knee, swing the opposite arm"><use href="#march-0"/></svg><figcaption><b>1</b> Lift one knee, swing the opposite arm</figcaption></figure><figure><svg viewBox="0 0 240 160" role="img" aria-label="Brisk march, step 2: Switch sides, keep tall and steady"><use href="#march-1"/></svg><figcaption><b>2</b> Switch sides, keep tall and steady</figcaption></figure></div>
+<ul class="how"><li>March briskly, lifting your knees toward hip height.</li><li>Swing your arms and keep the pace up enough to feel warm.</li><li>Slow down if you get breathless.</li></ul>
+<p class="tip"><b>Tip</b> Walking briskly on the spot counts as bone-loading exercise.</p>
+<details class="prog"><summary>How this builds over 8 weeks</summary><ol class="pcs"><li class="pc" data-p="1"><span class="pw">Weeks 1-2</span><span class="pd">1 min</span></li><li class="pc" data-p="2"><span class="pw">Weeks 3-4</span><span class="pd">90 sec</span></li><li class="pc" data-p="3"><span class="pw">Weeks 5-6</span><span class="pd">2 min</span></li><li class="pc" data-p="4"><span class="pw">Weeks 7-8</span><span class="pd">3 min</span></li></ol></details>
+</li></ol>
+<p class="banner" role="status" hidden>That is today's session done. Lovely work.</p>
+</section>
+<section class="session" id="sun" data-day="sun" data-n="3" aria-labelledby="h-sun">
+<div class="shead"><div><p class="kicker">Sunday · about 10 minutes</p><h2 id="h-sun">Easy reset</h2><p class="why">A light day. A stroll and some stretching help everything recover.</p></div>
+<div class="ring" aria-hidden="true"><svg viewBox="0 0 44 44"><circle class="rbg" cx="22" cy="22" r="18"/><circle class="rfg" cx="22" cy="22" r="18" pathLength="100"/></svg><span class="rt">0/3</span></div></div>
+<ol class="exlist"><li class="ex">
+<div class="exhead"><label class="tick"><input type="checkbox" class="chk" data-day="sun" data-i="0" id="c-sun-0"><span class="box" aria-hidden="true"></span><span class="sr">Done: Easy walk</span></label>
+<div class="exname"><h3>Easy walk</h3><p class="dose"><span class="dnow" data-doses="[&quot;10 min&quot;, &quot;10 min&quot;, &quot;12 min&quot;, &quot;15 min&quot;]">10 min</span></p></div></div>
+<div class="frames"><figure><svg viewBox="0 0 240 160" role="img" aria-label="Easy walk, step 1: Stride out, tall and relaxed"><use href="#march-0"/></svg><figcaption><b>1</b> Stride out, tall and relaxed</figcaption></figure><figure><svg viewBox="0 0 240 160" role="img" aria-label="Easy walk, step 2: Swing your arms naturally"><use href="#march-1"/></svg><figcaption><b>2</b> Swing your arms naturally</figcaption></figure></div>
+<ul class="how"><li>Walk outside, or around the house, at a comfortable pace.</li><li>Any pace you enjoy is the right pace.</li><li>Wear shoes with a little grip and cushioning.</li></ul>
+<p class="tip"><b>Tip</b> Fresh air and daylight are part of the recovery.</p>
+<details class="prog"><summary>How this builds over 8 weeks</summary><ol class="pcs"><li class="pc" data-p="1"><span class="pw">Weeks 1-2</span><span class="pd">10 min</span></li><li class="pc" data-p="2"><span class="pw">Weeks 3-4</span><span class="pd">10 min</span></li><li class="pc" data-p="3"><span class="pw">Weeks 5-6</span><span class="pd">12 min</span></li><li class="pc" data-p="4"><span class="pw">Weeks 7-8</span><span class="pd">15 min</span></li></ol></details>
+</li><li class="ex">
+<div class="exhead"><label class="tick"><input type="checkbox" class="chk" data-day="sun" data-i="1" id="c-sun-1"><span class="box" aria-hidden="true"></span><span class="sr">Done: Cat and cow</span></label>
+<div class="exname"><h3>Cat and cow</h3><p class="dose"><span class="dnow" data-doses="[&quot;6 rounds&quot;, &quot;8 rounds&quot;, &quot;10 rounds&quot;, &quot;10 slow rounds&quot;]">6 rounds</span></p></div></div>
+<div class="frames"><figure><svg viewBox="0 0 240 160" role="img" aria-label="Cat and cow, step 1: Cat: tuck chin, round your back up"><use href="#cat_cow-0"/></svg><figcaption><b>1</b> Cat: tuck chin, round your back up</figcaption></figure><figure><svg viewBox="0 0 240 160" role="img" aria-label="Cat and cow, step 2: Cow: lift chest and tailbone, belly sinks"><use href="#cat_cow-1"/></svg><figcaption><b>2</b> Cow: lift chest and tailbone, belly sinks</figcaption></figure></div>
+<ul class="how"><li>Start on hands and knees, hands under shoulders, knees under hips.</li><li>Breathe out, round your back up and tuck your chin.</li><li>Breathe in, lift your chest and tailbone and let your belly sink.</li></ul>
+<p class="tip"><b>Tip</b> Move with your breath. Slip a folded towel under your knees if they complain.</p>
+<details class="prog"><summary>How this builds over 8 weeks</summary><ol class="pcs"><li class="pc" data-p="1"><span class="pw">Weeks 1-2</span><span class="pd">6 rounds</span></li><li class="pc" data-p="2"><span class="pw">Weeks 3-4</span><span class="pd">8 rounds</span></li><li class="pc" data-p="3"><span class="pw">Weeks 5-6</span><span class="pd">10 rounds</span></li><li class="pc" data-p="4"><span class="pw">Weeks 7-8</span><span class="pd">10 slow rounds</span></li></ol></details>
+</li><li class="ex">
+<div class="exhead"><label class="tick"><input type="checkbox" class="chk" data-day="sun" data-i="2" id="c-sun-2"><span class="box" aria-hidden="true"></span><span class="sr">Done: Child&#x27;s pose</span></label>
+<div class="exname"><h3>Child&#x27;s pose</h3><p class="dose"><span class="dnow" data-doses="[&quot;30 sec&quot;, &quot;2 \u00d7 30 sec&quot;, &quot;2 \u00d7 40 sec&quot;, &quot;2 \u00d7 45 sec&quot;]">30 sec</span></p></div></div>
+<div class="frames"><figure><svg viewBox="0 0 240 160" role="img" aria-label="Child&#x27;s pose, step 1: Start on hands and knees"><use href="#childs_pose-0"/></svg><figcaption><b>1</b> Start on hands and knees</figcaption></figure><figure><svg viewBox="0 0 240 160" role="img" aria-label="Child&#x27;s pose, step 2: Sit back toward your heels and rest your head"><use href="#childs_pose-1"/></svg><figcaption><b>2</b> Sit back toward your heels and rest your head</figcaption></figure></div>
+<ul class="how"><li>Start on hands and knees.</li><li>Sit your hips back toward your heels and rest your forehead down, arms stretched ahead.</li><li>Breathe slowly into your back.</li></ul>
+<p class="tip"><b>Tip</b> Put a cushion between your calves and thighs if it feels tight.</p>
+<details class="prog"><summary>How this builds over 8 weeks</summary><ol class="pcs"><li class="pc" data-p="1"><span class="pw">Weeks 1-2</span><span class="pd">30 sec</span></li><li class="pc" data-p="2"><span class="pw">Weeks 3-4</span><span class="pd">2 × 30 sec</span></li><li class="pc" data-p="3"><span class="pw">Weeks 5-6</span><span class="pd">2 × 40 sec</span></li><li class="pc" data-p="4"><span class="pw">Weeks 7-8</span><span class="pd">2 × 45 sec</span></li></ol></details>
+</li></ol>
+<p class="banner" role="status" hidden>That is today's session done. Lovely work.</p>
+</section>
+
+<section class="block" aria-labelledby="h-plan">
+ <h2 id="h-plan">How the eight weeks build</h2>
+ <p>Every move gets a little more demanding every two weeks. Tap the arrows at the top to change week.</p>
+ <ol class="phasegrid"><li class="pcard" data-p="1"><p class="pw">Weeks 1-2</p><h3>Foundation</h3><p>Learn each move slowly. Use a chair or wall for support and keep the weights light.</p></li><li class="pcard" data-p="2"><p class="pw">Weeks 3-4</p><h3>Build</h3><p>A few more repetitions and longer holds. Less hand support.</p></li><li class="pcard" data-p="3"><p class="pw">Weeks 5-6</p><h3>Strengthen</h3><p>A third set joins most moves and the weights go up a little.</p></li><li class="pcard" data-p="4"><p class="pw">Weeks 7-8</p><h3>Challenge</h3><p>The strongest version of every move. Slow lowering, longer pauses.</p></li></ol>
+</section>
+
+<section class="block" aria-labelledby="h-kit">
+ <h2 id="h-kit">What you need</h2>
+ <ul class="kit"><li>A sturdy chair without wheels</li><li>An exercise mat or thick towel</li><li>Two light dumbbells (1-2 kg to start)</li><li>A light resistance band</li><li>A bottom stair or low step</li><li>A free stretch of wall</li></ul>
+ <p class="print-note">To print the whole week, use your browser's print command (Ctrl or Cmd + P).</p>
+</section>
+</main>
+<footer>Progress is saved on this device only.</footer>
+</div>
+<div class="timer" id="timer" role="region" aria-label="Rest timer"><div class="in"><div class="lbl" id="tlabel" aria-live="polite">Rest timer<small>Tap a time after each set</small></div><span class="count" id="tcount" aria-hidden="true"></span><button type="button" data-rest="30">30s</button><button type="button" data-rest="45">45s</button><button type="button" data-rest="60">60s</button><button type="button" class="stop" id="tstop" aria-label="Clear timer">✕</button></div></div>
+<script>
+(function(){
+  var root=document.documentElement; root.classList.add('js'); document.body.classList.add('hastimer');
+  var DAYS=['mon','tue','wed','thu','fri','sat','sun'], KEY='dailytwelve.v1';
+  var mem=null;
+  function load(){try{var v=localStorage.getItem(KEY);return v?JSON.parse(v):null}catch(e){return mem}}
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){mem=state}}
+  function mondayOf(d){var x=new Date(d.getFullYear(),d.getMonth(),d.getDate());x.setDate(x.getDate()-((x.getDay()+6)%7));return x}
+  function iso(d){return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
+  function parse(s){var p=s.split('-');return new Date(+p[0],+p[1]-1,+p[2])}
+  var state=load()||{}; if(!state.start||isNaN(parse(state.start))) state.start=iso(mondayOf(new Date())); if(!state.done) state.done={};
+  function week(){var diff=Math.round((mondayOf(new Date())-parse(state.start))/604800000);return Math.min(8,Math.max(1,diff+1))}
+  function setWeek(w){var m=mondayOf(new Date());m.setDate(m.getDate()-(w-1)*7);state.start=iso(m);save();render()}
+  var todayIdx=(new Date().getDay()+6)%7, cur=DAYS[todayIdx];
+  var h=(location.hash||'').replace('#',''); if(DAYS.indexOf(h)>-1) cur=h;
+  var $=function(s,c){return (c||document).querySelector(s)}, $$=function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s))};
+  var PH=['Foundation','Build','Strengthen','Challenge'];
+
+  function render(){
+    var w=week(), p=Math.ceil(w/2);
+    document.body.setAttribute('data-phase',p);
+    $('#wk').textContent='Week '+w+' of 8'; $('#ph').textContent=PH[p-1]+' phase';
+    $('#wprev').disabled=w<=1; $('#wnext').disabled=w>=8;
+    $$('.dnow').forEach(function(el){try{el.textContent=JSON.parse(el.getAttribute('data-doses'))[p-1]}catch(e){}});
+    var total=0;
+    $$('.session').forEach(function(s){
+      var d=s.getAttribute('data-day'), n=+s.getAttribute('data-n'), arr=state.done['w'+w+'-'+d]||[];
+      $$('.chk',s).forEach(function(c){var on=arr.indexOf(+c.getAttribute('data-i'))>-1;c.checked=on;c.closest('.ex').classList.toggle('is-done',on)});
+      var k=arr.length; $('.rt',s).textContent=k+'/'+n; $('.rfg',s).style.strokeDasharray=(k/n*100)+' 100';
+      $('.banner',s).hidden=k<n;
+      var tab=$('.day[data-day="'+d+'"]'); tab.classList.toggle('done',k>=n); tab.classList.toggle('today',DAYS.indexOf(d)===todayIdx);
+      s.classList.toggle('active',d===cur);
+      tab.setAttribute('aria-current',d===cur?'true':'false');
+      for(var wi=1;wi<=8;wi++){var a=state.done['w'+wi+'-'+d]; if(a&&a.length>=n) total++}
+    });
+    $('#overall').textContent=total+' of 56 sessions done across the eight weeks';
+  }
+  function setDay(d){cur=d;try{history.replaceState(null,'','#'+d)}catch(e){}render();window.scrollTo(0,0)}
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('.day'); if(a){e.preventDefault();setDay(a.getAttribute('data-day'))}
+  });
+  window.addEventListener('hashchange',function(){var x=location.hash.replace('#','');if(DAYS.indexOf(x)>-1){cur=x;render()}});
+  document.addEventListener('change',function(e){
+    var c=e.target; if(!c.classList||!c.classList.contains('chk'))return;
+    var k='w'+week()+'-'+c.getAttribute('data-day'), arr=state.done[k]||[], i=+c.getAttribute('data-i'), at=arr.indexOf(i);
+    if(c.checked&&at<0)arr.push(i); if(!c.checked&&at>-1)arr.splice(at,1);
+    state.done[k]=arr; save(); render();
+  });
+  $('#wprev').addEventListener('click',function(){setWeek(Math.max(1,week()-1))});
+  $('#wnext').addEventListener('click',function(){setWeek(Math.min(8,week()+1))});
+
+  /* rest timer */
+  var tm=$('#timer'), tn=$('#tcount'), tl=$('#tlabel'), left=0, iv=null, actx=null;
+  function beep(){try{var C=window.AudioContext||window.webkitAudioContext;if(!C)return;actx=actx||new C();var o=actx.createOscillator(),g=actx.createGain();o.connect(g);g.connect(actx.destination);o.frequency.value=660;g.gain.value=.12;o.start();o.stop(actx.currentTime+.4)}catch(e){}try{navigator.vibrate&&navigator.vibrate(200)}catch(e){}}
+  function fmt(s){return s}
+  function stopT(){clearInterval(iv);iv=null;tm.classList.remove('run','fin');tn.textContent='';tl.innerHTML='Rest timer<small>Tap a time after each set</small>'}
+  function startT(s){
+    clearInterval(iv);left=s;tm.classList.remove('fin');tm.classList.add('run');tn.textContent=fmt(left);tl.innerHTML='Resting<small>Breathe and shake out your arms</small>';
+    try{var C=window.AudioContext||window.webkitAudioContext;if(C){actx=actx||new C();if(actx.resume)actx.resume()}}catch(e){}
+    iv=setInterval(function(){left--;tn.textContent=fmt(left);if(left<=0){clearInterval(iv);iv=null;tm.classList.remove('run');tm.classList.add('fin');tn.textContent='Go';tl.innerHTML='Rest over<small>Ready for the next set</small>';beep();setTimeout(function(){if(!iv)stopT()},5000)}},1000);
+  }
+  $$('[data-rest]').forEach(function(b){b.addEventListener('click',function(){startT(+b.getAttribute('data-rest'))})});
+  $('#tstop').addEventListener('click',stopT);
+  try{var hr=new Date().getHours();$('#hello').textContent=(hr<12?'Good morning':hr<18?'Good afternoon':'Good evening')+', Linda'}catch(e){}
+  stopT(); render();
+})();
+</script>
+</body>
+</html>
