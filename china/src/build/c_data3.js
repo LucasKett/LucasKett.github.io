@@ -37,21 +37,16 @@ TRIP.legs = [
 {id:"c11",a:9,b:10,segs:[["day",[9,10,9]]],title:"Fast train to Guanghan North, then a taxi",time:"About 18 min + 16 min each way",tt:"About 40 km each way",price:[9.5,9.5],ptxt:"About ¥18 train + ¥20 taxi each way",est:true,status:"day"},
 {id:"c12",a:9,b:11,date:"2026-11-25",segs:[["rail",[9,"neijiang",11]]],title:"Fast train Chengdu East → Chongqing",time:"About 1–1.5 h; trains all day",tt:"About 300 km",price:[10.8,17.2],ptxt:"About ¥96–154 second class at face value",est:true,status:"day"},
 {id:"c13b",a:11,b:11,date:"2026-11-27",segs:[["day",[11,12,11]]],title:"Fast train to Wulong South and the tourist coach, there and back",time:"34 min + about 50 min each way; last coach back about 17:30–18:00",tt:"About 170 km each way",price:[23.5,24.9],ptxt:"From ¥76 train + ¥10–16 coach each way at face value; train shown at Trip.com price",est:true,status:"day"},
-{id:"c14",a:11,b:13,via:[15],date:"2026-11-28",segs:[["rail",[11,"guiyang","liupanshui","qujing",15]],["rail",[15,"chuxiong","xiaguan"]],["road",["xiaguan","jianchuan",13]]],title:"Night train K691, hard sleeper, then the fast train to Dali and buses to Shaxi",time:"18:13 → about 06:00 Kunming main station, via Guiyang; Dali about 2 h; buses about 2 h + 1 h",tt:"About 1,100 km by rail, then 330 km and 130 km",price:[55.9,60.6],ptxt:"¥215 + est. ¥135–160 + ¥35 + ¥15 at face value; price shown is Trip.com, about 25% more",est:true,status:"week"},
-{id:"c15",a:13,b:14,date:"2026-12-01",segs:[["road",[13,"jianchuan","lijiang"]]],title:"Bus to Lijiang",time:"08:30, 10:30, 14:30 or 16:30 (2011 listing); about 2.5 h",tt:"About 130 km",price:[2.4,4.5],ptxt:"¥21 (2011), or minibus + bus via Jianchuan about ¥35–40",est:true,status:"check"},
-{id:"c15b",a:14,b:14,date:"2026-12-02",segs:[["road",["lijiang","qiaotou",14]]],title:"Bus to the trailhead at Naxi Family",time:"08:30–09:30 from Lijiang bus station; about 2 h",tt:"About 60 km",price:[2.2,4.5],ptxt:"¥20–40",est:true,status:"day"},
-{id:"c16",a:14,b:15,date:"2026-12-03",segs:[["road",[14,"qiaotou","lijiang"]],["rail",["lijiang","xiaguan","chuxiong",15]]],title:"Bus back to Lijiang, then night train K6141, hard sleeper",time:"Bus about 13:40 or 14:20, in about 17:00; train 23:11 → 06:10 Kunming main station",tt:"About 60 km by road, about 520 km by rail",price:[21.3,23.9],ptxt:"¥40–50 bus + est. ¥120–130 hard sleeper at face value; train shown at Trip.com price",est:true,status:"week"},
-{id:"c17",a:15,b:16,date:"2026-12-04",segs:[["rail",[15,"yuxi","mengzi","pingbian",16]]],title:"Train C552 from Kunming main station",time:"About 08:25 → 13:00 Hekou North",tt:"About 400 km",price:[12.7,12.7],ptxt:"Est. ¥91 at face value; price shown is Trip.com, about 25% more",est:true,status:"week"},
-{id:"c18",a:16,b:17,date:"2026-12-04",segs:[["road","@laobac"]],title:"Taxi to the bridge, walk across, bus from Lao Cai",time:"Buses about every 30 min, 06:00–18:00; 1.5–2 h",tt:"TomTom: 64 km, about 1 h 40 min by car",price:[3.0,4.2],ptxt:"¥14 taxi + 50,000–90,000 dong bus",est:true,status:"day"},
-{id:"c19",a:17,b:16,date:"2026-12-07",segs:[["road","@laobac~"]],title:"Bus to Lao Cai, walk back over the bridge",time:"Early morning, to make the 13:30 train; 1.5–2 h",tt:"TomTom: 64 km",price:[1.45,2.61],ptxt:"50,000–90,000 dong",est:true,status:"day"},
-{id:"c20",a:16,b:18,date:"2026-12-07",segs:[["rail",[16,"pingbian","mengzi",18]]],title:"Train C560 from Hekou North",time:"13:30 → 16:00 (Mengzi 14:44)",tt:"About 210 km",price:[5.8,5.8],ptxt:"About ¥41 at face value; price shown is Trip.com, about 25% more",est:true,status:"week"},
-{id:"c21",a:18,b:19,date:"2026-12-10",segs:[["road",[18,"nansha","xinjie",19]]],title:"Bus to Xinjie, then a minivan to Pugaolao",time:"About every 30 min; 3 h + 30 min",tt:"About 120 km",price:[7.8,7.8],ptxt:"About ¥50 + ¥20",est:true,status:"check"},
-{id:"c22",a:19,b:20,date:"2026-12-17",segs:[["road",[19,"xinjie","nansha","manhao",20]]],title:"Bus to Jinping",time:"Not checked; est. 3–4 h",tt:"About 150 km",price:[5.6,10.1],ptxt:"Est. ¥50–90",est:true,status:"check",
- note:"No timetable found. If there's no direct bus, go via Nansha or Mengzi (Mengzi → Jinping 2–3 h)."},
-{id:"c23",a:20,b:20,date:"2026-12-18",segs:[["day",[20,"mengla",20]]],title:"Shared car to the Mengla market and hot springs",time:"Full day",tt:"About 50 km each way",price:[5.6,9],ptxt:"¥50–80 a seat for the day",est:true,status:"day"},
-{id:"c24",a:20,b:20,date:"2026-12-19",segs:[["day",[20,"jinshuihe",20]]],title:"Shared car to the Jinshuihe border market",time:"Morning",tt:"About 40 km each way",price:[5.6,9],ptxt:"¥50–80 a seat",est:true,status:"day"},
-{id:"c25",a:20,b:16,date:"2026-12-20",segs:[["road",[20,"jph1",16]]],title:"Bus or shared car to Hekou",time:"Not checked; est. 3 h",tt:"About 130 km",price:[5.6,9],ptxt:"Est. ¥50–80",est:true,status:"check"},
-{id:"c26",a:16,b:21,date:"2026-12-21",segs:[["road","@laohan"]],title:"Bus or limousine van from Lao Cai to Hanoi",time:"4.5–5.5 h; cross in the morning, buses through the day",tt:"TomTom: 293 km, about 4 h 45 min by car",price:[5.2,8.2],ptxt:"US$7–11",est:true,status:"ahead"}
+{id:"c14",a:11,b:13,date:"2026-12-01",segs:[["rail",[11,"guiyang","liupanshui","qujing",13]]],title:"Fast train Chongqing → Kunming",time:"Earlier in the day; about 5 h",tt:"About 700 km",price:[38.3,43.1],ptxt:"About ¥342–385 second class",est:true,status:"day"},
+{id:"c15",a:13,b:14,date:"2026-12-02",segs:[["rail",[13,"yuxi","mengzi","pingbian",14]]],title:"Train C4241 from Kunming main station",time:"07:12 → 12:47 Hekou North (C552 08:23 → 13:08 as backup)",tt:"About 400 km",price:[12.7,13.4],ptxt:"About ¥91–120",est:true,status:"day"},
+{id:"c16",a:14,b:15,date:"2026-12-02",segs:[["road","@laobac"]],title:"Taxi to the bridge, walk across, bus from Lao Cai",time:"Buses about every 30 min, 06:00–18:00; 1.5–2 h",tt:"TomTom: 64 km, about 1 h 40 min by car",price:[3.0,4.2],ptxt:"¥14 taxi + 50,000–90,000 dong bus",est:true,status:"day"},
+{id:"c17",a:15,b:14,date:"2026-12-07",segs:[["road","@laobac~"]],title:"Bus to Lao Cai, walk back over the bridge",time:"Early morning; 1.5–2 h",tt:"TomTom: 64 km",price:[1.45,2.61],ptxt:"50,000–90,000 dong",est:true,status:"day"},
+{id:"c18",a:14,b:16,via:[13],date:"2026-12-07",segs:[["rail",[14,"pingbian","mengzi","yuxi",13]],["rail",[13,"chuxiong","xiaguan"]],["road",["xiaguan","jianchuan",16]]],title:"Train to Kunming, fast train to Dali (a night there), then buses to Shaxi",time:"Mon 7 afternoon and evening; Tue 8 about 2.5 h by bus",tt:"About 400 + 330 km by rail, 130 km by road",price:[32.5,36.4],ptxt:"About ¥91–120 + ¥145 + ¥57",est:true,status:"check"},
+{id:"c19",a:16,b:17,date:"2026-12-13",segs:[["road",[16,"jianchuan","lijiang"]]],title:"Bus to Lijiang",time:"About 2.5 h",tt:"About 130 km",price:[2.4,4.5],ptxt:"Minibus + bus via Jianchuan about ¥35–40",est:true,status:"check"},
+{id:"c19b",a:17,b:17,date:"2026-12-14",segs:[["road",["lijiang","qiaotou",17]]],title:"Bus to the trailhead at Naxi Family",time:"08:30–09:30 from Lijiang bus station; about 2 h",tt:"About 60 km",price:[2.2,4.5],ptxt:"¥20–40",est:true,status:"ahead"},
+{id:"c20",a:17,b:13,date:"2026-12-15",segs:[["road",[17,"qiaotou","lijiang"]],["rail",["lijiang","xiaguan","chuxiong",13]]],title:"Bus back to Lijiang, then night train K6141, hard sleeper",time:"Bus about 13:40 or 14:20; train 23:11 → 06:10 Kunming main station",tt:"About 60 km by road, about 520 km by rail",price:[15.8,17.5],ptxt:"Bus ¥20–35 + ¥122.5 hard sleeper",est:true,status:"ahead"},
+{id:"c21",a:13,b:14,date:"2026-12-16",segs:[["rail",[13,"yuxi","mengzi","pingbian",14]]],title:"Train C4241 from Kunming main station",time:"07:12 → 12:47 Hekou North",tt:"About 400 km",price:[12.7,13.4],ptxt:"About ¥91–120",est:true,status:"ahead"},
+{id:"c22",a:14,b:18,date:"2026-12-16",segs:[["road","@laohan"]],title:"Over the bridge, bus or limousine van from Lao Cai to Hanoi",time:"4.5–5.5 h; buses through the day",tt:"TomTom: 293 km, about 4 h 45 min by car",price:[5.2,8.2],ptxt:"US$7–11",est:true,status:"ahead"}
 ];
 
 /* [date, stop, title, summary, travel day] */
@@ -79,30 +74,25 @@ TRIP.days = [
 ["2026-11-25",11,"Chengdu → Panda Valley → Chongqing","Pandas early, then the fast train.",1],
 ["2026-11-26",11,"Chongqing","Cable car, Liziba monorail, night views.",0],
 ["2026-11-27",12,"Chongqing → Wulong → Chongqing","Three Natural Bridges, Longshui Gorge.",0],
-["2026-11-28",11,"Chongqing → night train","Hongen Temple or Ciqikou, K691 at 18:13.",1],
-["2026-11-29",13,"Night train → Kunming → Dali → Shaxi","Fast train, buses via Jianchuan.",1],
-["2026-11-30",13,"Shaxi → Shibaoshan → Shaxi","Cliff temples, Yujin Bridge, river villages.",0],
-["2026-12-01",14,"Shaxi → Lijiang","Bus, leave the big bag at the hostel.",1],
-["2026-12-02",14,"Lijiang → Tiger Leaping Gorge","Bus to Naxi Family, the 28 Bends, a night at Halfway or Tea Horse.",1],
-["2026-12-03",15,"Gorge → Lijiang → night train","Down to Tina's, bus back, K6141 at 23:11.",1],
-["2026-12-04",17,"Night train → Kunming → Hekou → Lao Cai → Bac Ha","C552 at 08:25, out of China, bus to Bac Ha.",1],
-["2026-12-05",17,"Bac Ha → Can Cau → Bac Ha","Saturday market.",0],
-["2026-12-06",17,"Bac Ha","Sunday market, Flower Hmong hamlets.",0],
-["2026-12-07",18,"Bac Ha → Lao Cai → Hekou → Jianshui","Early bus, back into China on a new 30 days, train C560.",1],
-["2026-12-08",18,"Jianshui","Zhu Family Garden and the Confucian temple.",0],
-["2026-12-09",18,"Jianshui","Tuanshan and the Twin Dragon Bridge.",0],
-["2026-12-10",19,"Jianshui → Xinjie → Pugaolao","Bus and minivan to the terraces.",1],
-["2026-12-11",19,"Yuanyang terraces","Duoyishu sunrise.",0],
-["2026-12-12",19,"Yuanyang terraces","Sunset viewpoint, Xinjie market.",0],
-["2026-12-13",19,"Yuanyang terraces","Village walks.",0],
-["2026-12-14",19,"Yuanyang terraces","Azheke.",0],
-["2026-12-15",19,"Yuanyang terraces","Slow day.",0],
-["2026-12-16",19,"Yuanyang terraces","Xinjie market.",0],
-["2026-12-17",20,"Yuanyang → Jinping","Bus down to the border county.",1],
-["2026-12-18",20,"Jinping → Mengla → Jinping","Tiger-day market and hot springs.",0],
-["2026-12-19",20,"Jinping → Jinshuihe → Jinping","Saturday border market.",0],
-["2026-12-20",16,"Jinping → Hekou","Last night in China.",1],
-["2026-12-21",21,"Hekou → Lao Cai → Hanoi","Out of China for good. Christmas base.",1]
+["2026-11-28",11,"Chongqing","Fever; resting.",0],
+["2026-11-29",11,"Chongqing","Resting.",0],
+["2026-11-30",11,"Chongqing","Resting.",0],
+["2026-12-01",13,"Chongqing → Kunming","Fast train earlier in the day; easy evening.",1],
+["2026-12-02",15,"Kunming → Hekou → Lao Cai → Bac Ha","C4241 at 07:12, out of China, bus up to Bac Ha.",1],
+["2026-12-03",15,"Bac Ha","Rest.",0],
+["2026-12-04",15,"Bac Ha","Flower Hmong hamlets.",0],
+["2026-12-05",15,"Bac Ha → Can Cau → Bac Ha","Saturday market, if you feel like it.",0],
+["2026-12-06",15,"Bac Ha","Sunday market.",0],
+["2026-12-07",16,"Bac Ha → Hekou → Kunming → Dali","Back into China on a new 30 days.",1],
+["2026-12-08",16,"Dali → Shaxi","Buses via Jianchuan.",1],
+["2026-12-09",16,"Shaxi → Shibaoshan → Shaxi","Cliff temples.",0],
+["2026-12-10",16,"Shaxi","Yujin Bridge and the river villages.",0],
+["2026-12-11",16,"Shaxi","Nothing planned.",0],
+["2026-12-12",16,"Shaxi","Nothing planned.",0],
+["2026-12-13",17,"Shaxi → Lijiang","Bus, leave the big bag at the hostel.",1],
+["2026-12-14",17,"Lijiang → Tiger Leaping Gorge","Naxi Family, the 28 Bends, a night at Halfway or Tea Horse.",1],
+["2026-12-15",17,"Gorge → Lijiang → night train","Down to Tina's, bus back, K6141 at 23:11.",1],
+["2026-12-16",18,"Night train → Kunming → Hekou → Lao Cai → Hanoi","C4241 at 07:12, out of China, bus to Hanoi.",1]
 ];
 
 TRIP.bookings = [
@@ -119,20 +109,18 @@ TRIP.bookings = [
 {id:"cdbed",title:"Chengdu hostel, 5 nights",when:"Wed 18 – Mon 23 Nov",due:"2026-11-17",on:"2026-11-18",stop:9,note:"Poshpacker Mix (a friend's pick) or Sonderia/Lazybones. The Niuwangmiao metro area was also suggested."},
 {id:"panda",title:"Panda Valley ticket",when:"Wed 25 Nov",due:"2026-11-24",on:"2026-11-25",stop:9,note:"Online only, up to 7 days ahead: the Panda Valley site or WeChat account, passport number. ¥55."},
 {id:"sxd",title:"Sanxingdui Museum ticket",when:"Date to fit in",stop:10,note:"On sale at 20:00 five days before through the museum's WeChat account; choose 护照 (passport). ¥72."},
-{id:"cqbed",title:"Chongqing hostel, 3 nights",when:"Wed 25 – Sat 28 Nov",due:"2026-11-23",on:"2026-11-25",stop:11,note:"Desti Youth Park (Liberation Monument). Ask to keep bags on Saturday until the 18:13 train."},
+{id:"cqbed",title:"Chongqing hostel, 6 nights",when:"Wed 25 Nov – Tue 1 Dec",due:"2026-11-23",on:"2026-11-25",stop:11,note:"Desti Youth Park (Liberation Monument)."},
 {id:"wltrain",title:"Wulong train there and back",when:"Fri 27 Nov",due:"2026-11-25",on:"2026-11-27",stop:12,note:"Chongqing East → Wulong South around 08:00, back late afternoon. Park ticket buying not checked."},
 {id:"k691",title:"Night train K691 Chongqing West → Kunming, hard sleeper, and the fast train on to Dali",when:"Sat 28 – Sun 29 Nov",due:"2026-11-21",on:"2026-11-28",stop:11,note:"About 15 days ahead. Book the Dali train for Sun 29 at the same time."},
-{id:"shaxibed",title:"Shaxi bed, 2 nights",when:"Sun 29 Nov – Tue 1 Dec",due:"2026-11-27",on:"2026-11-29",stop:13,note:"Horse Pen 46 through Hostelling International, or arrive and ask around. Ask about heating."},
-{id:"ljbed",title:"Lijiang hostel, 1 night",when:"Tue 1 Dec",due:"2026-11-29",on:"2026-12-01",stop:14,note:"Not researched yet. Near the south end of the old town; ask to keep your bag until Thursday evening."},
-{id:"gorgebed",title:"Trail guesthouse, 1 night",when:"Wed 2 Dec",due:"2026-11-30",on:"2026-12-02",stop:14,note:"Halfway (through Trip.com) or Yachajiao Manor, +86 131 8775 5882. Ask whether hikers are getting through, and book Thursday's bus back to Lijiang through them."},
-{id:"kmtrains",title:"Night train K6141 Lijiang → Kunming, and C552 Kunming → Hekou North",when:"Thu 3 – Fri 4 Dec",due:"2026-11-30",on:"2026-12-03",stop:15,note:"K6141 23:11 → 06:10, hard sleeper; C552 about 08:25 from the same station."},
-{id:"bachabed",title:"Bac Ha homestay, 3 nights",when:"Fri 4 – Mon 7 Dec",due:"2026-12-02",on:"2026-12-04",stop:17,note:"Le Chalet on Booking.com. Ask them about a ride to Can Cau on Saturday and an early bus on Monday."},
-{id:"hekoubed",title:"Hekou hotel, 1 night",when:"Sun 20 Dec",due:"2026-12-18",on:"2026-12-20",stop:16,note:"Huayu Hotel, near the border."},
-{id:"c560",title:"Train C560 Hekou North → Jianshui",when:"Mon 7 Dec, 13:30",due:"2026-12-04",on:"2026-12-07",stop:18,note:"On Trip.com or at a station counter. Same day as the early bus from Bac Ha."},
-{id:"ynbeds",title:"Jianshui and Yuanyang beds",when:"Mon 7 – Thu 17 Dec",due:"2026-12-05",on:"2026-12-07",stop:19,note:"Dianyue Youth Hostel in Jianshui; Jacky's Guesthouse in Pugaolao (7 nights: ask for a weekly rate). Ask Jacky about the bus to Jinping."},
-{id:"jinpingbed",title:"Jinping bed, 3 nights",when:"Thu 17 – Sun 20 Dec",due:"2026-12-15",on:"2026-12-17",stop:20,note:"Not found yet. If nothing turns up, stay on in Yuanyang."},
-{id:"vnbus",title:"Lao Cai → Hanoi bus",when:"Mon 21 Dec",due:"2026-12-18",on:"2026-12-21",stop:21,note:"On 12Go or at the Lao Cai bus station. Vietnam is an hour behind China."},
-{id:"xmas",title:"Christmas in Hanoi",when:"From Mon 21 Dec",due:null,stop:21,note:"Still to plan: where to stay over Christmas."}
+{id:"kmbed",title:"Kunming bed, 1 night",when:"Tue 1 Dec",due:"2026-11-30",on:"2026-12-01",stop:13,note:"Near Kunming main station (昆明站) for the 07:12 C4241."},
+{id:"bachabed",title:"Bac Ha homestay, 5 nights",when:"Wed 2 – Mon 7 Dec",due:"2026-11-30",on:"2026-12-02",stop:15,note:"Le Chalet on Booking.com. Ask about an early bus on Monday."},
+{id:"dalibed",title:"Dali bed, 1 night",when:"Mon 7 Dec",due:"2026-12-05",on:"2026-12-07",stop:16,note:"Near Dali station, for the morning bus to Shaxi."},
+{id:"shaxibed",title:"Shaxi bed, 5 nights",when:"Tue 8 – Sun 13 Dec",due:"2026-12-06",on:"2026-12-08",stop:16,note:"Horse Pen 46 through Hostelling International, or arrive and ask around. Ask about heating."},
+{id:"ljbed",title:"Lijiang hostel, 1 night",when:"Sun 13 Dec",due:"2026-12-11",on:"2026-12-13",stop:17,note:"Near the south end of the old town; ask to keep your bag until Tuesday evening."},
+{id:"gorgebed",title:"Trail guesthouse, 1 night",when:"Mon 14 Dec",due:"2026-12-12",on:"2026-12-14",stop:17,note:"Halfway (through Trip.com) or Yachajiao Manor, +86 131 8775 5882. Book Tuesday's bus back to Lijiang through them."},
+{id:"kmtrains",title:"Night train K6141 Lijiang → Kunming, and C4241 Kunming → Hekou North",when:"Tue 15 – Wed 16 Dec",due:"2026-12-12",on:"2026-12-15",stop:13,note:"K6141 23:11 → 06:10, hard sleeper; C4241 07:12 from the same station."},
+{id:"vnbus",title:"Lao Cai → Hanoi bus",when:"Wed 16 Dec",due:"2026-12-14",on:"2026-12-16",stop:18,note:"On 12Go or at the Lao Cai bus station. Vietnam is an hour behind China."},
+{id:"xmas",title:"Christmas in Hanoi",when:"From Wed 16 Dec",due:null,stop:18,note:"Still to plan: where to stay over Christmas, and what to do with the spare days."}
 ];
 
 TRIP.fees = [
@@ -141,12 +129,11 @@ TRIP.fees = [
 ["Panda Valley",6.16,6.16,9],
 ["Sanxingdui Museum",8.06,8.06,10],
 ["Wulong: Three Natural Bridges, plus Longshui Gorge if done",14,23.5,12],
-["Tiger Leaping Gorge entry",5.04,5.04,14],
-["Yuanyang terraces, three viewpoints",11.2,11.2,19]
+["Tiger Leaping Gorge entry",5.04,5.04,17],
 ];
 TRIP.extras = [
 ["Shipton's Arch: car from Kashgar plus entry",62,97,2],
-["Can Cau market: motorbike taxi there and back",6,9,17]
+["Can Cau market: motorbike taxi there and back",6,9,15]
 ];
 
 TRIP.countryLabels = [["CHINA",109.2,33.6],["MONGOLIA",104.0,43.5],["KAZAKHSTAN",80.6,43.9],["KYRGYZSTAN",75.6,40.95],["TAJIKISTAN",73.6,38.25],["PAKISTAN",74.2,34.0],["INDIA",80.0,24.6],["NEPAL",84.0,28.35],["MYANMAR",96.2,22.2],["LAOS",102.4,20.75],["VIETNAM",106.9,22.25],["BANGLADESH",90.2,23.9]];
@@ -211,12 +198,7 @@ TRIP.sourcesList = [
 ["hao86: trains from Kashgar","https://train.hao86.com/%E5%96%80%E4%BB%80/"],
 ["mychina.guide: Tashkurgan to Kashgar transport and permits (2026; secondary source)","https://mychina.guide/questions/what-options-public-transportation-tashkurgan-kashgar-need-book-tickets-advance"],
 ["mychina.guide: Tashkurgan to Kashgar bus guide (2026)","https://mychina.guide/blog/tashkurgan-to-kashgar-bus-guide-2026"],
-["Trip.com: Dianyue Youth Hostel, Jianshui","https://uk.trip.com/hotels/jianshui-hotel-detail-1755368/dianyue-youth-hostel"],
-["Hostelworld: Jacky's Guest House, Yuanyang","https://www.hostelworld.com/hostels/p/58474/jacky-s-guest-house/"],
 ["Trip.com: Huayu Hotel, Hekou","https://ph.trip.com/hotels/hekou-hotel-detail-2882177/he-kou-hua-yu-bin-guan"],
-["Novo-Monde: visiting the Yuanyang terraces (updated Oct 2025)","https://www.novo-monde.com/en/yuanyang-rice-terraces-yunnan/"],
-["GoKunming: Yao markets in Jinping (2016; old)","https://www.gokunming.com/en/blog/item/3768/the-striking-attire-of-yunnans-yao-women"],
-["Trip.com posts: Jinping county","https://ca.trip.com/moments/jinping-2162"],
 ["Trip.com trains: Dunhuang → Zhangye","https://us.trip.com/transport/city/dnh-yzy/"],
 ["Trip.com trains: Zhangye → Xi'an","https://ca.trip.com/transport/city/yzy-sia/"],
 ["Booking.com: The Silk Road Travelers Hostel, Zhangye","https://www.booking.com/hotel/cn/zhangye-city-the-silk-road-travelers-hostel.html"],
@@ -260,12 +242,12 @@ TRIP.regions = [
 {k:1,name:"Silk Road desert",stops:[1,2,3,4,5]},
 {k:2,name:"Yellow River and Tibetan edge",stops:[6,7,8]},
 {k:4,name:"Sichuan and Chongqing",stops:[9,10,11,12]},
-{k:5,name:"Yunnan",stops:[13,14,15,16,18,19,20]},
-{k:6,name:"Vietnam",stops:[17,21]}
+{k:5,name:"Yunnan",stops:[13,14,16,17]},
+{k:6,name:"Vietnam",stops:[15,18]}
 ];
 TRIP.visa = "2026-12-05";
 TRIP.py = {1:"Yī'ěrkèshítǎn kǒu'àn",2:"Kāshí",3:"Tǔlǔfān běi zhàn",4:"Dūnhuáng",5:"Dūnhuáng Yǎdān",6:"Lánzhōu",7:"Xiàhé, Lābǔléng sì",8:"Lángmùsì, Sōngpān",9:"Chéngdū",10:"Sānxīngduī bówùguǎn",
-11:"Chóngqìng",12:"Wǔlóng, Tiānshēng sān qiáo",13:"Shāxī gǔzhèn",14:"Hǔtiào xiá",15:"Kūnmíng",16:"Hékǒu kǒu'àn",18:"Jiànshuǐ",19:"Yuányáng tītián, Pǔgāo lǎozhài",20:"Jīnpíng"};
+11:"Chóngqìng",12:"Wǔlóng, Tiānshēng sān qiáo",13:"Kūnmíng",14:"Hékǒu kǒu'àn",16:"Shāxī gǔzhèn",17:"Hǔtiào xiá"};
 /* Climate normals 1991–2020 from Wikipedia's tables: month -> [mean daily max, mean daily min, wet days], rounded. Shown for the next stop only. */
 TRIP.wx = {
 6:{alt:1517,m:{11:[10,-1,2],12:[4,-7,1]}},
@@ -273,11 +255,8 @@ TRIP.wx = {
 8:{alt:2881,m:{11:[11,-4,7],12:[8,-9,4]}},
 9:{alt:495,m:{11:[17,10,8],12:[11,5,7]}},
 11:{alt:259,m:{11:[17,13,11],12:[12,8,11]}},
-13:{alt:2191,at:"Jianchuan county station",m:{11:[19,3,4],12:[16,-2,2]}},
-14:{alt:2381,at:"Lijiang; the trail tops out near 2,670 m",m:{11:[17,4,3],12:[15,1,1]}},
-15:{alt:1888,m:{11:[19,8,5],12:[16,5,4]}},
-18:{alt:1309,m:{12:[19,8,4]}},
-19:{at:"Xinjie, the terrace town",m:{12:[17,8,null]}},
-20:{alt:1260,m:{12:[17,10,7]}},
-21:{m:{12:[21,14,5]}}
+13:{alt:1888,m:{11:[19,8,5],12:[16,5,4]}},
+16:{alt:2191,at:"Jianchuan county station",m:{11:[19,3,4],12:[16,-2,2]}},
+17:{alt:2381,at:"Lijiang; the trail tops out near 2,670 m",m:{11:[17,4,3],12:[15,1,1]}},
+18:{m:{12:[21,14,5]}}
 };
