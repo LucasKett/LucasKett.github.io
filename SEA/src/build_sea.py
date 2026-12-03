@@ -204,6 +204,7 @@ def SKR(i,j):
     if j>=len(keys): return ''
     side,w,rot,m,dx,dy=POS[j]
     if i%2 and j==0: side,m,dx='l','-4px 10px 4px -6px',-16
+    if keys[j] in SKM.REAL: w=int(w*1.45); rot=0; m='-4px -6px 22px 10px'
     return SKM.render(i,keys[j],side,w,rot,m,dx,dy,j)
 def chapter(i,c):
     p=PATS[i]; pn=PN(i)
@@ -398,6 +399,17 @@ for m in _re.finditer(r'<div class="pg" id="(p\d+)" data-from="([^"]+)" data-to=
         html=html.replace('<a href="#p4">Today</a>','<a href="#%s">Today</a>'%pid)
         print('baked today',TODAY,'->',pid)
         break
+
+# Optional aged-paper variant (test page): AGE=1 python3 build_sea.py, writes to AGE_OUT
+if os.environ.get('AGE'):
+    html=html.replace('--paper:#fbd6a6; --paper2:#f3c88f;','--paper:#e9cba7; --paper2:#dcbb94;').replace('--edge:rgba(150,80,20,.20)','--edge:rgba(110,66,28,.26)')
+    noise="url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 .32 0 0 0 0 .2 0 0 0 0 .09 0 0 0 .5 -.14'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E\")"
+    fox="url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='420'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.06' numOctaves='3' seed='11'/%3E%3CfeColorMatrix values='0 0 0 0 .42 0 0 0 0 .25 0 0 0 0 .1 0 0 0 1.7 -.78'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E\")"
+    old="background-image:radial-gradient(ellipse at 50% 45%,transparent 62%,rgba(150,80,20,.16)),linear-gradient(90deg,var(--edge),transparent 5%,transparent 95%,var(--edge))}"
+    new=("background-image:"+fox+","+noise+",radial-gradient(ellipse at 22% 12%,rgba(120,70,25,.07),transparent 38%),radial-gradient(ellipse at 82% 88%,rgba(120,70,25,.08),transparent 42%),radial-gradient(ellipse at 50% 45%,transparent 52%,rgba(105,60,22,.30)),linear-gradient(90deg,var(--edge),transparent 6%,transparent 94%,var(--edge))}")
+    assert old in html
+    html=html.replace(old,new)
+    OUT=os.environ['AGE']
 os.makedirs(OUT,exist_ok=True)
 html=html.replace('IMGFLY',b64('fly'))
 open(OUT+'/index.html','w').write(html)

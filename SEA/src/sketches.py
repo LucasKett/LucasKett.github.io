@@ -206,7 +206,14 @@ add('plane','Aeroplane',
  +t('M50 8V90',.5)+ci(24,64,3.6,.9)+ci(76,64,3.6,.9)+t('M47 14V30M53 14V30',.4)+t('M16 62L30 54M84 62L70 54',.4)+t('M42 84H58',.5))
 
 BY=[('turtle','eggcoffee','litgate'),('karst','hangmua'),('pagoda','lantern','bridge'),('pine','crazy'),('moto','fruitboat','coconut'),('angkor','bayon','lotus'),('hammock','coffee','waterfall'),('gloves','chedi','khaosoi'),('slowboat','namou'),('terraces','hmong','fansipan'),('switch','buckwheat'),('jacket','plane')]
+import os,base64
+REAL={'lotus':'lotus.webp'}
+def _real(k):
+    p=os.path.join(os.path.dirname(os.path.abspath(__file__)),'img',REAL[k])
+    return 'data:image/webp;base64,'+base64.b64encode(open(p,'rb').read()).decode()
 def render(ch,k,side,w,rot,m,dx,dy,idx):
     subj,body=SK[k]
+    if k in REAL:
+        return ('<figure class="mg %s sk real" data-slot="c%d-%d" style="width:%dpx;rotate:%ddeg;margin:%s;--dx:%dpx;--dy:%dpx"><img src="%s" alt="%s" style="width:100%%;height:auto;display:block"></figure>')%(side,ch+1,idx+1,w,rot,m,dx,dy,_real(k),subj)
     return ('<figure class="mg %s sk" data-slot="c%d-%d" style="width:%dpx;rotate:%ddeg;margin:%s;--dx:%dpx;--dy:%dpx">'
             '<svg viewBox="0 0 100 100" role="img" aria-label="%s" fill="none" stroke="#3b3734" stroke-linecap="round" stroke-linejoin="round">%s</svg></figure>')%(side,ch+1,idx+1,w,rot,m,dx,dy,subj,body)
