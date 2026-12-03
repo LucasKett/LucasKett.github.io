@@ -124,7 +124,7 @@ TRIP.stops.push(
 {n:20,name:"Hanoi",what:"Vietnam's capital, your Christmas base",zh:"",cc:"Vietnam",lat:21.0285,lon:105.8542,pid:"",q:"Hanoi Old Quarter",kind:"stay",
  dates:"From Sat 19 Dec",len:"Christmas",
  blurb:"End of the China leg. Arrive in the afternoon by bus from Lao Cai.",
- plan:[["Sat 19 Dec","Bus or limousine van from Lao Cai, about 4–6 h. Six days before Christmas: time for a suit fitting and the silk gowns on Hàng Gai."]],
+ plan:[["Sat 19 Dec","Bus or limousine van from Lao Cai, about 4–6 h. Silk gowns for Iz & Ben on Hàng Gai."]],
  nosleep:"Christmas bed not planned yet: that's the next thing to sort out.",
  tips:[],
  links:[]}
