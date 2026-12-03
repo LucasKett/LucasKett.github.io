@@ -1,0 +1,18 @@
+name: Rebuild SEA page daily
+on:
+  schedule:
+    - cron: '5 17 * * *'   # 00:05 Vietnam time
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 sea/src/build_sea.py
+      - run: |
+          git config user.name "sea-bot"
+          git config user.email "sea-bot@users.noreply.github.com"
+          git add sea/index.html
+          git diff --cached --quiet || git commit -m "SEA page: update today marker" && git push
