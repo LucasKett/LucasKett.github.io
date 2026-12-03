@@ -52,7 +52,7 @@ const now = new Date(Date.now() + 8 * 3600e3 + new Date().getTimezoneOffset() * 
     wrap.querySelectorAll('details.stop[open]').forEach(d => d.removeAttribute('open'));
     const tc = wrap.querySelector('.today');
     if (tc) { const td = tc.querySelector('.t-date'); if (td) td.textContent = td.textContent.replace(/^Today · /, '');
-      tc.insertAdjacentHTML('beforeend', '<p class="asof">Page last updated ' + asof + '. If that was a while ago, later days are under Coming up.</p>'); }
+      tc.insertAdjacentHTML('beforeend', '<p class="asof">Updated ' + asof + '.</p>'); }
     wrap.querySelectorAll('.day .pill.acc.tag').forEach(e => e.remove());
     const note = wrap.querySelector('#mapnote'); if (note) note.setAttribute('hidden', '');
     return { html: wrap.outerHTML, mk: svg.querySelectorAll('.mk').length, labels: (labels.match(/<label/g) || []).length, pops: wrap.querySelectorAll('.pop').length, cards: wrap.querySelectorAll('details.stop').length, vb: W + 'x' + H };

@@ -1,7 +1,7 @@
 /* ---------- shared bits ---------- */
 const STATUS = {
-  booked: ['ok', 'Booked'], now: ['crit', 'Book now'], week: ['warn', 'Book a week ahead'],
-  ahead: ['warn', 'Buy a day ahead'], check: ['warn', 'Times vary'], day: ['', 'Pay on the day'], done: ['', '']
+  booked: ['ok', 'Booked'], now: ['', ''], week: ['', ''],
+  ahead: ['', ''], check: ['warn', 'Times vary'], day: ['', 'Pay on the day'], done: ['', '']
 };
 const LINE = {
   road: '<path d="M1 5h20" stroke="var(--road)" stroke-width="2.6" stroke-linecap="round"/>',
@@ -163,7 +163,7 @@ function renderStops() {
   $('#stoplist').innerHTML = MM.base + T.stops.map(s => { const r = RG[s.n]; let h = '';
     if (r && r.k !== last) { last = r.k; h = '<h3 class="rgh rg rg' + r.k + '"><i aria-hidden="true"></i>' + esc(r.name) + '</h3>'; }
     return h + stopCard(s); }).join('');
-  $('#stopsum').textContent = T.stops.length + ' stops · tap one to open it';
+  $('#stopsum').textContent = T.stops.length + ' stops';
 }
 
 /* ---------- map: stop panel (bottom sheet in portrait, side panel in landscape) ---------- */
@@ -295,10 +295,13 @@ function renderToday() {
   } else {
     const i = T.days.findIndex(x => x[0] === TODAY), r = T.days[i], s = S[r[1]];
     const L = legsOn(TODAY);
-    h += '<p class="t-date">Today · ' + esc(fmtDay(TODAY)) + ' · day ' + (i + 1) + ' of ' + T.days.length + '</p><h2 class="t-title">' + esc(r[2]) + '</h2><p class="t-sum">' + esc(r[3]) + '</p>';
-    const pl = planFor(TODAY, s.n);
+    h += '<p class="t-date">Today · ' + esc(fmtDay(TODAY)) + ' · day ' + (i + 1) + ' of ' + T.days.length + '</p><h2 class="t-title">' + esc(r[2]) + '</h2>';
+    const cool = sentences(s.blurb, 1);
+    if (cool) h += '<p class="t-sum">' + rich(cool) + '</p>';
+    const top = h; h = '';
+    const pl = planFor(TODAY, s.n); if (r[4]) pl.reverse();
     const dedupe = t => t.indexOf(r[3]) === 0 ? t.slice(r[3].length).trim() : t;
-    if (pl.length) h += trow('Plan', pl.map(p => '<div>' + rich(dedupe(p[1]) || p[1]) + '</div>').join(''));
+    if (pl.length) h += trow('Steps', pl.map(p => '<div>' + rich(dedupe(p[1]) || p[1]) + '</div>').join(''));
     if (L.length) h += trow(L.some(x => x.a === x.b || x.segs[0][0] === 'day') && !L.some(x => x.a !== x.b) ? 'Day out' : 'Travel', L.map(legLine).join(''));
     const onTrain = L.some(x => /night train/i.test(x.title) && x.a === r[1]) || /night train/i.test(r[2].split('→').pop());
     const bed = s.sleep && s.sleep[0];
@@ -311,6 +314,7 @@ function renderToday() {
     if (w) { const deg = v => (v < 0 ? '−' : '') + Math.abs(v) + '°';
       h += trow('Next stop', '<span><b>' + esc(S[ahead[1]].name) + '</b> from ' + esc(fmtDay(ahead[0])) + '</span><span class="minor">Typical ' + ['', '', '', '', '', '', '', '', '', '', '', 'November', 'December'][mo] + ': ' + deg(w[0]) + ' by day, ' + deg(w[1]) + ' at night' +
         (w[2] != null ? ', about ' + w[2] + ' wet day' + (w[2] === 1 ? '' : 's') + ' in the month' : '') + '.' + (wx.alt ? ' ' + wx.alt.toLocaleString('en-GB') + ' m up.' : '') + (wx.at ? ' Measured at ' + esc(wx.at) + '.' : '') + '</span>'); }
+    h = top + '<details class="note tplan"><summary>Plan' + CHEV + '</summary>' + h + '</details>';
     h += '<div class="t-acts">' + gotoBtn(s.n, 'Open ' + s.name) + '<label class="btn-sm" for="ms-' + s.n + '">On the map</label></div>';
   }
   $('#todaycard').innerHTML = '<article class="today">' + h + '</article>';
@@ -350,7 +354,7 @@ const isDone = b => Object.prototype.hasOwnProperty.call(ticks, b.id) ? !!ticks[
 function groupOf(b) {
   if (isDone(b)) return 'done';
   if ((b.on && b.on < TODAY) || (b.stop && isPast(b.stop))) return 'gone';
-  if (!b.due) return 'go';
+  if (!b.due || !b.sells) return 'go';
   const dl = daysFrom(TODAY, b.due);
   return dl <= 1 ? 'now' : dl <= 10 ? 'soon' : 'later';
 }
@@ -384,6 +388,7 @@ function renderBookings() {
   const left = T.bookings.filter(b => !isDone(b) && groupOf(b) !== 'gone').length;
   $('#booksum').textContent = left + ' left to sort';
   const next = items.filter(b => ['now', 'soon'].indexOf(groupOf(b)) >= 0).slice(0, 3);
+  $('#booknext').parentNode.hidden = !next.length;
   $('#booknext').innerHTML = (next.length ? next.map(b => '<div class="bn' + (groupOf(b) === 'now' ? ' urgent' : '') + '"><b>' + esc(b.title) + '</b><span>' + esc(b.when) + (b.due ? ' · ' + esc(dueText(b)) : '') + '</span></div>').join('') : '<p class="minor" style="margin:0">Nothing due in the next ten days.</p>') +
     '<label class="more" for="v-book">All ' + T.bookings.length + ' bookings →</label>';
 }
