@@ -261,8 +261,21 @@ def chapter(i,c):
     for k,(nm,note,q) in enumerate(c['beds']):
         note=gbp(note).replace(', Booking.com','').replace(' (no rating shown)','').replace('; only 3 reviews, thin evidence',' (3 reviews only)')
         bh+='<div><a href="%s">%s</a> &middot; %s &middot; %s</div>'%(gq(q+' hostel'),nm.replace('&','&amp;'),note.replace('&','&amp;'),M(q))
-    gt=''.join(hop(x) for x in c['legs'])
-    h+='<details class="after"><summary>Getting there</summary><div class="plan">%s</div></details>'%gt
+    def arriving(x):
+        m=re.match(r'<b>(\d+) (\w+)</b>',x)
+        if not m: return True
+        mo={'Dec':12,'Jan':1,'Feb':2,'Mar':3}[m.group(2)]
+        iso='%d-%02d-%02d'%(2026 if mo==12 else 2027,mo,int(m.group(1)))
+        return not(iso==c['to'] and iso!=c['frm'])
+    ctext=' '.join([c['t'],c['sub'],c['you'],' '.join(c['see']),c['eat']]).replace('&amp;','&')
+    def here(x,k):
+        if k==0 or '→' not in x: return True
+        m=re.match(r'(?:<b>.*?</b>\s*)?([^:]+?):',re.sub(r'\[\[([^\]|]+)(?:\|[^\]]+)?\]\]',r'\1',x))
+        if not m: return True
+        dest=re.sub(r'\(.*?\)','',m.group(1).split('→')[-1]).strip()
+        return dest.split()[0] in ctext or any(re.sub(r'\[\[([^\]|]+)(?:\|[^\]]+)?\]\]',r'\1',y).replace('</b>','|').split('|')[-1].strip().startswith(dest) for y in c['legs'] if y is not x)
+    gt=''.join(hop(x) for k,x in enumerate(c['legs']) if arriving(x) and here(x,k))
+    if gt: h+='<details class="after"><summary>Getting there</summary><div class="plan">%s</div></details>'%gt
     h+='<details class="after"><summary>Beds</summary><div class="plan bd">%s</div></details>'%bh
     h+='</div></div>'+tabs('p4')+'</section></div>\n'
     return h
