@@ -472,8 +472,8 @@ chips=''
 zcss=''
 mapp=("""<div class="pg" id="p3"><section class="leaf fit"><div class="in"><div class="frame">
 <div class="run"><span>Southeast Asia</span><span>Map</span></div><h2 class="ch-title">Route</h2>
-<input type="checkbox" class="ly" id="ly-s" checked><input type="checkbox" class="ly" id="ly-t" checked><input type="checkbox" class="ly" id="ly-r" checked>
-<div class="mapbox">%s<div class="mapvp"><div class="mapin">%s</div><nav class="mlay"><label for="ly-s" class="chip l-s">Sights</label><label for="ly-t" class="chip l-t">Towns</label><label for="ly-r" class="chip l-r">Rivers</label></nav><a class="mapicon" href="%%s" aria-label="Open the route in Google Maps"><svg viewBox="0 0 64 52" fill="none" stroke="#34302d" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 14L22 8L42 14L58 8V40L42 46L22 40L6 46Z" fill="#f3c88f"/><path d="M22 8V40M42 14V46" stroke-width="1"/><path d="M42 14L58 8V40L42 46Z" fill="url(#hd)" stroke="none"/><path d="M10 38Q20 26 30 32T44 20" stroke-width="1" stroke-dasharray="2 2.4"/><path d="M46 12a6 6 0 1 1 12 0c0 6-6 12-6 12s-6-6-6-12z" fill="#fbd6a6"/><circle cx="52" cy="12" r="2"/></svg></a></div>
+<input type="checkbox" class="ly" id="mo"><input type="checkbox" class="ly" id="ly-s" checked><input type="checkbox" class="ly" id="ly-t" checked><input type="checkbox" class="ly" id="ly-r" checked>
+<div class="mapbox">%s<div class="mapvp"><div class="mapin">%s</div><label for="mo" class="mbtn mopen">Open map</label><label for="mo" class="mbtn mclose">Close map</label><nav class="mlay"><label for="ly-s" class="chip l-s">Sights</label><label for="ly-t" class="chip l-t">Towns</label><label for="ly-r" class="chip l-r">Rivers</label></nav><a class="mapicon" href="%%s" aria-label="Open the route in Google Maps"><svg viewBox="0 0 64 52" fill="none" stroke="#34302d" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 14L22 8L42 14L58 8V40L42 46L22 40L6 46Z" fill="#f3c88f"/><path d="M22 8V40M42 14V46" stroke-width="1"/><path d="M42 14L58 8V40L42 46Z" fill="url(#hd)" stroke="none"/><path d="M10 38Q20 26 30 32T44 20" stroke-width="1" stroke-dasharray="2 2.4"/><path d="M46 12a6 6 0 1 1 12 0c0 6-6 12-6 12s-6-6-6-12z" fill="#fbd6a6"/><circle cx="52" cy="12" r="2"/></svg></a></div>
 </div></div></div>%s</section></div>
 """)%(mz,svg,tabs('p3'))
 MAPCSS=zcss
@@ -512,15 +512,24 @@ extra_css='''
 .mapctl{display:grid;grid-template-columns:repeat(4,1fr);gap:3px;padding:2px 0}.mapctl .chip{text-align:center}
 #mz-all:checked~.mapctl label[for="mz-all"]{background:var(--paper2);font-weight:700}
 .chip{font:12px/1 var(--hand);padding:5px 5px;border:1px solid var(--c);border-radius:3px;color:#34302d;text-decoration:none;background:transparent;-webkit-tap-highlight-color:transparent}
-.mlay{position:absolute;top:2px;left:0;display:flex;flex-direction:column;gap:3px;z-index:2}.mlay .chip{font-size:11.5px;padding:4px 6px;background:rgba(236,200,150,.85)}
+.mlay{position:absolute;top:2px;left:0;display:none;flex-direction:column;gap:3px;z-index:2}.mlay .chip{font-size:11.5px;padding:4px 6px;background:rgba(236,200,150,.85)}
 .ly{position:absolute;opacity:0;pointer-events:none;width:1px;height:1px}
 #ly-s:checked~.mapbox .l-s,#ly-t:checked~.mapbox .l-t,#ly-r:checked~.mapbox .l-r{background:var(--paper2);font-weight:700}
 #ly-s:not(:checked)~.mapbox .L-sight,#ly-t:not(:checked)~.mapbox .L-town,#ly-r:not(:checked)~.mapbox .L-riv{display:none}
 .zt{display:none}
 .mapvp{position:relative;flex:1;min-height:0;overflow:hidden;display:flex;justify-content:center}
 .mapin{height:100%;aspect-ratio:WW/HH;flex:none}
+.mbtn{position:absolute;left:50%;transform:translateX(-50%);bottom:8px;z-index:3;font:14px/1 var(--hand);padding:9px 16px;border:1px solid var(--c);border-radius:3px;background:rgba(236,200,150,.92);color:#34302d;-webkit-tap-highlight-color:transparent}
+.mclose{display:none}
+#mo:checked~.mapbox .mopen{display:none}
+#mo:checked~.mapbox .mclose{display:block;position:fixed;bottom:max(18px,env(safe-area-inset-bottom))}
+#mo:checked~.mapbox .mlay{display:flex}
+#mo:checked~.mapbox .mapvp{position:fixed;inset:0;z-index:600;display:block;background:var(--paper);touch-action:none}
+#mo:checked~.mapbox .mapin{width:100%;height:auto}
+#mo:checked~.mapbox .mlay{position:fixed;top:max(12px,env(safe-area-inset-top));left:10px}
+#mo:checked~.mapbox .mapicon{position:fixed;top:max(12px,env(safe-area-inset-top));right:10px}
+body.mo .dock{display:none}
 .mapsvg text,.mapsvg text.hd{font-family:Georgia,'Times New Roman',serif}
-.mapsvg *{vector-effect:non-scaling-stroke}
 .L-sight{display:none}
 .mapvp[data-z="2"] .L-sight{display:block}
 .mapvp[data-z="2"] text.cn,.mapvp[data-z="2"] text.sn{opacity:0}
