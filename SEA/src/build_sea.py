@@ -609,6 +609,7 @@ HANDCSS='''
 @font-face{font-family:"Crimson Text";font-weight:400;font-style:normal;font-display:swap;src:url(FONTCRIMSON) format("woff")}
 @font-face{font-family:"Crimson Text";font-weight:700;font-style:normal;font-display:swap;src:url(FONTCRIMSONB) format("woff")}
 @font-face{font-family:"Crimson Text";font-weight:400;font-style:italic;font-display:swap;src:url(FONTCRIMSONI) format("woff")}
+@font-face{font-family:"Crimson Text";font-weight:700;font-style:italic;font-display:swap;src:url(FONTCRIMSONBI) format("woff")}
 @font-face{font-family:"TeX Gyre Chorus";font-weight:400;font-style:normal;font-display:swap;src:url(FONTCHORUS) format("woff")}
 :root{--hand:"Crimson Text","Iowan Old Style",Palatino,Georgia,serif;--disp:"TeX Gyre Chorus","Apple Chancery","Iowan Old Style",Georgia,serif}
 body{font:15px/1.34 var(--hand)}
@@ -623,7 +624,7 @@ body{font:15px/1.34 var(--hand)}
 .ch2 .after summary{font-size:13.5px}.after .plan{font-size:15px}
 .ch2 .kv a,.ch2 .about a,.ch2 .after a,.ch2 .join a,.hop a{color:#6e2a1c}
 .ch2 .kv .it>a:first-child,.ch2 .kv .it b{font-weight:700}
-.hw{display:inline-block;transform-origin:50% 85%}.ch2 a{text-shadow:none}.ch2 .about,.ch2 .kv,.ch2 .lore,.ch2 .join{color:#352a21;text-shadow:0 0 .5px rgba(70,40,20,.4)}
+.hw{display:inline-block;transform-origin:50% 85%}.ch2 .about,.ch2 .kv dd,.ch2 .lore p,.ch2 .join p,.ch2 .plan{font-style:italic}.ch2 .kv dd{font-size:15px!important}.ch2 .about{font-size:15px!important}.ch2 .lore p{font-size:14.5px!important}.ch2 .kv .it span{font-size:14px!important}.ch2 a{text-shadow:none}.ch2 .about,.ch2 .kv,.ch2 .lore,.ch2 .join{color:#352a21;text-shadow:0 0 .5px rgba(70,40,20,.4)}
 .pl1 figcaption{font-size:11px!important}
 .ch2 .ch-title{font-size:27px;margin:8px 0 0}.ch2 .ch-sub{font-size:12px;margin:2px 0 0;color:var(--soft);font-style:italic}
 .plates{display:flex;gap:8px;margin:10px 0 6px}.pl1{flex:1;margin:0;text-align:center;min-width:0}.pl1 svg,.pl1 img{display:block;height:104px;width:auto;max-width:100%;margin:0 auto;opacity:.92}.pl1 img{object-fit:contain}
@@ -814,7 +815,7 @@ def _ext(data,ext):
     open(os.path.join(_ad,n),'wb').write(data); return 'assets/'+n
 html=re.sub(r'data:image/webp;base64,([A-Za-z0-9+/=]+)',lambda m:_ext(base64.b64decode(m.group(1)),'webp'),html)
 _d3=open(os.path.join(_D,'d3z.js'),'rb').read()
-for _k in ('CRIMSONB','CRIMSONI','CRIMSON','CHORUS'):
+for _k in ('CRIMSONBI','CRIMSONB','CRIMSONI','CRIMSON','CHORUS'):
     html=html.replace('FONT'+_k,_ext(open(os.path.join(_D,'fonts',_k.lower()+'.woff'),'rb').read(),'woff'))
 html=html.replace('<script>'+_d3.decode()+'</script>','<script src="%s"></script>'%_ext(_d3,'js'),1)
 open(OUT+'/index.html','w').write(html)
