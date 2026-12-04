@@ -2,7 +2,7 @@
 import math
 def o(d,w=1.2): return '<path d="%s" stroke-width="%s"/>'%(d,w)
 def t(d,w=.6): return '<path d="%s" stroke-width="%s" opacity=".85"/>'%(d,w)
-def h(d,p='hd'): return '<path d="%s" fill="url(#%s)" stroke="none"/>'%(d,p)
+def h(d,p='hd'): return ''
 def ci(cx,cy,r,w=1.0,f=None): return '<circle cx="%s" cy="%s" r="%s" stroke-width="%s"%s/>'%(cx,cy,r,w,(' fill="url(#%s)"'%f) if f else '')
 SK={}
 def add(k,subj,body): SK[k]=(subj,body)
@@ -205,6 +205,8 @@ add('plane','Aeroplane',
  o('M50 4Q56 4 56 18V40L96 60V70L56 58V80L68 88V95L50 91L32 95V88L44 80V58L4 70V60L44 40V18Q44 4 50 4Z')+h('M50 4Q56 4 56 18V40L96 60V70L56 58V80L68 88V95L50 91Z')+h('M44 40L4 60V70L44 58Z','hv')
  +t('M50 8V90',.5)+ci(24,64,3.6,.9)+ci(76,64,3.6,.9)+t('M47 14V30M53 14V30',.4)+t('M16 62L30 54M84 62L70 54',.4)+t('M42 84H58',.5))
 
+import plates as _PL
+for _k,_v in _PL.SK.items(): SK[_k]=_v
 BY=[('turtle','eggcoffee','litgate'),('karst','hangmua'),('pagoda','lantern','bridge'),('pine','crazy'),('moto','fruitboat','coconut'),('angkor','bayon','lotus'),('hammock','coffee','waterfall'),('gloves','orchid','khaosoi'),('slowboat','namou'),('terraces','hmong','fansipan'),('switch','buckwheat'),('jacket','plane')]
 import os,base64
 REAL={'lotus':'lotus.webp','orchid':'orchid_src.png'}

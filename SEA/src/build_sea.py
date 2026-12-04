@@ -593,7 +593,7 @@ HANDCSS='''
 :root{--hand:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif}
 body{font:14px/1.38 var(--hand)}
 .ch2 .ch-title{font-size:27px;margin:8px 0 0}.ch2 .ch-sub{font-size:12px;margin:2px 0 0;color:var(--soft);font-style:italic}
-.plates{display:flex;gap:8px;margin:10px 0 6px}.pl1{flex:1;margin:0;text-align:center;min-width:0}.pl1 svg,.pl1 img{display:block;height:66px;width:auto;max-width:100%;margin:0 auto;opacity:.88}.pl1 img{object-fit:contain}
+.plates{display:flex;gap:8px;margin:10px 0 6px}.pl1{flex:1;margin:0;text-align:center;min-width:0}.pl1 svg,.pl1 img{display:block;height:104px;width:auto;max-width:100%;margin:0 auto;opacity:.92}.pl1 img{object-fit:contain}
 .pl1 figcaption{font:italic 10px/1.2 var(--hand);color:var(--soft);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .about{margin:6px 0 8px;font-size:13.5px;line-height:1.4}
 .kv{display:grid;grid-template-columns:62px 1fr;gap:0;margin:0;border-top:1px solid var(--soft)}
