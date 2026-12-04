@@ -623,6 +623,7 @@ body{font:15px/1.34 var(--hand)}
 .ch2 .after summary{font-size:13.5px}.after .plan{font-size:15px}
 .ch2 .kv a,.ch2 .about a,.ch2 .after a,.ch2 .join a,.hop a{color:#6e2a1c}
 .ch2 .kv .it>a:first-child,.ch2 .kv .it b{font-weight:700}
+.hw{display:inline-block;transform-origin:50% 85%}.ch2 a{text-shadow:none}.ch2 .about,.ch2 .kv,.ch2 .lore,.ch2 .join{color:#352a21;text-shadow:0 0 .5px rgba(70,40,20,.4)}
 .pl1 figcaption{font-size:11px!important}
 .ch2 .ch-title{font-size:27px;margin:8px 0 0}.ch2 .ch-sub{font-size:12px;margin:2px 0 0;color:var(--soft);font-style:italic}
 .plates{display:flex;gap:8px;margin:10px 0 6px}.pl1{flex:1;margin:0;text-align:center;min-width:0}.pl1 svg,.pl1 img{display:block;height:104px;width:auto;max-width:100%;margin:0 auto;opacity:.92}.pl1 img{object-fit:contain}

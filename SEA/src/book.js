@@ -1,4 +1,14 @@
 (function(){try{
+var R=function(i){var x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x)},n=0;
+[].forEach.call(document.querySelectorAll('.ch2 .about,.ch2 .kv dd,.ch2 .lore p,.ch2 .join p,.ch2 .join h3,.ch2 .ch-sub,.ch2 .plan'),function(root){
+ var tw=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),nodes=[];while(tw.nextNode())nodes.push(tw.currentNode);
+ nodes.forEach(function(t){if(!t.nodeValue.trim())return;var f=document.createDocumentFragment();
+  t.nodeValue.split(/(\s+)/).forEach(function(p){if(!p)return;if(/^\s+$/.test(p)){f.appendChild(document.createTextNode(p));return}
+   var s=document.createElement('span');n++;var r=R(n),q=R(n+999),o=R(n+555);s.className='hw';
+   s.style.transform='translateY('+((r-.5)*1.4).toFixed(2)+'px) rotate('+((q-.5)*2.2).toFixed(2)+'deg)';s.style.opacity=(.86+o*.14).toFixed(2);s.textContent=p;f.appendChild(s)});
+  t.parentNode.replaceChild(f,t)})})
+}catch(e){}})();
+(function(){try{
 var bk=document.querySelector('.book');if(!bk)return;
 var N=document.querySelectorAll('.pg').length,W=function(){return window.innerWidth};
 function cur(){var m=/^#p(\d+)$/.exec(location.hash);return m?Math.min(N,+m[1]):1}
