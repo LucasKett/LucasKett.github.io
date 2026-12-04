@@ -563,9 +563,10 @@ SIGHTS=[('Temple of Literature',105.836,21.028,4,(-3,-4,'end')),('Hoa Lo Prison'
 ('Quan Ba',104.99,23.07,14,(-3,5,'end')),('Yen Minh',105.17,23.12,14,(-1,6,'middle')),('Dong Van',105.36,23.28,14,(3,-2,'start')),('Ma Pi Leng Pass',105.40,23.23,14,(3,5,'start')),('Lung Cu',105.32,23.36,14,(-3,-3,'end')),
 ('Singapore layover',103.82,1.35,15,(4,-4,'start'))]
 svg+='<g class="L-sight">'
+SQ={'A1 Hill':'A1 Hill Dien Bien Phu','Hang Mua':'Hang Mua Ninh Binh','Crazy House':'Crazy House Da Lat','Datanla':'Datanla Falls Da Lat','Pha Daeng':'Pha Daeng peak Nong Khiaw','Muang Ngoi':'Muang Ngoi Neua','Royal Palace':'Royal Palace Phnom Penh','Cho Lon':'Cho Lon Saigon','Old city, Chiang Mai':'Chiang Mai old city','Singapore layover':'Singapore layover things to do','Imperial Citadel':'Hue Imperial Citadel','Khai Dinh tomb':'Khai Dinh tomb Hue','Lao Chai to Ta Van':'Lao Chai to Ta Van trek Sapa','Quan Ba':'Quan Ba Ha Giang','Yen Minh':'Yen Minh Ha Giang','Dong Van':'Dong Van Ha Giang','Lung Cu':'Lung Cu flag tower'}
 for nm,lo,la,pg_,(dx,dy,an) in SIGHTS:
     x,y=P(lo,la)
-    svg+='<a href="#p%d" class="mk sg" data-x="%.1f" data-y="%.1f" transform="translate(%.1f %.1f)"><g transform="scale(2.4)"><circle cx="0" cy="0" r="1.2" fill="#ecc58f" stroke="%s" stroke-width=".8"/><text class="hd sl" x="%.1f" y="%.1f" font-size="3.8" font-style="italic" text-anchor="%s" fill="%s" stroke="#ecc58f" stroke-width="1.4" stroke-opacity=".85" paint-order="stroke">%s</text></g></a>'%(pg_,x,y,x,y,INK,dx,dy,an,INK,nm)
+    svg+='<a href="%s" target="_blank" rel="noopener" class="mk sg" data-x="%.1f" data-y="%.1f" transform="translate(%.1f %.1f)"><g transform="scale(2.4)"><circle cx="0" cy="0" r="1.2" fill="#ecc58f" stroke="%s" stroke-width=".8"/><text class="hd sl" x="%.1f" y="%.1f" font-size="3.8" font-style="italic" text-anchor="%s" fill="%s" stroke="#ecc58f" stroke-width="1.4" stroke-opacity=".85" paint-order="stroke">%s</text></g></a>'%(gq(SQ.get(nm,nm)),x,y,x,y,INK,dx,dy,an,INK,nm)
 svg+='</g>'
 MK_END=len(svg)
 # compass rose
