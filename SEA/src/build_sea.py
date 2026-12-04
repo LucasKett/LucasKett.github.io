@@ -684,6 +684,7 @@ FL+='.dock{display:block;position:fixed;left:0;right:0;bottom:0;width:auto;flex:
 FL+='.tabs2{position:static;width:auto;opacity:1!important;animation:none!important;padding:8px 54px 12px;pointer-events:none}.tabs2 a{pointer-events:auto}.tabs2 a{animation:none!important}\n'
 FL+=','.join('#p%d:target~.dock'%i for i in range(2,_n+1))+'{opacity:1;visibility:visible}\n'
 FL+='#p2:target~.dock .t1,#p3:target~.dock .t2,'+','.join('#p%d:target~.dock .t3'%i for i in range(4,_n+1))+'{background-color:var(--paper2);font-weight:700}\n'
+FL+='html.fm,html.fm body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none;touch-action:none;background:#241a12}html.fm .book{display:block;position:fixed;inset:0;height:auto;overflow:hidden;scroll-snap-type:none}#flip{position:fixed;inset:0}html.fm .pg{flex:none;scroll-snap-align:none}html.fm .page{background:#e9d3ac;overflow:hidden}html.fm .page .leaf{height:100%!important;width:100%!important;transform:none!important;animation:none!important;filter:none!important;position:relative;overflow-y:hidden;overflow-x:hidden;touch-action:none;overscroll-behavior:none}html.fm .dog{display:none}html.fm .dock{opacity:0;visibility:hidden}html.fm.dk .dock{opacity:1;visibility:visible}html.fm .tabs2 a.on{background-color:var(--paper2);font-weight:700}\n'
 FL+='.dog{position:absolute;bottom:0;width:64px;height:64px;z-index:350;display:block}\n'
 FL+='.dogr{right:0;clip-path:polygon(100% 0,100% 100%,0 100%);background:linear-gradient(315deg,var(--paper2) 0 38%,rgba(70,40,12,.34) 52%,transparent 53%)}\n'
 FL+='.dogl{left:0;clip-path:polygon(0 0,0 100%,100% 100%);background:linear-gradient(45deg,var(--paper2) 0 38%,rgba(70,40,12,.34) 52%,transparent 53%)}\n'
@@ -696,7 +697,7 @@ def _dog(mo):
 html=_r2.sub(r'<div class="pg" id="pg(\d+)"[^>]*><section',_dog,html)
 
 _D=os.path.dirname(os.path.abspath(__file__))
-html=html.replace('</body>','<script>'+open(os.path.join(_D,'d3z.js')).read()+'</script><script>'+open(os.path.join(_D,'book.js')).read()+'</script></body>',1)
+html=html.replace('</body>','<script src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.js"></script><script>'+open(os.path.join(_D,'d3z.js')).read()+'</script><script>'+open(os.path.join(_D,'book.js')).read()+'</script></body>',1)
 html=html.replace('MOTTLEDATA',_dataurl('mottle'))
 html=html.replace('CLOTHDATA','data:image/webp;base64,'+base64.b64encode(open(IMG+'/cloth.webp','rb').read()).decode())
 
