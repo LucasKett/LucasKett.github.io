@@ -323,20 +323,18 @@ suma_ne=[(95.3,5.6),(96.4,5.3),(97.5,5.0),(98.3,4.1),(98.8,3.7),(99.7,3.1),(100.
 suma_w=[(95.5,5.0),(96.1,4.1),(97.0,3.0),(97.8,2.2),(98.8,1.7),(99.5,0.5),(100.3,-0.9),(101.2,-2.0),(102.2,-3.6),(103.3,-4.8),(104.0,-7.5)]
 suma_poly=suma_ne+suma_w[::-1]
 borneo_poly=[(117.0,5.2),(114.9,5.0),(114.0,4.4),(113.0,3.2),(111.8,2.3),(110.4,1.9),(109.65,2.05),(109.2,1.3),(109.0,0.5),(109.0,-0.2),(109.4,-1.0),(110.0,-1.9),(110.4,-2.7),(111.2,-3.0),(112.0,-3.4),(113.0,-3.7),(114.0,-3.5),(115.0,-3.8),(117.0,-4.5)]
-cm_border=[(97.5,28.4),(98.6,27.3),(98.7,26.0),(98.2,24.9),(97.7,24.2),(98.7,24.1),(99.3,23.1),(99.6,22.2),(100.2,21.5),(101.1,21.8),(102.1,22.4)]
+cm_border=[(97.5,28.4),(98.6,27.3),(98.7,26.0),(98.2,24.9),(97.7,24.2),(98.7,24.1),(99.3,23.1),(99.6,22.2),(100.2,21.5),(101.2,21.0)]
 vb=[(102.1,22.4),(103.0,21.5),(104.0,20.3),(104.8,19.2),(105.6,18.0),(106.5,17.0),(107.3,16.3),(107.5,15.2),(107.6,14.5),(107.5,13.5),(107.5,12.0),(106.8,11.5),(106.0,11.2),(105.2,10.8),(104.5,10.4)]
 vn_north=[(102.1,22.4),(103.0,22.55),(104.0,22.8),(105.0,23.35),(106.0,22.95),(107.0,22.0),(108.0,21.5)]
 kb=[(107.6,14.5),(106.5,14.4),(105.9,14.1),(105.1,14.2),(104.6,14.4),(103.5,14.3),(102.9,14.2),(102.5,12.3)]
-lb=[(100.1,20.4),(100.4,19.5),(101.1,17.9),(102.6,17.9),(103.9,18.3),(104.8,17.3),(105.1,16.2),(105.6,15.7),(105.5,14.4)]
+lb=[(100.1,20.4),(100.4,19.5),(101.1,17.9),(102.6,17.9),(103.9,18.3),(104.8,17.3),(105.1,16.2),(105.6,15.7),(105.5,14.15)]
 ln=[(100.1,20.4),(101.2,21.0),(102.1,22.4)]
 mm=[(98.55,10.0),(98.6,12.0),(99.0,13.5),(98.6,15.0),(98.1,16.5),(97.7,18.0),(98.0,19.5),(99.0,20.1),(100.1,20.4)]
 borders=[vb,vn_north,kb,lb,ln,mm]
-vn_poly=vn_north[::-1][:0]+vn_north+vn_coast[:1]+vn_coast[1:]+[(104.5,10.4)]+vb[::-1][:-1]
-kh_poly=kb[:-1]+[(102.5,12.3),(102.5,12.2)]+gulf_coast[2:1:-1][:0]+[(102.5,12.2),(103.1,11.5),(103.6,10.6),(104.5,10.4)]+vb[::-1][:5]
-la_poly=lb+[(105.5,14.4)]+kb[1:2]+vb[::-1][:9][::-1][::-1]+ln[::-1][:-1]
-th_poly=lb[::-1][:1]+[]  # replaced below
-th_poly=lb[:]+[(104.6,14.4),(103.5,14.3),(102.9,14.2),(102.5,12.3),(102.5,12.2),(101.5,12.6),(100.9,13.4),(100.5,13.5),(100.1,13.1),(99.9,12.4),(99.4,11.0),(99.2,10.2),(99.35,9.2),(99.9,8.5),(100.1,7.9),(100.6,7.2),(101.3,6.9),(101.8,6.4),(102.25,6.15),(103.15,5.3)][:0]
-th_poly=lb[:]+kb[2:-1]+[(102.5,12.3),(102.5,12.2),(101.5,12.6),(100.9,13.4),(100.5,13.5),(100.1,13.1),(99.9,12.4),(99.4,11.0),(99.2,10.2),(99.35,9.2),(99.9,8.5),(100.1,7.9),(100.6,7.2),(100.1,6.45),(99.6,7.4),(99.0,7.95),(98.5,8.4),(98.3,9.2)]+mm
+vn_poly=vn_north+vn_coast+[(104.5,10.4)]+vb[::-1][1:-1]
+kh_poly=kb+[(102.5,12.2),(103.1,11.5),(103.6,10.6),(104.5,10.4)]+vb[::-1][1:7]
+la_poly=lb+[kb[2],kb[1]]+vb[8::-1]+ln[::-1][1:-1]
+th_poly=lb+kb[3:-1]+[(102.5,12.3),(102.5,12.2),(101.5,12.6),(100.9,13.4),(100.5,13.5),(100.1,13.1),(99.9,12.4),(99.4,11.0),(99.2,10.2),(99.35,9.2),(99.9,8.5),(100.1,7.9),(100.6,7.2),(100.1,6.45),(99.6,7.4),(99.0,7.95),(98.5,8.4),(98.3,9.2)]+mm
 route_order=['Hanoi','Ninh Binh','Hue','Hoi An','Da Lat','Saigon','Can Tho','Chau Doc','Phnom Penh','Siem Reap','Don Det','Pakse','Vientiane','Chiang Mai','Chiang Khong','Luang Prabang','Nong Khiaw','Dien Bien Phu','Sapa','Ha Giang','Hanoi']
 G={'Hanoi':(105.85,21.03),'Ninh Binh':(105.97,20.25),'Hue':(107.59,16.46),'Hoi An':(108.34,15.88),'Da Lat':(108.44,11.94),'Saigon':(106.70,10.78),'Can Tho':(105.78,10.04),'Chau Doc':(105.12,10.70),'Phnom Penh':(104.92,11.56),'Siem Reap':(103.86,13.36),'Don Det':(105.93,13.98),'Pakse':(105.78,15.12),'Vientiane':(102.6,17.97),'Chiang Mai':(98.99,18.79),'Chiang Khong':(100.4,20.27),'Luang Prabang':(102.14,19.89),'Nong Khiaw':(102.61,20.57),'Dien Bien Phu':(103.02,21.39),'Sapa':(103.84,22.34),'Ha Giang':(104.98,22.82)}
 CP={'Hanoi':3,'Ninh Binh':4,'Hue':5,'Hoi An':5,'Da Lat':6,'Saigon':7,'Can Tho':7,'Chau Doc':7,'Phnom Penh':8,'Siem Reap':8,'Don Det':9,'Pakse':9,'Vientiane':9,'Chiang Mai':10,'Chiang Khong':11,'Luang Prabang':11,'Nong Khiaw':11,'Dien Bien Phu':12,'Sapa':12,'Ha Giang':13}
@@ -354,7 +352,7 @@ defs+=''
 #defs+='<filter id="wob" x="-5%%" y="-5%%" width="110%%" height="110%%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.6"/></filter>'
 defs+=''
 #defs+='<filter id="soft"><feGaussianBlur stdDeviation="1.1"/></filter>'
-rings=[(3.2,.55),(6.4,.42),(9.6,.32),(13,.24),(16.5,.16),(20.5,.1)]
+rings=[(3.2,.5),(7,.34),(11.5,.2)]
 defs+='</defs>'
 svg+=defs
 svg+='<g>'
@@ -387,10 +385,12 @@ for d,o in rings:
 svg+='</g>'
 # land: soft base, country washes
 svg+='<g fill="#f0c58c" fill-opacity=".75">%s</g>'%landpoly
-china_poly=vn_north+china_e[::-1]+[(116.8,31.8),(97.5,31.8)]+cm_border
-myan_poly=mm+[(100.4,21.2),(100.2,21.5)]+cm_border[8::-1]+[(91.9,28.4),(91.9,21.9)]+mm_w[::-1]+[(97.6,16.5),(97.85,15.3),(98.15,14.3),(98.2,13.6),(98.55,12.2),(98.6,11.0),(98.55,10.0)]
+china_poly=vn_north+china_e[::-1]+[(116.8,31.8),(97.5,31.8)]+cm_border+ln[2:]
+myan_poly=mm+cm_border[::-1]+[(91.9,28.4),(91.9,21.9)]+mm_w[::-1]+[(97.6,16.5),(97.85,15.3),(98.15,14.3),(98.2,13.6),(98.55,12.2),(98.6,11.0),(98.55,10.0)]
+svg+='<clipPath id="landclip"><path d="%s"/></clipPath><g clip-path="url(#landclip)">'%cr(poly,t=.9,close=True)
 for pl,c,o in [(vn_poly,'vn',.12),(kh_poly,'kh',.14),(la_poly,'la',.12),(th_poly,'th',.10),(china_poly,'la',.07),(myan_poly,'kh',.09)]:
-    svg+='<polygon points="%s" fill="%s" opacity="%s" stroke="none"/>'%(pts(pl),col[c],o)
+    svg+='<path d="%s" fill="%s" opacity="%s" stroke="none"/>'%(cr(pl,t=.5,close=True),col[c],o)
+svg+='</g>'
 def cr_xy(q,t=.7):
     q=list(q)+q[:2]; d='M%.1f %.1f'%q[1]
     for i in range(1,len(q)-2):
@@ -415,10 +415,11 @@ svg+='<path d="%s" stroke="%s" stroke-width="1.35" opacity=".9"/>'%(cd2,INK)
 for _q in (suma_poly,borneo_poly): svg+='<path d="%s" stroke="%s" stroke-width="1.35" opacity=".9"/>'%(cr(_q,t=.7,close=True),INK)
 # borders (thin solid, soft)
 for bd in borders+[cm_border]:
-    svg+='<path d="%s" stroke="#6e3a2c" stroke-width="1.5" stroke-dasharray="8 3 1.5 3" opacity=".8"/>'%cr(bd)
+    svg+='<path d="%s" stroke="#6e3a2c" stroke-width="1.5" opacity=".85"/>'%cr(bd)
 # mountains
 def rng(a,b,n,s,jit=.18):
     out=''
+    n=max(2,int(n*.6))
     for i in range(n):
         t=(i+.5)/n; lo=a[0]+(b[0]-a[0])*t+R.uniform(-jit,jit); la=a[1]+(b[1]-a[1])*t+R.uniform(-jit,jit)
         x,y=P(lo,la); h=s*R.uniform(.8,1.25); w=h*1.05
@@ -641,7 +642,7 @@ body.mo .dock{display:none}
 #gz path,#gz ellipse,#gz polygon,#gz circle{vector-effect:non-scaling-stroke}#gk path,#gk circle{vector-effect:non-scaling-stroke}
 .mapsvg text,.mapsvg text.hd{font-family:Georgia,'Times New Roman',serif}
 .L-sight{display:none}
-.mapvp[data-z="2"] .L-sight{display:block}
+.mapvp[data-z="3"] .L-sight{display:block}.L-road{display:none}.mapvp[data-z="2"] .L-road,.mapvp[data-z="3"] .L-road{display:block}
 .mapvp text.cn,.mapvp text.sn{opacity:var(--cn,1)}.mapsvg text.cn{font-weight:700}
 .mapicon{position:absolute;top:2px;right:2px;display:block;width:34px;z-index:2}.mapicon svg{width:100%;height:auto}
 '''.replace('WW',str(W)).replace('HH',str(H)))+MAPCSS+'''
