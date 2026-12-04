@@ -516,7 +516,7 @@ def TG(x,y,*a):
     return '<g class="mk gl" data-x="%.1f" data-y="%.1f" transform="translate(%.1f %.1f)">%s</g>'%(x,y,x,y,T(0,0,*a))
 dcol={'vn':'#7d3626','kh':'#7e5a14','la':'#2f5c50','th':'#3d5670'}
 for nm,(lo,la),c,rot,sz,cl in [('LAOS',(103.7,18.5),'la',-52,12.5,'cn'),('VIETNAM',(106.3,21.95),'vn',0,12.5,'cn'),('CAMBODIA',(106.0,12.7),'kh',0,12.5,'cn'),('THAILAND',(101.3,15.9),'th',0,12.5,'cn'),('MALAYSIA',(102.2,4.5),'th',-35,12,'cn'),('MYANMAR',(98.3,20.2),'th',-82,12.5,'cn'),('CHINA',(106.3,24.7),'th',0,13,'cn'),('YUNNAN',(101.0,25.6),'th',0,9.5,'cn pv'),('GUANGXI',(108.4,24.6),'th',0,9,'cn pv'),('GUANGDONG',(111.2,24.5),'th',0,9,'cn pv'),('SUMATRA',(101.2,0.3),'kh',-40,12,'cn'),('BORNEO',(112.0,2.6),'kh',0,12,'cn')]:
-    x,y=P(lo,la); svg+=TG(x,y,nm,sz,dcol[c],False,'middle',rot,3.2,1,True,'hd '+cl)
+    x,y=P(lo,la); svg+=TG(x,y,nm,sz,dcol[c],False,'middle',rot,2.2,1,True,'hd '+cl)
 for nm,lo,la,rot,sz in [('South China Sea',110.0,9.5,-80,9.5),('Gulf of Thailand',101.4,9.7,0,8.5),('Gulf of Tonkin',108.0,19.9,-20,8),('Andaman Sea',97.95,5.9,-70,8.5),('Bay of Bengal',93.4,14.0,-78,8.5),('Strait of Malacca',99.9,3.9,-35,7.5)]:
     x,y=P(lo,la); svg+=TG(x,y,nm,sz,BR,True,'middle',rot,.5,.8,False,'hd sn')
 for nm,lo,la,rot,sz in [('Annamite Range',106.2,16.5,-62,7.8),('Tonle Sap',103.45,12.5,0,7.2),('Mekong',103.6,18.55,12,7.5),('Red R.',104.55,21.95,-38,7),('Hainan',109.7,19.2,0,7.5),('Gulf of Tonkin ',0,0,0,0)]:
