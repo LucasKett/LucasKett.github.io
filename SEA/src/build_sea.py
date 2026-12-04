@@ -269,12 +269,7 @@ cover='''<div class="pg" id="p1"><section class="leaf fit"><div class="in">
 <div class="small">The Fifth Leg</div><h1>SOUTHEAST<br>ASIA</h1><hr class="rule">
 <svg class="seal" viewBox="0 0 200 200" fill="none" stroke="#d8b862" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 <circle cx="100" cy="100" r="94" stroke-width="2.4"/><circle cx="100" cy="100" r="87" stroke-width=".9"/><circle cx="100" cy="100" r="64" stroke-width=".7" opacity=".7"/>
-<defs><pattern id="gh" width="3.2" height="3.2" patternUnits="userSpaceOnUse" patternTransform="rotate(52)"><line x1="0" y1="0" x2="0" y2="3.2" stroke="#d8b862" stroke-width=".55" opacity=".75"/></pattern></defs><g stroke-width="1.5" fill="url(#gh)">
-<path d="M100 142C85 124 86 98 100 74C114 98 115 124 100 142Z"/>
-<path d="M100 142C80 132 70 110 74 86C92 96 102 118 100 142Z"/><path d="M100 142C120 132 130 110 126 86C108 96 98 118 100 142Z"/>
-<path d="M100 144C72 142 54 124 52 104C74 106 96 120 100 144Z"/><path d="M100 144C128 142 146 124 148 104C126 106 104 120 100 144Z"/></g>
-<g stroke-width=".8" opacity=".9"><path d="M100 140C95 124 95 104 100 84M100 140C105 124 105 104 100 84"/><path d="M92 128C85 118 82 106 82 96M108 128C115 118 118 106 118 96"/><path d="M96 142C80 136 66 126 62 114M104 142C120 136 134 126 138 114"/></g>
-<path d="M100 144V170" stroke-width="1.6"/><g stroke-width="1" opacity=".85"><path d="M64 164Q82 158 100 164T136 164"/><path d="M72 172Q86 167 100 172T128 172"/><path d="M82 180Q91 177 100 180T118 180"/></g>
+<image href="LOTUSGOLD" x="40" y="41" width="120" height="115" preserveAspectRatio="xMidYMid meet"/>
 </svg><hr class="rule">
 <div class="sub">A hopelessly auspicious plan</div>
 <div class="small foot">Vietnam &middot; Cambodia &middot; Laos &middot; Thailand</div>
@@ -743,6 +738,7 @@ html=_r2.sub(r'<div class="pg" id="pg(\d+)"[^>]*><section',_dog,html)
 _D=os.path.dirname(os.path.abspath(__file__))
 html=html.replace('</body>','<script src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.js"></script><script>'+open(os.path.join(_D,'d3z.js')).read()+'</script><script>'+open(os.path.join(_D,'book.js')).read()+'</script></body>',1)
 html=html.replace('MOTTLEDATA',_dataurl('mottle'))
+html=html.replace('LOTUSGOLD',_dataurl('lotus_gold'))
 html=html.replace('CLOTHDATA','data:image/webp;base64,'+base64.b64encode(open(IMG+'/cloth.webp','rb').read()).decode())
 
 # move heavy inline assets into separate cached files (content-hashed names, so unchanged files are never re-downloaded)
