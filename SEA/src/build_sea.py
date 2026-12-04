@@ -579,7 +579,7 @@ body{font:14px/1.38 var(--hand)}
 #pg1 .title .foot{letter-spacing:.14em;font-size:12px}
 #pg1 .title .sub{font-size:min(19px,2.7dvh)}
 #pg1 .title .rule{background:linear-gradient(90deg,transparent,#c9a24d 20%,#c9a24d 80%,transparent)!important;height:1px!important;width:50%;opacity:.85}
-#pg1 .title svg.seal{max-height:40dvh;max-width:92%;width:auto;margin:0 auto;filter:none;drop-shadow:none}
+#pg1 .title svg.seal{max-height:34dvh;max-width:78%;width:auto;margin:0 auto;filter:none;drop-shadow:none}
 .title{position:relative}.title>*{position:relative;z-index:1}.title>.wash{position:absolute;inset:0;z-index:0;pointer-events:none}.fit .title .wash svg{max-height:none;width:100%;height:100%;margin:0}
 '''
 
