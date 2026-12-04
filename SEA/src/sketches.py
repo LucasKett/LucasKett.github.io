@@ -205,12 +205,28 @@ add('plane','Aeroplane',
  o('M50 4Q56 4 56 18V40L96 60V70L56 58V80L68 88V95L50 91L32 95V88L44 80V58L4 70V60L44 40V18Q44 4 50 4Z')+h('M50 4Q56 4 56 18V40L96 60V70L56 58V80L68 88V95L50 91Z')+h('M44 40L4 60V70L44 58Z','hv')
  +t('M50 8V90',.5)+ci(24,64,3.6,.9)+ci(76,64,3.6,.9)+t('M47 14V30M53 14V30',.4)+t('M16 62L30 54M84 62L70 54',.4)+t('M42 84H58',.5))
 
-BY=[('turtle','eggcoffee','litgate'),('karst','hangmua'),('pagoda','lantern','bridge'),('pine','crazy'),('moto','fruitboat','coconut'),('angkor','bayon','lotus'),('hammock','coffee','waterfall'),('gloves','chedi','khaosoi'),('slowboat','namou'),('terraces','hmong','fansipan'),('switch','buckwheat'),('jacket','plane')]
+BY=[('turtle','eggcoffee','litgate'),('karst','hangmua'),('pagoda','lantern','bridge'),('pine','crazy'),('moto','fruitboat','coconut'),('angkor','bayon','lotus'),('hammock','coffee','waterfall'),('gloves','orchid','khaosoi'),('slowboat','namou'),('terraces','hmong','fansipan'),('switch','buckwheat'),('jacket','plane')]
 import os,base64
-REAL={'lotus':'lotus.webp'}
+REAL={'lotus':'lotus.webp','orchid':'orchid_src.png'}
+SK['orchid']=('Moth orchid, Phalaenopsis amabilis','')
+PAPER=(251,214,166)
+def bake(png_or_webp,paper=None,q=76):
+    import io
+    from PIL import Image
+    im=Image.open(png_or_webp).convert('RGBA'); pr=paper or PAPER
+    import numpy as np
+    a=np.asarray(im).astype(float); rgb=a[...,:3]
+    mn=rgb.min(axis=2)
+    wgt=np.clip((mn-170)/60.,0,1)[...,None]**1.5
+    f=np.array([c/255*1.03 for c in pr])
+    rgb=rgb*(1-wgt)+rgb*f*wgt
+    a[...,:3]=np.clip(rgb,0,255)
+    im=Image.fromarray(a.astype('uint8'),'RGBA')
+    bio=io.BytesIO(); im.save(bio,'WEBP',quality=q,method=6); return 'data:image/webp;base64,'+base64.b64encode(bio.getvalue()).decode()
 def _real(k):
-    p=os.path.join(os.path.dirname(os.path.abspath(__file__)),'img',REAL[k])
-    return 'data:image/webp;base64,'+base64.b64encode(open(p,'rb').read()).decode()
+    d=os.path.join(os.path.dirname(os.path.abspath(__file__)),'img')
+    if k=='orchid': return bake(d+'/orchid_src.png')
+    return 'data:image/webp;base64,'+base64.b64encode(open(d+'/'+REAL[k],'rb').read()).decode()
 def render(ch,k,side,w,rot,m,dx,dy,idx):
     subj,body=SK[k]
     if k in REAL:
