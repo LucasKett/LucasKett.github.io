@@ -376,19 +376,31 @@ china_poly=vn_north+china_e[::-1]+[(116.8,31.8),(97.5,31.8)]+cm_border
 myan_poly=mm+[(100.4,21.2),(100.2,21.5)]+cm_border[8::-1]+[(91.9,28.4),(91.9,21.9)]+mm_w[::-1]+[(97.6,16.5),(97.85,15.3),(98.15,14.3),(98.2,13.6),(98.55,12.2),(98.6,11.0),(98.55,10.0)]
 for pl,c,o in [(vn_poly,'vn',.12),(kh_poly,'kh',.14),(la_poly,'la',.12),(th_poly,'th',.10),(china_poly,'la',.07),(myan_poly,'kh',.09)]:
     svg+='<polygon points="%s" fill="%s" opacity="%s" stroke="none"/>'%(pts(pl),col[c],o)
+def cr_xy(q,t=.7):
+    q=list(q)+q[:2]; d='M%.1f %.1f'%q[1]
+    for i in range(1,len(q)-2):
+        p0,p1,p2,p3=q[i-1],q[i],q[i+1],q[i+2]
+        c1=(p1[0]+(p2[0]-p0[0])*t/3,p1[1]+(p2[1]-p0[1])*t/3); c2=(p2[0]-(p3[0]-p1[0])*t/3,p2[1]-(p3[1]-p1[1])*t/3)
+        d+=' C%.1f %.1f %.1f %.1f %.1f %.1f'%(c1+c2+p2)
+    return d+'Z'
 # islands
+_IR=random.Random(5)
 def isl(lo,la,rx,ry,rot=0):
-    x,y=P(lo,la); return '<ellipse cx="%.1f" cy="%.1f" rx="%.1f" ry="%.1f" transform="rotate(%d %.1f %.1f)" fill="#f0c58c" fill-opacity=".6" stroke="%s" stroke-width="1"/>'%(x,y,rx,ry,rot,x,y,INK)
-for a in [(103.98,10.25,5.5,9,20),(106.6,8.7,2.2,3.2,0),(107.0,20.8,3,2,0),(100.0,9.55,3,3,0),(98.38,8.0,3.4,7,10),(99.75,6.4,3.5,2.6,0),(100.3,5.4,2,3,0),(102.35,12.05,3,6,40),(103.8,1.35,2,1.4,0),(101.0,12.4,0.01,0.01,0)]:
+    x,y=P(lo,la); n=11; q=[]
+    for k in range(n):
+        t=2*math.pi*k/n; r=1+_IR.uniform(-.17,.17)
+        px,py=rx*r*math.cos(t),ry*r*math.sin(t); c_,s_=math.cos(math.radians(rot)),math.sin(math.radians(rot))
+        q.append((x+px*c_-py*s_,y+px*s_+py*c_))
+    return '<path d="%s" fill="#f0c58c" fill-opacity=".6" stroke="%s" stroke-width="1"/>'%(cr_xy(q),INK)
+for a in [(103.98,10.25,4.6,9.5,10),(106.6,8.7,2.2,3.2,0),(107.0,20.8,3,2,0),(100.0,9.55,3,3,0),(98.38,8.0,3.0,7.5,8),(99.75,6.4,3.5,2.6,0),(100.3,5.4,2,3,0),(102.35,12.05,2.6,6,40),(103.8,1.35,2,1.4,0),(105.0,20.7,1.5,1.2,0)]:
     svg+=isl(*a)
 svg+='<path d="%s" fill="#f0c58c" fill-opacity=".6" stroke="%s" stroke-width="1"/>'%(cr([(108.65,19.3),(109.2,19.9),(110.0,20.05),(110.7,19.9),(111.0,19.4),(110.6,18.8),(110.0,18.3),(109.2,18.35),(108.65,18.9)],t=.8,close=True),INK)
 # coast line
 svg+='<path d="%s" stroke="%s" stroke-width="1.35" opacity=".9"/>'%(cd2,INK)
 for _q in (suma_poly,borneo_poly): svg+='<path d="%s" stroke="%s" stroke-width="1.35" opacity=".9"/>'%(cr(_q,t=.7,close=True),INK)
-svg+='<path d="%s" stroke="%s" stroke-width=".8" opacity=".5"/>'%(cr(cm_border),BR)
 # borders (thin solid, soft)
-for bd in borders:
-    svg+='<path d="%s" stroke="%s" stroke-width=".8" opacity=".5"/>'%(cr(bd),BR)
+for bd in borders+[cm_border]:
+    svg+='<path d="%s" stroke="#6e3a2c" stroke-width="1.5" stroke-dasharray="8 3 1.5 3" opacity=".8"/>'%cr(bd)
 # mountains
 def rng(a,b,n,s,jit=.18):
     out=''
@@ -421,18 +433,49 @@ svg+=river([(99.0,28.8),(99.2,27.0),(99.9,25.5),(100.3,24.0),(100.9,22.5),(101.2
 svg+=river([(100.6,25.8),(101.5,24.8),(102.3,24.0),(103.0,23.4)],.9)
 svg+=river([(97.5,27.6),(97.4,25.6),(96.5,24.4),(96.0,22.0),(95.2,19.5),(95.3,17.8),(95.0,16.0)],1.2)
 svg+=river([(104.3,25.0),(106.5,24.2),(108.3,23.6),(110.5,23.4),(112.0,23.1),(113.3,22.8)],1.2)
-tx,ty=P(104.0,12.9)
-svg+='<ellipse cx="%.1f" cy="%.1f" rx="14" ry="5" transform="rotate(-28 %.1f %.1f)" fill="%s" fill-opacity=".28" stroke="%s" stroke-width=".9"/>'%(tx,ty,tx,ty,RIV,RIV)
+def lake(pl,t=.7):
+    return '<path d="%s" fill="%s" fill-opacity=".34" stroke="%s" stroke-width=".9"/>'%(cr_xy([P(*q) for q in pl],t),RIV,RIV)
+svg+=lake([(103.55,13.0),(103.85,13.17),(104.25,12.98),(104.55,12.62),(104.78,12.28),(104.62,12.12),(104.25,12.45),(103.9,12.68),(103.5,12.82)])
+svg+=lake([(98.5,2.97),(98.82,2.78),(99.02,2.52),(98.8,2.32),(98.55,2.5),(98.42,2.78)])
+svg+=lake([(100.38,7.95),(100.52,7.6),(100.48,7.15),(100.38,7.3),(100.34,7.65)],.5)
+svg+=lake([(102.68,25.05),(102.76,24.85),(102.74,24.6),(102.65,24.7),(102.64,24.9)],.5)
+svg+=lake([(100.12,25.95),(100.22,25.78),(100.2,25.6),(100.1,25.72)],.5)
+svg+=lake([(96.85,20.7),(96.95,20.62),(96.93,20.45),(96.84,20.52)],.5)
+svg+=lake([(105.58,22.45),(105.65,22.4),(105.62,22.36),(105.56,22.4)],.5)
+svg+=lake([(102.45,18.65),(102.6,18.58),(102.62,18.45),(102.5,18.5)],.5)
+svg+=lake([(105.8,21.06),(105.84,21.07),(105.84,21.04),(105.81,21.03)],.5)
+svg+=lake([(108.15,12.45),(108.22,12.44),(108.2,12.36),(108.13,12.38)],.5)
+svg+=lake([(100.5,-0.55),(100.62,-0.62),(100.6,-0.7),(100.5,-0.65)],.5)
+# main roads (solid) and railways (ticked)
+def road(pl,w=.9,op=.55): return '<path d="%s" stroke="%s" stroke-width="%s" opacity="%s"/>'%(cr(pl,t=.5),INK,w,op)
+def rail(pl): return '<path d="%s" stroke="%s" stroke-width="1" opacity=".7"/><path d="%s" stroke="%s" stroke-width="4" stroke-dasharray="1 5" stroke-linecap="butt" opacity=".6"/>'%((cr(pl,t=.5),INK)*2)
+svg+='<g class="L-road">'
+for rd in [
+ [(105.85,21.03),(105.97,20.25),(105.68,18.68),(106.6,17.47),(107.58,16.46),(108.2,16.07),(108.8,15.12),(109.22,13.78),(109.19,12.24),(108.99,11.57),(108.1,10.93),(106.7,10.78)],
+ [(105.85,21.03),(106.76,21.85)],
+ [(105.85,21.03),(105.4,21.32),(105.22,21.82),(104.98,22.82),(105.0,23.07),(105.17,23.12),(105.36,23.28),(105.43,23.16)],
+ [(105.85,21.03),(105.34,20.81),(103.9,21.33),(103.42,21.58),(103.02,21.39)],
+ [(105.4,21.32),(104.9,21.7),(103.97,22.48),(103.84,22.34)],
+ [(102.95,21.23),(102.5,21.07),(102.61,20.57),(102.14,19.89),(102.45,18.93),(102.6,17.97),(104.83,17.4),(104.75,16.55),(105.78,15.12),(105.95,13.97)],
+ [(105.95,13.97),(106.02,12.49),(105.37,11.99),(104.92,11.56),(104.65,12.3),(104.9,12.7),(103.86,13.36),(102.56,13.66),(101.07,13.69),(100.5,13.75)],
+ [(104.92,11.56),(105.27,11.26),(106.15,11.05),(106.7,10.78)],
+ [(100.5,13.75),(100.57,14.35),(100.12,15.7),(99.13,16.87),(99.5,18.29),(98.99,18.79),(99.83,19.91),(100.4,20.27)],
+ [(103.4,23.4),(103.95,22.5),(104.9,21.7)]]:
+    svg+=road(rd)
+for rl in [[(105.85,21.03),(105.97,20.25),(105.68,18.68),(106.6,17.47),(107.58,16.46),(108.2,16.07),(109.22,13.78),(109.19,12.24),(106.7,10.78)],
+ [(105.85,21.03),(105.4,21.32),(104.9,21.7),(103.97,22.48)],[(100.5,13.75),(100.57,14.35),(100.12,15.7),(99.5,18.29),(98.99,18.79)]]:
+    svg+=rail(rl)
+svg+='</g>'
 svg+='</g>'
 # route
 rr=cr([G[n] for n in route_order[:-1]],t=.6)
-svg+='<path d="%s" stroke="%s" stroke-width="2.2" opacity=".95"/>'%(rr,INK)
+svg+='<path d="%s" stroke="%s" stroke-width="3.4" stroke-dasharray="0.1 6.5" opacity=".95"/>'%(rr,INK)
 x0,y0=P(*G['Ha Giang']); x1,y1=P(*G['Hanoi'])
-svg+='<path d="M%.1f %.1f Q%.1f %.1f %.1f %.1f" stroke="%s" stroke-width="1.5" opacity=".7"/>'%(x0,y0,(x0+x1)/2+9,(y0+y1)/2,x1,y1,INK)
+svg+='<path d="M%.1f %.1f Q%.1f %.1f %.1f %.1f" stroke="%s" stroke-width="3" stroke-dasharray="0.1 6.5" opacity=".75"/>'%(x0,y0,(x0+x1)/2+9,(y0+y1)/2,x1,y1,INK)
 # flight out
 fx,fy=P(*G['Hanoi']); sx_,sy_=P(103.82,1.35)
-svg+='<path d="M%.1f %.1f Q%.1f %.1f %.1f %.1f" stroke="%s" stroke-width="1.1" opacity=".75"/>'%(fx,fy,P(112.3,10.5)[0],P(112.3,10.5)[1],sx_,sy_,INK)
-ax,ay=P(108.9,0.9)
+svg+='<path d="M%.1f %.1f Q%.1f %.1f %.1f %.1f" stroke="%s" stroke-width="1.1" stroke-dasharray="6 4" opacity=".75"/>'%(fx,fy,P(112.3,10.5)[0],P(112.3,10.5)[1],sx_,sy_,INK)
+ax,ay=P(106.1,0.75)
 svg+='<path d="M%.1f %.1f L%.1f %.1f" stroke="%s" stroke-width="1.1" opacity=".75"/><path d="M%.1f %.1f l-7 -2.5 M%.1f %.1f l-3.5 -6" stroke="%s" stroke-width="1.1"/>'%(sx_,sy_,ax,ay,INK,ax,ay,ax,ay,INK)
 svg+='</g>'
 GEO_END=len(svg)
@@ -442,15 +485,16 @@ def T(x,y,s,size=9,fill=BR,it=True,anchor='middle',rot=0,ls=0,op=.9,halo=True,cl
     return '<text class="%s" x="%.1f" y="%.1f" font-size="%s" %s text-anchor="%s" fill="%s" opacity="%s" letter-spacing="%s"%s%s>%s</text>'%(cls,x,y,size,'font-style="italic"' if it else '',anchor,fill,op,ls,' transform="rotate(%d %.1f %.1f)"'%(rot,x,y) if rot else '',h,s)
 def TG(x,y,*a):
     return '<g class="mk gl" data-x="%.1f" data-y="%.1f" transform="translate(%.1f %.1f)">%s</g>'%(x,y,x,y,T(0,0,*a))
-for nm,(lo,la),c,rot,sz in [('LAOS',(104.2,17.0),'la',-62,11),('VIETNAM',(109.15,17.3),'vn',-74,11),('CAMBODIA',(105.5,12.75),'kh',0,10.5),('THAILAND',(100.2,15.0),'th',0,11),('MALAYSIA',(102.0,4.7),'th',-35,9.5),('MYANMAR',(95.9,23.3),'th',0,10),('CHINA',(107.4,23.45),'th',0,9.5),('YUNNAN',(101.0,25.6),'th',0,8.5),('GUANGXI',(108.4,24.6),'th',0,8),('GUANGDONG',(111.2,24.5),'th',0,8),('SUMATRA',(101.6,-1.0),'kh',-40,9.5),('BORNEO',(112.0,2.6),'kh',0,9.5)]:
-    x,y=P(lo,la); svg+=TG(x,y,nm,sz,col[c],False,'middle',rot,2.6,.95,True,'hd cn')
+dcol={'vn':'#7d3626','kh':'#7e5a14','la':'#2f5c50','th':'#3d5670'}
+for nm,(lo,la),c,rot,sz,cl in [('LAOS',(103.7,18.5),'la',-52,12.5,'cn'),('VIETNAM',(106.3,21.95),'vn',0,12.5,'cn'),('CAMBODIA',(106.0,12.7),'kh',0,12.5,'cn'),('THAILAND',(101.3,15.9),'th',0,12.5,'cn'),('MALAYSIA',(102.2,4.5),'th',-35,12,'cn'),('MYANMAR',(98.3,20.2),'th',-82,12.5,'cn'),('CHINA',(106.3,24.7),'th',0,13,'cn'),('YUNNAN',(101.0,25.6),'th',0,9.5,'cn pv'),('GUANGXI',(108.4,24.6),'th',0,9,'cn pv'),('GUANGDONG',(111.2,24.5),'th',0,9,'cn pv'),('SUMATRA',(101.2,0.3),'kh',-40,12,'cn'),('BORNEO',(112.0,2.6),'kh',0,12,'cn')]:
+    x,y=P(lo,la); svg+=TG(x,y,nm,sz,dcol[c],False,'middle',rot,3.2,1,True,'hd '+cl)
 for nm,lo,la,rot,sz in [('South China Sea',110.0,9.5,-80,9.5),('Gulf of Thailand',101.4,9.7,0,8.5),('Gulf of Tonkin',108.0,19.9,-20,8),('Andaman Sea',97.95,5.9,-70,8.5),('Bay of Bengal',93.4,14.0,-78,8.5),('Strait of Malacca',99.9,3.9,-35,7.5)]:
     x,y=P(lo,la); svg+=TG(x,y,nm,sz,BR,True,'middle',rot,.5,.8,False,'hd sn')
 for nm,lo,la,rot,sz in [('Annamite Range',106.2,16.5,-62,7.8),('Tonle Sap',103.45,12.5,0,7.2),('Mekong',103.6,18.55,12,7.5),('Red R.',104.55,21.95,-38,7),('Hainan',109.7,19.2,0,7.5),('Gulf of Tonkin ',0,0,0,0)]:
     if sz: x,y=P(lo,la); svg+=TG(x,y,nm,sz,RIV if nm in ('Mekong','Red R.','Tonle Sap') else BR,True,'middle',rot,.3,.85,False,'hd sn')
 # extra towns
 svg+='<g class="L-town">'
-for nm,lo,la,dx,dy,an in [('Bangkok',100.5,13.75,-6,4,'end'),('Nha Trang',109.2,12.25,5,3,'start'),('Phuket',98.4,7.9,6,3,'start'),('Kuala Lumpur',101.7,3.15,-5,3,'end'),('Singapore',103.82,1.35,5,3,'start'),('Yangon',96.15,16.8,-5,4,'end'),('Mandalay',96.08,21.97,5,3,'start'),('Kunming',102.7,25.05,5,3,'start'),('Nanning',108.37,22.82,5,3,'start'),('Guangzhou',113.26,23.13,-5,-3,'end'),('Haikou',110.35,20.04,5,3,'start'),('Medan',98.67,3.6,-5,3,'end'),('Banda Aceh',95.32,5.55,5,-3,'start'),('Padang',100.35,-0.95,-5,3,'end'),('Kuching',110.35,1.55,5,3,'start'),('Pontianak',109.34,-0.03,-5,3,'end')]:
+for nm,lo,la,dx,dy,an in [('Bangkok',100.5,13.75,-6,4,'end'),('Nha Trang',109.2,12.25,5,3,'start'),('Phuket',98.4,7.9,6,3,'start'),('Kuala Lumpur',101.7,3.15,-5,3,'end'),('Singapore',103.82,1.35,-5,3,'end'),('Yangon',96.15,16.8,-5,4,'end'),('Mandalay',96.08,21.97,5,3,'start'),('Kunming',102.7,25.05,5,3,'start'),('Nanning',108.37,22.82,5,3,'start'),('Guangzhou',113.26,23.13,-5,-3,'end'),('Haikou',110.35,20.04,5,3,'start'),('Medan',98.67,3.6,-5,3,'end'),('Banda Aceh',95.32,5.55,5,-3,'start'),('Padang',100.35,-0.95,-5,3,'end'),('Kuching',110.35,1.55,5,3,'start'),('Pontianak',109.34,-0.03,-5,3,'end')]:
     if lo==0: continue
     x,y=P(lo,la)
     svg+='<g class="mk tw" data-x="%.1f" data-y="%.1f" transform="translate(%.1f %.1f)"><circle cx="0" cy="0" r="1.9" fill="#ecc58f" stroke="%s" stroke-width="1"/>'%(x,y,x,y,INK)+T(dx,dy,nm,7.8,BR,True,an,0,0,.95,True)+'</g>'
@@ -496,7 +540,7 @@ svg+='<g stroke="%s" stroke-width="1"><path d="M%.1f %.1f h%d M%.1f %.1f v-4 M%.
 qx,qy=P(105.4,5.2)
 svg+=T(qx+50,qy,'Route, Hanoi to Australia',10,BR,True,'middle',0,0,.95,False)
 fl=T(*P(109.9,5.0),'flight on',8,BR,True,'middle',0,0,.9,False)
-svg+=T(ax-6,ay-9,'to Australia',8.5,BR,True,'end',0,0,.9,False)
+svg+=T(ax-3,ay-7,'to Australia',8.5,BR,True,'end',0,0,.95,True)
 _o=svg[:i_open]; _geo=svg[i_open:GEO_END]; _mk=svg[GEO_END:MK_END]; _st=svg[MK_END:]
 svg=_o+'<g id="gz"><g id="gb">'+_geo+'</g></g><g id="gm">'+_mk+'</g><g id="gs">'+_st+'</g></svg>'
 gm='https://www.google.com/maps/dir/'+'/'.join(U.quote_plus(n.replace('Don Det','Don Det, Laos').replace('Chau Doc','Chau Doc, Vietnam').replace('Hue','Hue, Vietnam')) for n in route_order if n not in ('Chiang Khong',))
@@ -579,14 +623,14 @@ extra_css='''
 #mo:checked~.mapbox .mclose{display:block;position:fixed;bottom:max(18px,env(safe-area-inset-bottom))}
 #mo:checked~.mapbox .mlay{display:flex}
 #mo:checked~.mapbox .mapvp{position:fixed;inset:0;z-index:600;display:block;background:var(--paper);touch-action:none}
-#mo:checked~.mapbox .mlay{position:fixed;top:max(12px,env(safe-area-inset-top));left:10px}
+#mo:checked~.mapbox .mlay{position:fixed;top:auto;bottom:max(18px,env(safe-area-inset-bottom));left:10px;flex-direction:row;gap:5px}
 #mo:checked~.mapbox .mapicon{position:fixed;top:max(12px,env(safe-area-inset-top));right:10px}
 body.mo .dock{display:none}
 #gz path,#gz ellipse,#gz polygon,#gz circle{vector-effect:non-scaling-stroke}
 .mapsvg text,.mapsvg text.hd{font-family:Georgia,'Times New Roman',serif}
 .L-sight{display:none}
 .mapvp[data-z="2"] .L-sight{display:block}
-.mapvp[data-c="1"] text.cn,.mapvp[data-c="1"] text.sn{opacity:0}.mapvp text.cn,.mapvp text.sn{transition:opacity .2s}
+.mapvp text.cn,.mapvp text.sn{opacity:var(--cn,1)}.mapsvg text.cn{font-weight:700}
 .mapicon{position:absolute;top:2px;right:2px;display:block;width:34px;z-index:2}.mapicon svg{width:100%;height:auto}
 '''.replace('WW',str(W)).replace('HH',str(H)))+MAPCSS+'''
 .pg:target .in{transform-origin:left center;animation:tin .8s cubic-bezier(.3,.1,.25,1) backwards}@keyframes tin{from{transform:perspective(1600px) rotateY(-86deg);filter:brightness(.72)}to{transform:none;filter:none}}
