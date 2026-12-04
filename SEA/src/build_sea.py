@@ -490,7 +490,7 @@ body{font:16.5px/1.4 var(--hand)}
 #pg1 a.frame.title{background:none!important;color:#d8b862;justify-content:space-around;box-shadow:inset 0 0 0 2px rgba(0,25,10,.38),inset 0 0 0 3px rgba(255,255,255,.07),inset 0 0 0 15px transparent,inset 0 0 0 17px rgba(0,25,10,.30),inset 0 0 0 18px rgba(255,255,255,.06)}
 #pg1 .title h1,#pg1 .title .small,#pg1 .title .sub{color:#d8b862;text-shadow:0 1px 0 rgba(0,20,8,.6),0 0 1px rgba(255,228,140,.35);font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif}
 #pg1 .title h1{font-weight:600;letter-spacing:.1em;font-size:min(40px,7dvh)}
-#pg1 .title .small{letter-spacing:.3em;font-size:12.5px}
+#pg1 .title .small{letter-spacing:.3em;font-size:12.5px;margin-top:34px}
 #pg1 .title .foot{letter-spacing:.14em;font-size:12px}
 #pg1 .title .sub{font-size:min(19px,2.7dvh)}
 #pg1 .title .rule{background:linear-gradient(90deg,transparent,#c9a24d 20%,#c9a24d 80%,transparent)!important;height:1px!important;width:50%;opacity:.85}
@@ -603,13 +603,17 @@ import re as _r2
 html=_r2.sub(r'<div class="pg" id="p(\d+)"',r'<div class="pg" id="pg\1"',html)
 _n=html.count('<div class="pg" id="pg')
 html=html.replace('<main class="book">','<main class="book">'+''.join('<i class="tg" id="p%d"></i>'%i for i in range(1,_n+1)),1)
-EASE='cubic-bezier(.55,.05,.3,1)'
+EASE='cubic-bezier(.42,0,.2,1)'
 FL='.tg{display:none}\nbody.drag,body.drag *{-webkit-user-select:none;user-select:none}\n'
 FL+='.book{display:block;position:fixed;inset:0;height:100dvh;overflow:hidden;scroll-snap-type:none;overscroll-behavior:none}\n'
-FL+='.book .pg{position:absolute;inset:0;width:100%;height:100dvh;flex:none;scroll-snap-align:none;visibility:hidden;opacity:1;transform:perspective(1800px) rotateY(0deg);transform-origin:left center;transition:transform .8s '+EASE+',opacity .12s linear,visibility 0s .8s}\n'
+FL+='.book .pg{position:absolute;inset:0;width:100%;height:100dvh;flex:none;scroll-snap-align:none;visibility:hidden;transform:perspective(1500px) rotateY(0deg);transform-origin:left center;transition:transform .75s '+EASE+',visibility 0s .75s}\n'
+FL+='.book .pg::before,.book .pg::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:500}\n'
+FL+='.book .pg::before{background:rgba(40,22,6,.34);opacity:var(--cs,1);transition:opacity .75s '+EASE+'}\n'
+FL+='.book .pg::after{background:linear-gradient(90deg,rgba(40,22,6,.55),rgba(40,22,6,.12) 65%,rgba(40,22,6,.3));opacity:var(--sh,0);transition:opacity .75s '+EASE+'}\n'
+FL+='body.drag .pg::before,body.drag .pg::after{transition:none}\n'
 for i in range(1,_n+1): FL+='.book #pg%d{z-index:%d}\n'%(i,200-i)
-FL+='.book #pg1,'+','.join('#p%d:target~#pg%d'%(i,i) for i in range(1,_n+1))+'{visibility:visible;transition:transform .8s '+EASE+',opacity .1s linear,visibility 0s 0s}\n'
-for N in range(2,_n+1): FL+=','.join('#p%d:target~#pg%d'%(N,k) for k in range(1,N))+'{transform:perspective(1800px) rotateY(-104deg);opacity:0;visibility:hidden;transition:transform .8s '+EASE+',opacity .18s linear .58s,visibility 0s .8s}\n'
+FL+='.book #pg1,'+','.join('#p%d:target~#pg%d'%(i,i) for i in range(1,_n+1))+'{visibility:visible;--cs:0;transition:transform .75s '+EASE+',visibility 0s 0s}\n'
+for N in range(2,_n+1): FL+=','.join('#p%d:target~#pg%d'%(N,k) for k in range(1,N))+'{transform:perspective(1500px) rotateY(-92deg);--sh:1;--cs:1;visibility:hidden;transition:transform .75s '+EASE+',visibility 0s .75s}\n'
 FL+='.leaf{animation:none!important}.pg:target .in{animation:none!important}.mg{animation:none!important}.leaf .turn{display:none!important}\n'
 FL+='.dock{display:block;position:fixed;left:0;right:0;bottom:0;width:auto;flex:none;z-index:400;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .35s}\n'
 FL+='.tabs2{position:static;width:auto;opacity:1!important;animation:none!important;padding:8px 54px 12px;pointer-events:none}.tabs2 a{pointer-events:auto}.tabs2 a{animation:none!important}\n'
