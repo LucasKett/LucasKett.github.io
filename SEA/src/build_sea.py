@@ -207,19 +207,33 @@ def SKR(i,j):
     if i%2 and j==0: side,m,dx='l','-4px 10px 4px -6px',-16
     if keys[j] in SKM.REAL: w=int(w*(1.3 if keys[j]=='lotus' else 1.12)); rot=0; m='-4px -6px 14px 10px' if side=='r' else '-4px 12px 14px -6px'
     return SKM.render(i,keys[j],side,w,rot,m,dx,dy,j)
+def plate(i,j):
+    keys=SKM.BY[i]
+    if j>=len(keys): return ''
+    k=keys[j]; subj,body=SKM.SK[k]
+    cap=subj.split(',')[0]
+    if k in SKM.REAL: g='<img src="%s" alt="%s">'%(SKM._real(k),subj)
+    else: g='<svg viewBox="0 0 100 100" role="img" aria-label="%s" fill="none" stroke="#3b3734" stroke-linecap="round" stroke-linejoin="round">%s</svg>'%(subj,body)
+    return '<figure class="pl1">%s<figcaption>%s</figcaption></figure>'%(g,cap)
+def item(x):
+    t=L(x)
+    m=re.match(r'^(.*?</a>|[^(]*?)\s*\((.*)\)\s*$',t,re.S)
+    if m and '(' not in m.group(1): return '<div class="it"><b>%s</b> <span>%s</span></div>'%(m.group(1),m.group(2))
+    return '<div class="it">%s</div>'%t
 def chapter(i,c):
     p=PATS[i]; pn=PN(i)
     roman=['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII'][i]
-    h='<div class="pg" id="p%d" data-from="%s" data-to="%s"><section class="leaf"><div class="in"><div class="frame">'%(pn,c['frm'],c['to'])
-    h+='<div class="run"><span>Southeast Asia</span><span>Chapter %s</span></div>'%roman
+    h='<div class="pg" id="p%d" data-from="%s" data-to="%s"><section class="leaf"><div class="in"><div class="frame ch2">'%(pn,c['frm'],c['to'])
+    h+='<div class="run"><span>Southeast Asia</span><span>%s</span></div>'%roman
     h+='<h2 class="ch-title">%s</h2><div class="ch-sub">%s &middot; %s</div>'%(c['t'].replace('&','&amp;'),c['d'].replace(' – ',' &ndash; ').replace('–','&ndash;'),c['sub'])
-    h+='<div class="fact">%s%s</div>'%(SKR(i,0),L(auto(c['you'])))
-    h+='<div class="row"><b>Weather</b><div>%s</div></div>'%c['wx']
-    h+='<div class="sec">'+SKR(i,1)+'<div class="sh">To see</div><ul class="sights">'+''.join('<li>%s</li>'%L(x) for x in c['see'])+'</ul></div>'
-    h+='<div class="sec">'+SKR(i,2)+'<div class="sh">To eat</div><p class="pe">%s</p></div>'%L(c['eat'])
+    h+='<div class="plates">'+''.join(plate(i,j) for j in range(3))+'</div>'
+    h+='<p class="about">%s</p>'%L(auto(c['you']))
+    h+='<dl class="kv"><dt>Weather</dt><dd>%s</dd>'%c['wx']
+    h+='<dt>See</dt><dd>'+''.join(item(x) for x in c['see'])+'</dd>'
+    h+='<dt>Eat</dt><dd>%s</dd></dl>'%L(c['eat'])
     if c.get('join'):
         tag,tt,body,ev=c['join']
-        h+='<div class="join"><div class="tag">To join &middot; %s</div><h3>%s</h3>%s<p>%s</p><p><em>%s</em></p></div>'%(tag.replace('–','&ndash;'),tt.replace('’','&rsquo;'),spec(*p[2]) if p[2] else '',L(body),L(ev))
+        h+='<div class="join"><div class="tag">To join &middot; %s</div><h3>%s</h3><p>%s</p><p><em>%s</em></p></div>'%(tag.replace('–','&ndash;'),tt.replace('’','&rsquo;'),L(body),L(ev))
     bh=''
     for k,(nm,note,q) in enumerate(c['beds']):
         note=gbp(note).replace(', Booking.com','').replace(' (no rating shown)','').replace('; only 3 reviews, thin evidence',' (3 reviews only)')
@@ -480,9 +494,18 @@ MAPCSS=zcss
 
 # ---------- assemble ----------
 HANDCSS='''
-:root{--hand:"Bradley Hand","Noteworthy","Segoe Print","Comic Relief",cursive}
-body{font:16.5px/1.4 var(--hand)}
-.fact,.fact *{font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif}
+:root{--hand:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif}
+body{font:14px/1.38 var(--hand)}
+.ch2 .ch-title{font-size:27px;margin:8px 0 0}.ch2 .ch-sub{font-size:12px;margin:2px 0 0;color:var(--soft);font-style:italic}
+.plates{display:flex;gap:8px;margin:10px 0 6px}.pl1{flex:1;margin:0;text-align:center;min-width:0}.pl1 svg,.pl1 img{display:block;height:66px;width:auto;max-width:100%;margin:0 auto;opacity:.88}.pl1 img{object-fit:contain}
+.pl1 figcaption{font:italic 10px/1.2 var(--hand);color:var(--soft);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.about{margin:6px 0 8px;font-size:13.5px;line-height:1.4}
+.kv{display:grid;grid-template-columns:62px 1fr;gap:0;margin:0;border-top:1px solid var(--soft)}
+.kv dt{font-variant:small-caps;letter-spacing:.14em;font-size:11px;color:var(--soft);padding:7px 0 0;border-bottom:1px solid rgba(80,50,20,.18)}
+.kv dd{margin:0;padding:6px 0 6px;border-bottom:1px solid rgba(80,50,20,.18);font-size:13.5px;line-height:1.35}
+.kv .it{margin:0 0 4px}.kv .it:last-child{margin:0}.kv .it span{color:var(--soft);font-size:12.5px}
+.ch2 .join{margin:10px 0 0;padding:8px 10px}.ch2 .join h3{font-size:16px;margin:1px 0 3px}.ch2 .join p{font-size:12.5px;margin:0 0 4px}.ch2 .join .tag{font-size:11px}
+.ch2 .after summary{font-size:12.5px}
 .hd{font-family:var(--hand)}
 
 #pg1 .leaf{--cloth:url("CLOTHDATA");--mottle:url("MOTTLEDATA");background-color:#3f6a47!important;background-image:var(--cloth),var(--mottle),radial-gradient(ellipse at 50% 38%,rgba(130,200,125,.17),transparent 62%),radial-gradient(ellipse at 50% 45%,transparent 50%,rgba(0,20,8,.34)),linear-gradient(90deg,rgba(0,20,8,.30),transparent 6%,transparent 94%,rgba(0,20,8,.30)),linear-gradient(90deg,rgba(205,225,170,.11),transparent 1.6%,transparent 98.4%,rgba(205,225,170,.11))!important;background-size:128px 128px,360px 360px,auto,auto,auto,auto!important}
