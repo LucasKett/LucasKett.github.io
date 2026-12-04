@@ -420,9 +420,8 @@ def isl(lo,la,rx,ry,rot=0):
         px,py=rx*r*math.cos(t),ry*r*math.sin(t); c_,s_=math.cos(math.radians(rot)),math.sin(math.radians(rot))
         q.append((x+px*c_-py*s_,y+px*s_+py*c_))
     return '<path d="%s" fill="#f0c58c" fill-opacity=".6" stroke="%s" stroke-width="1"/>'%(cr_xy(q),INK)
-for a in [(103.98,10.25,4.6,9.5,10),(106.6,8.7,2.2,3.2,0),(107.0,20.8,3,2,0),(100.0,9.55,3,3,0),(98.38,8.0,3.0,7.5,8),(99.75,6.4,3.5,2.6,0),(100.3,5.4,2,3,0),(102.35,12.05,2.6,6,40),(103.8,1.35,2,1.4,0),(105.0,20.7,1.5,1.2,0)]:
+for a in [] and [(103.98,10.25,4.6,9.5,10),(106.6,8.7,2.2,3.2,0),(107.0,20.8,3,2,0),(100.0,9.55,3,3,0),(98.38,8.0,3.0,7.5,8),(99.75,6.4,3.5,2.6,0),(100.3,5.4,2,3,0),(102.35,12.05,2.6,6,40),(103.8,1.35,2,1.4,0),(105.0,20.7,1.5,1.2,0)]:
     svg+=isl(*a)
-svg+='<path d="%s" fill="#f0c58c" fill-opacity=".6" stroke="%s" stroke-width="1"/>'%(cr([(108.65,19.3),(109.2,19.9),(110.0,20.05),(110.7,19.9),(111.0,19.4),(110.6,18.8),(110.0,18.3),(109.2,18.35),(108.65,18.9)],t=.8,close=True),INK)
 # coast line
 svg+='<path d="%s" stroke="%s" stroke-width="1.35" opacity=".9"/>'%(cd2,INK)
 for _q in (suma_poly,borneo_poly): svg+='<path d="%s" stroke="%s" stroke-width="1.35" opacity=".9"/>'%(cr(_q,t=.7,close=True),INK)
@@ -519,11 +518,11 @@ for nm,(lo,la),c,rot,sz,cl in [('LAOS',(103.7,18.5),'la',-52,12.5,'cn'),('VIETNA
     x,y=P(lo,la); svg+=TG(x,y,nm,sz,dcol[c],False,'middle',rot,2.2,1,True,'hd '+cl)
 for nm,lo,la,rot,sz in [('South China Sea',110.0,9.5,-80,9.5),('Gulf of Thailand',101.4,9.7,0,8.5),('Gulf of Tonkin',108.0,19.9,-20,8),('Andaman Sea',97.95,5.9,-70,8.5),('Bay of Bengal',93.4,14.0,-78,8.5),('Strait of Malacca',99.9,3.9,-35,7.5)]:
     x,y=P(lo,la); svg+=TG(x,y,nm,sz,BR,True,'middle',rot,.5,.8,False,'hd sn')
-for nm,lo,la,rot,sz in [('Annamite Range',106.2,16.5,-62,7.8),('Tonle Sap',103.45,12.5,0,7.2),('Mekong',103.6,18.55,12,7.5),('Red R.',104.55,21.95,-38,7),('Hainan',109.7,19.2,0,7.5),('Gulf of Tonkin ',0,0,0,0)]:
+for nm,lo,la,rot,sz in [('Mekong',103.6,18.55,12,7.5)]:
     if sz: x,y=P(lo,la); svg+=TG(x,y,nm,sz,RIV if nm in ('Mekong','Red R.','Tonle Sap') else BR,True,'middle',rot,.3,.85,False,'hd sn')
 # extra towns
 svg+='<g class="L-town">'
-for nm,lo,la,dx,dy,an in [('Bangkok',100.5,13.75,-6,4,'end'),('Nha Trang',109.2,12.25,5,3,'start'),('Phuket',98.4,7.9,6,3,'start'),('Kuala Lumpur',101.7,3.15,-5,3,'end'),('Singapore',103.82,1.35,-5,3,'end'),('Yangon',96.15,16.8,-5,4,'end'),('Mandalay',96.08,21.97,5,3,'start'),('Kunming',102.7,25.05,5,3,'start'),('Nanning',108.37,22.82,5,3,'start'),('Guangzhou',113.26,23.13,-5,-3,'end'),('Haikou',110.35,20.04,5,3,'start'),('Medan',98.67,3.6,-5,3,'end'),('Banda Aceh',95.32,5.55,5,-3,'start'),('Padang',100.35,-0.95,-5,3,'end'),('Kuching',110.35,1.55,5,3,'start'),('Pontianak',109.34,-0.03,-5,3,'end')]:
+for nm,lo,la,dx,dy,an in [] and [('Bangkok',100.5,13.75,-6,4,'end'),('Nha Trang',109.2,12.25,5,3,'start'),('Phuket',98.4,7.9,6,3,'start'),('Kuala Lumpur',101.7,3.15,-5,3,'end'),('Singapore',103.82,1.35,-5,3,'end'),('Yangon',96.15,16.8,-5,4,'end'),('Mandalay',96.08,21.97,5,3,'start'),('Kunming',102.7,25.05,5,3,'start'),('Nanning',108.37,22.82,5,3,'start'),('Guangzhou',113.26,23.13,-5,-3,'end'),('Haikou',110.35,20.04,5,3,'start'),('Medan',98.67,3.6,-5,3,'end'),('Banda Aceh',95.32,5.55,5,-3,'start'),('Padang',100.35,-0.95,-5,3,'end'),('Kuching',110.35,1.55,5,3,'start'),('Pontianak',109.34,-0.03,-5,3,'end')]:
     if lo==0: continue
     x,y=P(lo,la)
     svg+='<g class="mk tw" data-x="%.1f" data-y="%.1f" transform="translate(%.1f %.1f)"><circle cx="0" cy="0" r="1.9" fill="#ecc58f" stroke="%s" stroke-width="1"/>'%(x,y,x,y,INK)+T(dx,dy,nm,7.8,BR,True,an,0,0,.95,True)+'</g>'
@@ -531,6 +530,7 @@ svg+='</g>'
 off={'Hanoi':(9,4,'start'),'Ninh Binh':(-9,5,'end'),'Hue':(-9,14,'end'),'Hoi An':(10,-4,'start'),'Da Lat':(-8,4,'end'),'Saigon':(9,5,'start'),'Can Tho':(2,15,'middle'),'Chau Doc':(9,-5,'start'),'Phnom Penh':(-8,4,'end'),'Siem Reap':(-8,4,'end'),'Don Det':(9,-6,'start'),'Pakse':(-8,3,'end'),'Vientiane':(8,5,'start'),'Chiang Mai':(0,15,'middle'),'Chiang Khong':(0,0,'end'),'Luang Prabang':(8,16,'start'),'Nong Khiaw':(-9,4,'end'),'Dien Bien Phu':(-8,-3,'end'),'Sapa':(-8,-5,'end'),'Ha Giang':(0,-10,'middle')}
 big=('Hanoi','Hue','Da Lat','Saigon','Phnom Penh','Siem Reap','Pakse','Chiang Mai','Luang Prabang','Sapa','Ha Giang')
 for n,(lo,la) in G.items():
+    if n in ('Can Tho','Chau Doc','Vientiane','Chiang Khong','Dien Bien Phu'): continue
     x,y=P(lo,la); dx,dy,an=off[n]; bg=n in big
     lab='' if n=='Chiang Khong' else n
     svg+='<a href="#p%d" class="mk pn" data-x="%.1f" data-y="%.1f" transform="translate(%.1f %.1f)"><circle cx="0" cy="0" r="7" fill="#000" fill-opacity="0" stroke="none"/><circle cx="0" cy="0" r="%s" fill="%s" stroke="%s" stroke-width="1.3"/><text class="hd %s" x="%.1f" y="%.1f" font-size="%s" text-anchor="%s" fill="%s" stroke="#ecc58f" stroke-width="3.2" stroke-opacity=".9" paint-order="stroke" %s>%s</text></a>'%(CP[n],x,y,x,y,'4.6' if bg else '3.4',INK if bg else '#ecc58f',INK,'cl' if bg else 'cs',dx,dy,'13.5' if bg else '10.5',an,INK,'' if bg else 'font-style="italic"',lab)
