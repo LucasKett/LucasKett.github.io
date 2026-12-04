@@ -37,10 +37,12 @@ var pf=new St.PageFlip(el,{width:W,height:H,size:'stretch',minWidth:W*.8,maxWidt
 pf.loadFromHTML(el.querySelectorAll('.page'));
 
 /* own gestures: a swipe starting in the side strips (about two margins in) turns the page; a drag in the middle scrolls the page */
+function curLeaf(e){var L=el.querySelectorAll('.leaf'),i=0;try{i=pf.getCurrentPageIndex()}catch(x){}
+  var t=e.target.closest&&e.target.closest('.leaf');return L[i]||t}
 var STRIP=64,g=null,vel=0,raf=0;
 document.addEventListener('touchstart',function(e){
   cancelAnimationFrame(raf);if(e.touches.length>1){g=null;return}
-  var t=e.touches[0],l=e.target.closest&&e.target.closest('.leaf');
+  var t=e.touches[0],l=curLeaf(e);
   g={x:t.clientX,y:t.clientY,ty:t.clientY,t:e.timeStamp,l:l,strip:t.clientX<STRIP||t.clientX>innerWidth-STRIP,axis:''};vel=0
 },{capture:true,passive:true});
 document.addEventListener('touchmove',function(e){
