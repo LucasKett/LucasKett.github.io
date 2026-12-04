@@ -610,20 +610,20 @@ HANDCSS='''
 @font-face{font-family:"Crimson Text";font-weight:700;font-style:normal;font-display:swap;src:url(FONTCRIMSONB) format("woff")}
 @font-face{font-family:"Crimson Text";font-weight:400;font-style:italic;font-display:swap;src:url(FONTCRIMSONI) format("woff")}
 @font-face{font-family:"TeX Gyre Chorus";font-weight:400;font-style:normal;font-display:swap;src:url(FONTCHORUS) format("woff")}
-:root{--hand:"Crimson Text","Iowan Old Style",Palatino,Georgia,serif;--disp:"TeX Gyre Chorus","Apple Chancery","Iowan Old Style",Georgia,serif}
-body{font:15px/1.34 var(--hand)}
+:root{--hand:"TeX Gyre Chorus","Apple Chancery","Crimson Text",Georgia,serif;--disp:"TeX Gyre Chorus","Apple Chancery","Iowan Old Style",Georgia,serif}
+body{font:15.5px/1.34 var(--hand);font-synthesis:none}b,strong,summary,.pg a{font-weight:400!important}
 .ch-title{font-family:var(--disp);font-weight:400;letter-spacing:.01em}
 .ch-title{font-size:42px;line-height:1.05}.ch2 .ch-title{font-size:46px;line-height:1.02;margin:4px 0 0}
 .ch-title::after{content:"";display:block;width:150px;height:13px;margin:4px auto 3px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 14'%3E%3Cg fill='%233b3734' stroke='none'%3E%3Cpath d='M10 7Q50 3 80 7Q50 11 10 7Z'/%3E%3Cpath d='M170 7Q130 3 100 7Q130 11 170 7Z'/%3E%3Ccircle cx='4' cy='7' r='1.3'/%3E%3Ccircle cx='176' cy='7' r='1.3'/%3E%3Ccircle cx='90' cy='7' r='1.2'/%3E%3C/g%3E%3Cg fill='none' stroke='%233b3734' stroke-width='.9'%3E%3Cpath d='M90 1.5L96 7L90 12.5L84 7Z'/%3E%3Cpath d='M84 7Q80 2 74 4M96 7Q100 2 106 4' stroke-width='.7'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat}
 .ch2 .ch-sub{font-size:13.5px;margin:0}
-.about{font-size:14.5px!important}.about::first-letter{font-family:var(--disp);font-size:2.3em;float:left;line-height:.82;padding:3px 4px 0 0;color:#5a2417}
-.kv dt{font-size:12px!important}.kv dd{font-size:14.5px!important}.kv .it span{font-size:13.5px!important}
-.lore p{font-size:14px!important}
-.ch2 .join p{font-size:13.5px!important}.ch2 .join h3{font-family:var(--disp);font-weight:400;font-size:19px!important}
-.ch2 .after summary{font-size:13.5px}.after .plan{font-size:15px}
+.about{font-size:15.5px!important;line-height:1.36}
+.kv dt{font-size:13px!important;letter-spacing:.1em!important}.kv dd{font-size:15.5px!important}.kv .it span{font-size:14.5px!important}
+.lore p{font-size:15.5px!important;line-height:1.38}
+.ch2 .join p{font-size:14.5px!important}.ch2 .join h3{font-family:var(--disp);font-weight:400;font-size:19px!important}
+.ch2 .after summary{font-size:14.5px}.after .plan{font-size:15.5px}
 .ch2 .kv a,.ch2 .about a,.ch2 .after a,.ch2 .join a,.hop a{color:#6e2a1c}
 .ch2 .kv .it>a:first-child,.ch2 .kv .it b{font-weight:700}
-.pl1 figcaption{font-size:11px!important}
+.pl1 figcaption{font-size:12px!important}
 .ch2 .ch-title{font-size:27px;margin:8px 0 0}.ch2 .ch-sub{font-size:12px;margin:2px 0 0;color:var(--soft);font-style:italic}
 .plates{display:flex;gap:8px;margin:10px 0 6px}.pl1{flex:1;margin:0;text-align:center;min-width:0}.pl1 svg,.pl1 img{display:block;height:104px;width:auto;max-width:100%;margin:0 auto;opacity:.92}.pl1 img{object-fit:contain}
 .pl1 figcaption{font:italic 10px/1.2 var(--hand);color:var(--soft);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -685,7 +685,7 @@ extra_css='''
 #mo:checked~.mapbox .mapicon{position:fixed;top:max(12px,env(safe-area-inset-top));right:10px}
 body.mo .dock{display:none}
 #gz path,#gz ellipse,#gz polygon,#gz circle{vector-effect:non-scaling-stroke}#gk path,#gk circle{vector-effect:non-scaling-stroke}
-.mapsvg text,.mapsvg text.hd{font-family:'Crimson Text',Georgia,serif}
+.mapsvg text,.mapsvg text.hd{font-family:'TeX Gyre Chorus','Crimson Text',Georgia,serif}
 .L-sight{display:none}
 .mapvp[data-z="3"] .L-sight{display:block}.L-road{display:none}.mapvp[data-z="2"] .L-road,.mapvp[data-z="3"] .L-road{display:block}
 .mapvp text.cn,.mapvp text.sn{opacity:var(--cn,1)}.mapsvg text.cn{font-weight:700}

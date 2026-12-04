@@ -57,9 +57,9 @@ if(vp&&sv&&mo&&window.d3){
   var zm=d3.zoom().scaleExtent([1,6]).filter(function(e){return mo.checked&&!e.button&&e.type!=='dblclick'}).on('zoom',function(e){t=e.transform;render()});
   d3.select(sv).call(zm).on('dblclick.zoom',null);
   function rel(el){var x=0,y=0;while(el&&el!==pgEl){var p=el.offsetParent;x+=el.offsetLeft;y+=el.offsetTop;if(p&&p!==pgEl){x+=p.clientLeft;y+=p.clientTop}el=p}return{x:x,y:y}}
-  var RNG={cl:[12,14],cs:[9,10.5],sl:[8.5,9.5],hd:[8,9.5],cn:[12,15],pv:[8.5,10.5],sn:[8,10]};
+  var RNG={cl:[14,16.5],cs:[10.5,12.5],sl:[10,11.5],hd:[9.5,11.5],cn:[14,17],pv:[10,12.5],sn:[9.5,12]};
   mks.forEach(function(m){m.t=[].map.call(m.e.querySelectorAll('text'),function(x){var c=x.getAttribute('class')||'',k='hd';['cl','cs','sl','cn','pv','sn'].forEach(function(n){if((' '+c+' ').indexOf(' '+n+' ')>-1)k=n});var pg=x.parentNode,sc=pg&&pg.tagName==='g'&&pg!==m.e?2.4:1;return{k:k,el:x,fs:parseFloat(x.getAttribute('font-size'))*sc,sc:sc,r:RNG[k]}});m.pr=m.e.classList.contains('pn')?0:m.e.classList.contains('gl')?1:m.e.classList.contains('sg')?2:3});
-  function sizes(){mks.forEach(function(m){m.t.forEach(function(q){var px=q.k==='cn'?Math.min(15,8.5+(t.k-1)*3.4):Math.max(q.r[0],Math.min(q.r[1],q.fs*s0));q.el.style.fontSize=(px/s0/q.sc).toFixed(2)+'px'})})}
+  function sizes(){mks.forEach(function(m){m.t.forEach(function(q){var px=q.k==='cn'?Math.min(17,10+(t.k-1)*3.4):Math.max(q.r[0],Math.min(q.r[1],q.fs*s0));q.el.style.fontSize=(px/s0/q.sc).toFixed(2)+'px'})})}
   var dq=0;
   mks.forEach(function(m){var q=m.t[0];m.alt=null;if(!q||m.pr===1)return;var x=+q.el.getAttribute('x')||0,y=+q.el.getAttribute('y')||0,fs=parseFloat(q.el.getAttribute('font-size'))||9,an=q.el.getAttribute('text-anchor')||'middle',sd=Math.abs(x)>1,g=sd?Math.abs(x):(m.pr===0?6:3),c=sd?y:fs*.35;
     var o=[x,y,an],r=[g,c,'start'],l=[-g,c,'end'],u=[0,-g-1,'middle'],d=[0,g+fs*.8,'middle'];
