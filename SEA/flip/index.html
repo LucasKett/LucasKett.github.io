@@ -338,7 +338,7 @@ html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none;touch-ac
 var el=document.getElementById('flip');
 if(!window.St){el.insertAdjacentHTML('afterbegin','<p style="color:#fff;padding:20px;font:16px Georgia">The page-turn library did not load.</p>');return}
 var W=el.clientWidth||innerWidth,H=el.clientHeight||innerHeight;
-var pf=new St.PageFlip(el,{width:W,height:H,size:'stretch',minWidth:W*.5,maxWidth:W*2,minHeight:H*.5,maxHeight:H*2,showCover:true,usePortrait:true,startPage:0,
+var pf=new St.PageFlip(el,{width:W,height:H,size:'stretch',minWidth:W*.8,maxWidth:W*1.5,minHeight:H*.8,maxHeight:H*1.5,showCover:true,usePortrait:true,startPage:0,
  flippingTime:650,maxShadowOpacity:.55,drawShadow:true,mobileScrollSupport:false,swipeDistance:25,clickEventForward:true,useMouseEvents:true,autoSize:true});
 pf.loadFromHTML(el.querySelectorAll('.page'));
 
