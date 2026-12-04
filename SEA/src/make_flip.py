@@ -36,7 +36,7 @@ var pf=new St.PageFlip(el,{width:W,height:H,size:'stretch',minWidth:W*.8,maxWidt
  flippingTime:650,maxShadowOpacity:.55,drawShadow:true,mobileScrollSupport:false,swipeDistance:25,clickEventForward:true,useMouseEvents:false,autoSize:true});
 pf.loadFromHTML(el.querySelectorAll('.page'));
 
-/* own gestures: a swipe starting in the side strips (about two margins in) turns the page; a drag in the middle scrolls the page */
+/* own gestures: a horizontal swipe anywhere turns the page; a vertical drag scrolls only when it starts in the middle (not in the side strips) */
 function curLeaf(e){var L=el.querySelectorAll('.leaf'),i=0;try{i=pf.getCurrentPageIndex()}catch(x){}
   var t=e.target.closest&&e.target.closest('.leaf');return L[i]||t}
 var STRIP=64,g=null,vel=0,raf=0;
@@ -53,7 +53,7 @@ document.addEventListener('touchmove',function(e){
 },{capture:true,passive:false});
 document.addEventListener('touchend',function(e){
   if(!g)return;var s=g;g=null;var t=e.changedTouches[0],dx=t.clientX-s.x,dy=t.clientY-s.y;
-  if(s.strip&&s.axis==='x'&&Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)*1.2){dx<0?pf.flipNext('bottom'):pf.flipPrev('bottom');return}
+  if(s.axis==='x'&&Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)*1.2){dx<0?pf.flipNext('bottom'):pf.flipPrev('bottom');return}
   if(s.axis==='y'&&!s.strip&&s.l){var l=s.l;(function f(){if(Math.abs(vel)<.02)return;l.scrollTop+=vel*16;vel*=.94;raf=requestAnimationFrame(f)})()}
 },{capture:true,passive:true});
 function go(n){pf.flip(n-1)}
