@@ -42,7 +42,7 @@ ch(t='Hanoi',sub='capital city of lakes and a thousand-year-old Old Quarter',d='
  nxt='Ninh Binh, 27 Dec: limousine bus 1 h 10 to 2 h, $7–10 (£5–8).',
  beds=[('Hanoi Backpackers Hostel & Rooftop Bar','party hostel by the lake, dorms from about $7 (£5)','Hanoi Backpackers Hostel and Rooftop Bar Hanoi')],
  wx='Cool and drizzly, December to January; bring a layer.',
- legs=['<b>27 Dec</b> Hanoi → Ninh Binh: limousine bus 1 h 10 to 2 h, $7–10 (£5–8); soft-seat train £4–6. Reviews of [[12go]] bookings are mixed (drop-off swaps, delays).'],
+ legs=['<b>21 Dec</b> Hekou → Lao Cai (border town): on foot across the border bridge; the crossing is open until 23:00.','<b>22 Dec</b> Lao Cai → Hanoi: bus or limousine van, 4–6 h, $7–20 (£5–15), running through the day.','<b>27 Dec</b> Hanoi → Ninh Binh: limousine bus 1 h 10 to 2 h, $7–10 (£5–8); soft-seat train £4–6. Reviews of [[12go]] bookings are mixed (drop-off swaps, delays).'],
  see=['[[Temple of Literature|Temple of Literature Hanoi]] (Vietnam’s first university, 1070)','[[Hỏa Lò Prison|Hoa Lo Prison Hanoi]] (colonial jail turned museum)','[[Hoàn Kiếm Lake|Hoan Kiem Lake Hanoi]] (the old heart of the city, best on foot after dark)','26 Dec: [[tailor measurements|made to measure suit tailor Hanoi]] if the suit happens here (my guess; Hoi An is the alternative).'],
  eat='[[bún chả|bun cha Hanoi]] (grilled pork, noodles), [[phở|pho Hanoi]], [[cà phê trứng|egg coffee Hanoi]] (egg-yolk coffee)',
  join=('24–25 December','Christmas with strangers','Pick a social Old Quarter hostel and join its Christmas crawl or dinner; [[Mad Monkey Hanoi]], [[Hanoi Backpackers Hostel]] and [[Old Quarter View|Old Quarter View Hostel Hanoi]] are the usual party picks.','Evidence: travel guides only; no first-hand 2025–26 accounts found.'))
@@ -220,7 +220,7 @@ def item(x):
     m=re.match(r'^(.*?</a>|[^(]*?)\s*\((.*)\)\s*$',t,re.S)
     if m and '(' not in m.group(1): return '<div class="it"><b>%s</b> <span>%s</span></div>'%(m.group(1),m.group(2))
     return '<div class="it">%s</div>'%t
-MODES=r'\b(?:limousine bus|night sleeper bus|sleeper bus|night bus|slow boat|direct minivan|minibus|minivan|bus|train|flight|ferry|boat|taxi|van|metro)\b'
+MODES=r'\b(?:bus or limousine van|limousine van|on foot|limousine bus|night sleeper bus|sleeper bus|night bus|slow boat|direct minivan|minibus|minivan|bus|train|flight|ferry|boat|taxi|van|metro)\b'
 def hop(x):
     """one journey leg as its own block: 'A to B (mode)' as the title, details underneath, rule lines between"""
     m=re.match(r'^(?:<b>(.*?)</b>\s*)?([^:]+?→[^:]+?):\s*(.*)$',x,re.S)
