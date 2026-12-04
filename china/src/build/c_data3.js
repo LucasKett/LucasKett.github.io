@@ -87,7 +87,7 @@ TRIP.days = [
 ["2026-12-02",14,"Kunming → Hekou → Lao Cai","C566 at 17:54, DiDi to the bridge, a night in Lao Cai.",1],
 ["2026-12-03",13,"Lao Cai → Hekou → Kunming","Back into China on a new 30 days; C554 at 18:10, in at 23:14.",1],
 ["2026-12-04",15,"Kunming → Dali → Jizu Mountain","Train to Dali, bus via Binchuan, cable car up; night in Jinding Temple.",1],
-["2026-12-05",16,"Jizu Mountain → Dali → Shaxi","05:40 chanting, down the mountain, buses to Shaxi.",1],
+["2026-12-05",16,"Jizu Mountain → Dali → Shaxi","Sunrise, down the mountain, buses to Shaxi.",1],
 ["2026-12-06",16,"Shaxi → Shibaoshan → Shaxi","Cliff temples.",0],
 ["2026-12-07",16,"Shaxi","Yujin Bridge and the river villages.",0],
 ["2026-12-08",17,"Shaxi → Lijiang","Bus, leave the big bag at the hostel.",1],
