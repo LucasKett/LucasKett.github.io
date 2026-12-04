@@ -605,8 +605,25 @@ MAPCSS=zcss
 
 # ---------- assemble ----------
 HANDCSS='''
-:root{--hand:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif}
-body{font:14px/1.38 var(--hand)}
+
+@font-face{font-family:"Crimson Text";font-weight:400;font-style:normal;font-display:swap;src:url(FONTCRIMSON) format("woff")}
+@font-face{font-family:"Crimson Text";font-weight:700;font-style:normal;font-display:swap;src:url(FONTCRIMSONB) format("woff")}
+@font-face{font-family:"Crimson Text";font-weight:400;font-style:italic;font-display:swap;src:url(FONTCRIMSONI) format("woff")}
+@font-face{font-family:"TeX Gyre Chorus";font-weight:400;font-style:normal;font-display:swap;src:url(FONTCHORUS) format("woff")}
+:root{--hand:"Crimson Text","Iowan Old Style",Palatino,Georgia,serif;--disp:"TeX Gyre Chorus","Apple Chancery","Iowan Old Style",Georgia,serif}
+body{font:15px/1.34 var(--hand)}
+.ch-title{font-family:var(--disp);font-weight:400;letter-spacing:.01em}
+.ch-title{font-size:42px;line-height:1.05}.ch2 .ch-title{font-size:46px;line-height:1.02;margin:4px 0 0}
+.ch-title::after{content:"";display:block;width:150px;height:13px;margin:4px auto 3px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 14'%3E%3Cg fill='%233b3734' stroke='none'%3E%3Cpath d='M10 7Q50 3 80 7Q50 11 10 7Z'/%3E%3Cpath d='M170 7Q130 3 100 7Q130 11 170 7Z'/%3E%3Ccircle cx='4' cy='7' r='1.3'/%3E%3Ccircle cx='176' cy='7' r='1.3'/%3E%3Ccircle cx='90' cy='7' r='1.2'/%3E%3C/g%3E%3Cg fill='none' stroke='%233b3734' stroke-width='.9'%3E%3Cpath d='M90 1.5L96 7L90 12.5L84 7Z'/%3E%3Cpath d='M84 7Q80 2 74 4M96 7Q100 2 106 4' stroke-width='.7'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat}
+.ch2 .ch-sub{font-size:13.5px;margin:0}
+.about{font-size:14.5px!important}.about::first-letter{font-family:var(--disp);font-size:2.3em;float:left;line-height:.82;padding:3px 4px 0 0;color:#5a2417}
+.kv dt{font-size:12px!important}.kv dd{font-size:14.5px!important}.kv .it span{font-size:13.5px!important}
+.lore p{font-size:14px!important}
+.ch2 .join p{font-size:13.5px!important}.ch2 .join h3{font-family:var(--disp);font-weight:400;font-size:19px!important}
+.ch2 .after summary{font-size:13.5px}.after .plan{font-size:15px}
+.ch2 .kv a,.ch2 .about a,.ch2 .after a,.ch2 .join a,.hop a{color:#6e2a1c}
+.ch2 .kv .it>a:first-child,.ch2 .kv .it b{font-weight:700}
+.pl1 figcaption{font-size:11px!important}
 .ch2 .ch-title{font-size:27px;margin:8px 0 0}.ch2 .ch-sub{font-size:12px;margin:2px 0 0;color:var(--soft);font-style:italic}
 .plates{display:flex;gap:8px;margin:10px 0 6px}.pl1{flex:1;margin:0;text-align:center;min-width:0}.pl1 svg,.pl1 img{display:block;height:104px;width:auto;max-width:100%;margin:0 auto;opacity:.92}.pl1 img{object-fit:contain}
 .pl1 figcaption{font:italic 10px/1.2 var(--hand);color:var(--soft);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -622,11 +639,11 @@ body{font:14px/1.38 var(--hand)}
 #pg1 .leaf{--cloth:url("CLOTHDATA");--mottle:url("MOTTLEDATA");background-color:#3f6a47!important;background-image:var(--cloth),var(--mottle),radial-gradient(ellipse at 50% 38%,rgba(130,200,125,.17),transparent 62%),radial-gradient(ellipse at 50% 45%,transparent 50%,rgba(0,20,8,.34)),linear-gradient(90deg,rgba(0,20,8,.30),transparent 6%,transparent 94%,rgba(0,20,8,.30)),linear-gradient(90deg,rgba(205,225,170,.11),transparent 1.6%,transparent 98.4%,rgba(205,225,170,.11))!important;background-size:128px 128px,360px 360px,auto,auto,auto,auto!important}
 #pg1 a.frame.title::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;background:var(--cloth);background-size:128px 128px;opacity:.7}
 #pg1 a.frame.title{background:none!important;color:#d8b862;justify-content:space-around;box-shadow:inset 0 0 0 2px rgba(0,25,10,.38),inset 0 0 0 3px rgba(255,255,255,.07),inset 0 0 0 15px transparent,inset 0 0 0 17px rgba(0,25,10,.30),inset 0 0 0 18px rgba(255,255,255,.06)}
-#pg1 .title h1,#pg1 .title .small,#pg1 .title .sub{color:#d8b862;text-shadow:0 1px 0 rgba(0,20,8,.6),0 0 1px rgba(255,228,140,.35);font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif}
-#pg1 .title h1{font-weight:600;letter-spacing:.1em;font-size:min(40px,7dvh)}
+#pg1 .title h1,#pg1 .title .small,#pg1 .title .sub{color:#d8b862;text-shadow:0 1px 0 rgba(0,20,8,.6),0 0 1px rgba(255,228,140,.35);font-family:var(--hand)}
+#pg1 .title h1{font-weight:700;letter-spacing:.1em;font-size:min(40px,7dvh)}
 #pg1 .title .small{letter-spacing:.3em;font-size:12.5px;margin-top:34px}
 #pg1 .title .foot{letter-spacing:.14em;font-size:12px}
-#pg1 .title .sub{font-size:min(19px,2.7dvh)}
+#pg1 .title .sub{font-size:min(24px,3.4dvh);font-family:var(--disp)}
 #pg1 .title .rule{background:linear-gradient(90deg,transparent,#c9a24d 20%,#c9a24d 80%,transparent)!important;height:1px!important;width:50%;opacity:.85}
 #pg1 .title svg.seal{max-height:34dvh;max-width:78%;width:auto;margin:0 auto;filter:none;drop-shadow:none}
 .title{position:relative}.title>*{position:relative;z-index:1}.title>.wash{position:absolute;inset:0;z-index:0;pointer-events:none}.fit .title .wash svg{max-height:none;width:100%;height:100%;margin:0}
@@ -668,7 +685,7 @@ extra_css='''
 #mo:checked~.mapbox .mapicon{position:fixed;top:max(12px,env(safe-area-inset-top));right:10px}
 body.mo .dock{display:none}
 #gz path,#gz ellipse,#gz polygon,#gz circle{vector-effect:non-scaling-stroke}#gk path,#gk circle{vector-effect:non-scaling-stroke}
-.mapsvg text,.mapsvg text.hd{font-family:Georgia,'Times New Roman',serif}
+.mapsvg text,.mapsvg text.hd{font-family:'Crimson Text',Georgia,serif}
 .L-sight{display:none}
 .mapvp[data-z="3"] .L-sight{display:block}.L-road{display:none}.mapvp[data-z="2"] .L-road,.mapvp[data-z="3"] .L-road{display:block}
 .mapvp text.cn,.mapvp text.sn{opacity:var(--cn,1)}.mapsvg text.cn{font-weight:700}
@@ -796,6 +813,8 @@ def _ext(data,ext):
     open(os.path.join(_ad,n),'wb').write(data); return 'assets/'+n
 html=re.sub(r'data:image/webp;base64,([A-Za-z0-9+/=]+)',lambda m:_ext(base64.b64decode(m.group(1)),'webp'),html)
 _d3=open(os.path.join(_D,'d3z.js'),'rb').read()
+for _k in ('CRIMSONB','CRIMSONI','CRIMSON','CHORUS'):
+    html=html.replace('FONT'+_k,_ext(open(os.path.join(_D,'fonts',_k.lower()+'.woff'),'rb').read(),'woff'))
 html=html.replace('<script>'+_d3.decode()+'</script>','<script src="%s"></script>'%_ext(_d3,'js'),1)
 open(OUT+'/index.html','w').write(html)
 print('index.html',len(html))
