@@ -542,7 +542,7 @@ for nm,lo,la,dx,dy,an in [] and [('Bangkok',100.5,13.75,-6,4,'end'),('Nha Trang'
     x,y=P(lo,la)
     svg+='<g class="mk tw" data-x="%.1f" data-y="%.1f" transform="translate(%.1f %.1f)"><circle cx="0" cy="0" r="1.9" fill="#ecc58f" stroke="%s" stroke-width="1"/>'%(x,y,x,y,INK)+T(dx,dy,nm,7.8,BR,True,an,0,0,.95,True)+'</g>'
 svg+='</g>'
-off={'Hanoi':(9,4,'start'),'Ninh Binh':(-9,5,'end'),'Hue':(-9,14,'end'),'Hoi An':(10,-4,'start'),'Da Lat':(-8,4,'end'),'Saigon':(9,5,'start'),'Can Tho':(2,15,'middle'),'Chau Doc':(9,-5,'start'),'Phnom Penh':(-8,4,'end'),'Siem Reap':(-8,4,'end'),'Don Det':(9,-6,'start'),'Pakse':(-8,3,'end'),'Vientiane':(8,5,'start'),'Chiang Mai':(0,15,'middle'),'Chiang Khong':(0,0,'end'),'Luang Prabang':(8,16,'start'),'Nong Khiaw':(-9,4,'end'),'Dien Bien Phu':(-8,-3,'end'),'Sapa':(-8,-5,'end'),'Ha Giang':(0,-10,'middle')}
+off={'Hanoi':(9,4,'start'),'Ninh Binh':(-9,5,'end'),'Hue':(-9,14,'end'),'Hoi An':(10,-4,'start'),'Da Lat':(-8,4,'end'),'Saigon':(9,5,'start'),'Can Tho':(2,15,'middle'),'Chau Doc':(9,-5,'start'),'Phnom Penh':(-8,4,'end'),'Siem Reap':(-8,4,'end'),'Don Det':(9,-6,'start'),'Pakse':(-8,3,'end'),'Vientiane':(8,5,'start'),'Chiang Mai':(-4,17,'start'),'Chiang Khong':(0,0,'end'),'Luang Prabang':(8,16,'start'),'Nong Khiaw':(-9,4,'end'),'Dien Bien Phu':(-8,-3,'end'),'Sapa':(-8,-5,'end'),'Ha Giang':(0,-10,'middle')}
 big=('Hanoi','Hue','Da Lat','Saigon','Phnom Penh','Siem Reap','Pakse','Chiang Mai','Luang Prabang','Sapa','Ha Giang')
 for n,(lo,la) in G.items():
     if n in ('Can Tho','Chau Doc','Vientiane','Chiang Khong','Dien Bien Phu'): continue
@@ -672,6 +672,8 @@ extra_css='''
 .zt{display:none}
 .mapvp{position:relative;flex:1;min-height:0;overflow:hidden}
 .mapin{position:absolute;inset:0}
+.mapin{-webkit-mask-image:linear-gradient(to right,transparent 0,#000 6%,#000 94%,transparent 100%),linear-gradient(to bottom,transparent 0,#000 6%,#000 94%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(to right,transparent 0,#000 6%,#000 94%,transparent 100%),linear-gradient(to bottom,transparent 0,#000 6%,#000 94%,transparent 100%);mask-composite:intersect}
+#mo:checked~.mapbox .mapin{-webkit-mask-image:none;mask-image:none}
 #mo:checked~.mapbox .mapsvg{touch-action:none}
 .mbtn.mopen{left:auto;right:8px;transform:none;bottom:8px}
 #mo:checked~.mapbox .mclose{left:auto;right:12px;transform:none}
