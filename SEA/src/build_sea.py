@@ -220,6 +220,29 @@ def item(x):
     m=re.match(r'^(.*?</a>|[^(]*?)\s*\((.*)\)\s*$',t,re.S)
     if m and '(' not in m.group(1): return '<div class="it"><b>%s</b> <span>%s</span></div>'%(m.group(1),m.group(2))
     return '<div class="it">%s</div>'%t
+MODES=r'\b(?:limousine bus|night sleeper bus|sleeper bus|night bus|slow boat|direct minivan|minibus|minivan|bus|train|flight|ferry|boat|taxi|van|metro)\b'
+def hop(x):
+    """one journey leg as its own block: 'A to B (mode)' as the title, details underneath, rule lines between"""
+    m=re.match(r'^(?:<b>(.*?)</b>\s*)?([^:]+?→[^:]+?):\s*(.*)$',x,re.S)
+    if not m:
+        return '<div class="hop"><p class="hn">%s</p></div>'%L(auto(x))
+    dt,route,body=m.groups()
+    sp=re.split(r'\.\s+(?=[A-Z])',body,1)
+    first,rest=(sp+[''])[:2]
+    mm=None
+    for q in re.finditer(MODES,first):
+        pre=first[:q.start()]
+        if pre.count('[[')==pre.count(']]'): mm=q; break
+    mode=''
+    if mm:
+        mode=mm.group(0); first=first[:mm.start()]+first[mm.end():]
+        first=re.sub(r'^\s*(?:or\s+)?','',first)
+    first=re.sub(r'\s{2,}',' ',first).strip(' ,;')
+    first=re.sub(r'^(?:direct|mini)\b\s*','',first) if mode else first
+    t='<div class="ht"><b>%s</b>%s%s</div>'%(route.strip(),' <i>(%s)</i>'%mode if mode else '',('<span>%s</span>'%dt) if dt else '')
+    t+='<div class="hm">%s</div>'%first if first else ''
+    if rest.strip(): t+='<p class="hn">%s.</p>'%rest.strip().rstrip('.')
+    return '<div class="hop">%s</div>'%L(auto(t))
 def chapter(i,c):
     p=PATS[i]; pn=PN(i)
     roman=['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII'][i]
@@ -238,7 +261,7 @@ def chapter(i,c):
     for k,(nm,note,q) in enumerate(c['beds']):
         note=gbp(note).replace(', Booking.com','').replace(' (no rating shown)','').replace('; only 3 reviews, thin evidence',' (3 reviews only)')
         bh+='<div><a href="%s">%s</a> &middot; %s &middot; %s</div>'%(gq(q+' hostel'),nm.replace('&','&amp;'),note.replace('&','&amp;'),M(q))
-    gt='<ul>'+''.join('<li>%s</li>'%L(auto(x)) for x in c['legs'])+'</ul>'
+    gt=''.join(hop(x) for x in c['legs'])
     h+='<details class="after"><summary>Getting there</summary><div class="plan">%s</div></details>'%gt
     h+='<details class="after"><summary>Beds</summary><div class="plan bd">%s</div></details>'%bh
     h+='</div></div>'+tabs('p4')+'</section></div>\n'
@@ -587,7 +610,7 @@ extra_css='''
 .rn{font-weight:400;font-variant:small-caps;letter-spacing:.06em;font-size:12px;color:var(--c)}
 
 .pl{margin:10px 0 2px}.pl b{font-variant:small-caps;letter-spacing:.12em;font-size:13px;color:var(--soft)}
-.pe{margin:0}.plan li{margin:3px 0}
+.pe{margin:0}.plan li{margin:3px 0}.hop{padding:9px 0;border-top:1px solid rgba(80,50,20,.28)}.hop:first-child{border-top:0;padding-top:2px}.hop .ht{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:14.5px}.hop .ht i{font-weight:400;color:var(--soft);font-size:13px}.hop .ht span{font-size:11.5px;color:var(--soft);margin-left:auto;white-space:nowrap}.hop .hm{font-size:13.5px;margin-top:2px}.hop .hn{font-size:12.5px;color:var(--soft);margin:3px 0 0;line-height:1.35}
 .bd div{margin:0 0 3px}.bd>div{margin-bottom:5px}
 '''+(r'''.mapsvg{display:block;width:100%;height:100%}
 .mapbox{flex:1;min-height:0;display:flex;flex-direction:column}
