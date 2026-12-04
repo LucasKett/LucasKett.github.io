@@ -461,12 +461,12 @@ svg+='</g>'
 svg+='</g>'
 # route
 rr=cr([G[n] for n in route_order[:-1]],t=.6)
-svg+='<path d="%s" stroke="%s" stroke-width="3.4" stroke-dasharray="0.1 6.5" opacity=".95"/>'%(rr,INK)
+svg+='<path d="%s" stroke="%s" stroke-width="2" stroke-dasharray="5 4" stroke-linecap="butt" opacity=".95"/>'%(rr,INK)
 x0,y0=P(*G['Ha Giang']); x1,y1=P(*G['Hanoi'])
-svg+='<path d="M%.1f %.1f Q%.1f %.1f %.1f %.1f" stroke="%s" stroke-width="3" stroke-dasharray="0.1 6.5" opacity=".75"/>'%(x0,y0,(x0+x1)/2+9,(y0+y1)/2,x1,y1,INK)
+svg+='<path d="M%.1f %.1f Q%.1f %.1f %.1f %.1f" stroke="%s" stroke-width="1.7" stroke-dasharray="5 4" stroke-linecap="butt" opacity=".75"/>'%(x0,y0,(x0+x1)/2+9,(y0+y1)/2,x1,y1,INK)
 # flight out
 fx,fy=P(*G['Hanoi']); sx_,sy_=P(103.82,1.35)
-svg+='<path d="M%.1f %.1f Q%.1f %.1f %.1f %.1f" stroke="%s" stroke-width="1.1" stroke-dasharray="6 4" opacity=".75"/>'%(fx,fy,P(112.3,10.5)[0],P(112.3,10.5)[1],sx_,sy_,INK)
+svg+='<path d="M%.1f %.1f Q%.1f %.1f %.1f %.1f" stroke="%s" stroke-width="1.1" stroke-dasharray="12 5 2 5" opacity=".75"/>'%(fx,fy,P(112.3,10.5)[0],P(112.3,10.5)[1],sx_,sy_,INK)
 ax,ay=P(106.1,0.75)
 svg+='<path d="M%.1f %.1f L%.1f %.1f" stroke="%s" stroke-width="1.1" opacity=".75"/><path d="M%.1f %.1f l-7 -2.5 M%.1f %.1f l-3.5 -6" stroke="%s" stroke-width="1.1"/>'%(sx_,sy_,ax,ay,INK,ax,ay,ax,ay,INK)
 svg+='</g>'
@@ -517,7 +517,7 @@ for nm,lo,la,pg_,(dx,dy,an) in SIGHTS:
 svg+='</g>'
 MK_END=len(svg)
 # compass rose
-cx,cy=P(98.95,4.1)
+cx,cy=0,0
 r=17
 rose='<g stroke="%s" stroke-width="1" fill="none">'%INK
 rose+='<circle cx="%.1f" cy="%.1f" r="%d" opacity=".6"/><circle cx="%.1f" cy="%.1f" r="%d" opacity=".4"/>'%(cx,cy,r,cx,cy,r-4)
@@ -525,16 +525,13 @@ rose+='<path d="M%.1f %.1f L%.1f %.1f L%.1f %.1f L%.1f %.1f Z" fill="%s" fill-op
 rose+='<path d="M%.1f %.1f L%.1f %.1f L%.1f %.1f Z"/><path d="M%.1f %.1f L%.1f %.1f L%.1f %.1f Z"/><path d="M%.1f %.1f L%.1f %.1f L%.1f %.1f Z"/>'%(cx,cy-r-9,cx-4,cy,cx,cy,cx,cy+r+9,cx+4,cy,cx,cy,cx-r-9,cy,cx,cy-4,cx,cy)
 rose+='<path d="M%.1f %.1f L%.1f %.1f L%.1f %.1f Z"/><path d="M%.1f %.1f L%.1f %.1f M%.1f %.1f L%.1f %.1f M%.1f %.1f L%.1f %.1f M%.1f %.1f L%.1f %.1f" stroke-width=".8"/>'%(cx+r+9,cy,cx,cy-4,cx,cy,cx-r*.7,cy-r*.7,cx+r*.7,cy+r*.7,cx+r*.7,cy-r*.7,cx-r*.7,cy+r*.7,cx-r*.9,cy-r*.9,cx-r*.9,cy-r*.9,cx+r*.9,cy-r*.9,cx+r*.9,cy-r*.9)
 rose+='</g><text class="hd" x="%.1f" y="%.1f" font-size="11" text-anchor="middle" fill="%s">N</text>'%(cx,cy-r-12,INK)
-svg+=rose
-# scale bar
-bx,by=P(98.0,1.5); SBL=42
-svg+='<g stroke="%s" stroke-width="1"><path d="M%.1f %.1f h%d M%.1f %.1f v-4 M%.1f %.1f v-4 M%.1f %.1f v-4"/></g>'%(INK,bx,by,SBL,bx,by,bx+SBL/2,by,bx+SBL,by)+T(bx+SBL/2,by+10,'200 km',7.5,BR,True,'middle',0,0,.9,False)
+KEY='<g id="gk"><g id="cmp" transform="translate(46 %d)">'%(H-64)+rose+'</g><g id="scl" transform="translate(14 %d)" stroke="%s" stroke-width="1" fill="none"><path id="sclb" d="M0 0 h64 M0 0 v-4 M64 0 v-4"/><text id="sclt" class="hd" x="32" y="12" font-size="10" font-style="italic" text-anchor="middle" fill="%s" stroke="none">200 km</text></g></g>'%(H-16,INK,BR)
 qx,qy=P(105.4,5.2)
 svg+=T(qx+50,qy,'Route, Hanoi to Australia',10,BR,True,'middle',0,0,.95,False)
 fl=T(*P(109.9,5.0),'flight on',8,BR,True,'middle',0,0,.9,False)
 svg+=T(ax-3,ay-7,'to Australia',8.5,BR,True,'end',0,0,.95,True)
 _o=svg[:i_open]; _geo=svg[i_open:GEO_END]; _mk=svg[GEO_END:MK_END]; _st=svg[MK_END:]
-svg=_o+'<g id="gz"><g id="gb">'+_geo+'</g></g><g id="gm">'+_mk+'</g><g id="gs">'+_st+'</g></svg>'
+svg=_o+'<g id="gz"><g id="gb">'+_geo+'</g></g><g id="gm">'+_mk+'</g><g id="gs">'+_st+'</g>'+KEY+'</svg>'
 gm='https://www.google.com/maps/dir/'+'/'.join(U.quote_plus(n.replace('Don Det','Don Det, Laos').replace('Chau Doc','Chau Doc, Vietnam').replace('Hue','Hue, Vietnam')) for n in route_order if n not in ('Chiang Khong',))
 
 wsv='<svg viewBox="0 0 %d %d" preserveAspectRatio="xMidYMid slice" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke="#6b5236">'%(W,H)
@@ -615,10 +612,10 @@ extra_css='''
 #mo:checked~.mapbox .mclose{display:block;position:fixed;bottom:max(18px,env(safe-area-inset-bottom))}
 #mo:checked~.mapbox .mlay{display:flex}
 #mo:checked~.mapbox .mapvp{position:fixed;inset:0;z-index:600;display:block;background:var(--paper);touch-action:none}
-#mo:checked~.mapbox .mlay{position:fixed;top:auto;bottom:max(18px,env(safe-area-inset-bottom));left:10px;flex-direction:row;gap:5px}
+#mo:checked~.mapbox .mlay{position:fixed;top:max(12px,env(safe-area-inset-top));bottom:auto;left:10px;flex-direction:column;gap:3px}
 #mo:checked~.mapbox .mapicon{position:fixed;top:max(12px,env(safe-area-inset-top));right:10px}
 body.mo .dock{display:none}
-#gz path,#gz ellipse,#gz polygon,#gz circle{vector-effect:non-scaling-stroke}
+#gz path,#gz ellipse,#gz polygon,#gz circle{vector-effect:non-scaling-stroke}#gk path,#gk circle{vector-effect:non-scaling-stroke}
 .mapsvg text,.mapsvg text.hd{font-family:Georgia,'Times New Roman',serif}
 .L-sight{display:none}
 .mapvp[data-z="2"] .L-sight{display:block}

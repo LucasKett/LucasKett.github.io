@@ -62,12 +62,17 @@ if(vp&&sv&&mo&&window.d3){
   function sizes(){mks.forEach(function(m){m.t.forEach(function(q){var px=Math.max(q.r[0],Math.min(q.r[1],q.fs*s0));q.el.style.fontSize=(px/s0/q.sc).toFixed(2)+'px'})})}
   var dq=0;
   function declutter(){dq=0;var pl=[],ord=mks.slice().sort(function(a,b){return a.pr-b.pr});
+    [cmp,scl].forEach(function(e){if(e)pl.push(e.getBoundingClientRect())});
     ord.forEach(function(m){m.e.style.visibility='';var r=m.e.getBoundingClientRect();if(!r.width||getComputedStyle(m.e).display==='none')return;
       var tx=m.e.querySelector('text');if(tx)r=tx.getBoundingClientRect();
       var vb=mo.checked?{left:0,right:innerWidth,top:0,bottom:innerHeight}:vp.getBoundingClientRect();var out=r.left<vb.left+1||r.right>vb.right-1||r.top<vb.top+1||r.bottom>vb.bottom-1;
       var hit=out||pl.some(function(o){return r.left<o.right-1&&r.right>o.left+1&&r.top<o.bottom-1&&r.bottom>o.top+1});
       if(hit&&m.pr>0){m.e.style.visibility='hidden'}else pl.push(r)})}
-  function render(){
+  var cmp=sv.querySelector('#cmp'),scl=sv.querySelector('#scl'),sclb=sv.querySelector('#sclb'),sclt=sv.querySelector('#sclt');
+  function scale(){if(!sclb)return;var p200=42*s0*t.k,KM=[1000,500,200,100,50,20,10,5,2,1],km=KM[KM.length-1];
+    for(var i=0;i<KM.length;i++){if(p200*KM[i]/200<=96){km=KM[i];break}}
+    var L=p200*km/200;sclb.setAttribute('d','M0 0 h'+L.toFixed(1)+' M0 0 v-4 M'+L.toFixed(1)+' 0 v-4');sclt.setAttribute('x',(L/2).toFixed(1));sclt.textContent=km+' km'}
+  function render(){scale();
     gz.setAttribute('transform','translate('+t.x+' '+t.y+') scale('+t.k+')');
     for(var i=0;i<mks.length;i++){var m=mks[i];m.e.setAttribute('transform','translate('+(t.x+t.k*m.px).toFixed(1)+' '+(t.y+t.k*m.py).toFixed(1)+') scale('+s0+')')}
     gs.style.opacity=t.k>1.25?0:1;if(mtn)mtn.style.opacity=Math.max(0,Math.min(1,(3.4-t.k)/1.4));vp.dataset.z=t.k>1.8?'2':'1';vp.style.setProperty('--cn',String(Math.max(0,Math.min(1,(3.6-t.k)/1.2))));if(!dq)dq=requestAnimationFrame(declutter);
@@ -78,6 +83,7 @@ if(vp&&sv&&mo&&window.d3){
     sv.setAttribute('viewBox','0 0 '+W+' '+H);
     var tr='translate('+ox+' '+oy+') scale('+s0+')';gb.setAttribute('transform',tr);gs.setAttribute('transform',tr);
     for(var i=0;i<mks.length;i++){mks[i].px=ox+mks[i].x*s0;mks[i].py=oy+mks[i].y*s0}
+    if(cmp)cmp.setAttribute('transform','translate(46 '+(H-64)+')');if(scl)scl.setAttribute('transform','translate(14 '+(H-16)+')');
     zm.extent([[0,0],[W,H]]).translateExtent([[0,0],[W,H]]);
     t=d3.zoomIdentity;d3.select(sv).call(zm.transform,t);render();
   }
