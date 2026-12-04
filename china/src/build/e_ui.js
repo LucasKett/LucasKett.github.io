@@ -51,9 +51,13 @@ const sub = (title, inner, count, open) => '<details class="sub"' + (open ? ' op
   (count ? '<span class="cnt">' + count + '</span>' : '') + CHEV + '</summary><div class="subin">' + inner + '</div></details>';
 const gotoBtn = (n, txt, cls) => '<label class="' + (cls || 'btn-sm') + '" for="v-route" data-goto="' + n + '">' + esc(txt) + '</label>';
 
+const legHead = L => L.head || (L.a === L.b ? 'Day out from ' + S[L.a].name : S[L.a].name + ' → ' + S[L.b].name);
+const stepsHTML = L => '<div class="steps">' + L.steps.map(x => '<div class="step"><div class="st-h">' + esc(x[0]) + ' → ' + esc(x[1]) +
+  ' <span class="st-m">(' + esc(x[2]) + ')</span></div>' + (x[3] ? '<div class="st-i">' + esc(x[3]) + '</div>' : '') + '</div>').join('') + '</div>';
+
 function legCard(L, n) {
   const from = S[L.a], to = S[L.b];
-  const dir = L.a === L.b ? 'Day out from ' + from.name : L.b === n ? 'Arrive from ' + from.name : L.a === n ? 'Leave for ' + to.name : from.name + ' → ' + to.name + ' (change here)';
+  const dir = legHead(L);
   const st = STATUS[L.status] || ['', ''];
   const modes = L.segs.map(x => x[0]).filter((m, i, a) => a.indexOf(m) === i);
   const pills = [];
@@ -63,8 +67,8 @@ function legCard(L, n) {
   const price = (L.price[1] > 0 ? range(L.price[0], L.price[1]) : '—') + (L.est ? ' <span class="pill">est.</span>' : '');
   return '<div class="legcard">' +
     '<div class="legtop">' + modes.map(icon).join('') + '<span class="mono">' + esc(L.date ? fmtDay(L.date) : 'Done') + '</span><span class="legtitle">' + esc(dir) + '</span></div>' +
-    '<div class="legsub"><b>' + esc(L.title) + '</b>' + (L.time ? ' · ' + esc(L.time) : '') + '</div>' +
-    (L.tt ? '<div class="legsub tt">' + esc(L.tt) + '</div>' : '') +
+    (L.steps ? stepsHTML(L) : '<div class="legsub"><b>' + esc(L.title) + '</b>' + (L.time ? ' · ' + esc(L.time) : '') + '</div>' +
+    (L.tt ? '<div class="legsub tt">' + esc(L.tt) + '</div>' : '')) +
     '<div class="legtop"><span class="price">' + price + '</span>' + (L.ptxt ? '<span class="legsub">' + esc(L.ptxt) + '</span>' : '') + pills.join('') + '</div>' +
     (L.note ? '<div class="legsub">' + rich(L.note) + '</div>' : '') + '</div>';
 }
@@ -280,7 +284,7 @@ function renderJourney() {
 function renderToday() {
   let h = '';
   const trow = (k, v) => '<div class="trow"><span class="k">' + esc(k) + '</span><div class="v">' + v + '</div></div>';
-  const legLine = L => '<div>' + icon(L.segs[0][0]) + ' <b>' + esc(L.title) + '</b>' + (L.time ? '<div class="legsub">' + esc(L.time) + '</div>' : '') +
+  const legLine = L => '<div>' + icon(L.segs[0][0]) + ' <b>' + esc(L.steps ? legHead(L) : L.title) + '</b>' + (L.steps ? stepsHTML(L) : L.time ? '<div class="legsub">' + esc(L.time) + '</div>' : '') +
     '<div class="legtop"><span class="price">' + (L.price[1] > 0 ? range(L.price[0], L.price[1]) : '') + '</span>' + (L.est ? '<span class="pill">est.</span>' : '') + (STATUS[L.status] && STATUS[L.status][1] ? '<span class="pill ' + STATUS[L.status][0] + '">' + STATUS[L.status][1] + '</span>' : '') + '</div></div>';
   if (TODAY < TRIP_START) {
     const dl = daysFrom(TODAY, TRIP_START), r0 = T.days[0], L = T.legs.filter(x => x.date === TRIP_START);
@@ -299,9 +303,9 @@ function renderToday() {
     const cool = sentences(s.blurb, 1);
     if (cool) h += '<p class="t-sum">' + rich(cool) + '</p>';
     const top = h; h = '';
-    const pl = planFor(TODAY, s.n); if (r[4]) pl.reverse();
+    let pl = planFor(TODAY, s.n); if (legsOn(TODAY).some(x => x.steps)) pl = pl.filter(p => p[0] === s.n); if (r[4]) pl.reverse();
     const dedupe = t => t.indexOf(r[3]) === 0 ? t.slice(r[3].length).trim() : t;
-    if (pl.length) h += trow('Steps', pl.map(p => '<div>' + rich(dedupe(p[1]) || p[1]) + '</div>').join(''));
+    if (pl.length) h += trow('Notes', pl.map(p => '<div>' + rich(dedupe(p[1]) || p[1]) + '</div>').join(''));
     if (L.length) h += trow(L.some(x => x.a === x.b || x.segs[0][0] === 'day') && !L.some(x => x.a !== x.b) ? 'Day out' : 'Travel', L.map(legLine).join(''));
     const onTrain = L.some(x => /night train/i.test(x.title) && x.a === r[1]) || /night train/i.test(r[2].split('→').pop());
     const bed = s.sleep && s.sleep[0];
