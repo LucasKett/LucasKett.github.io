@@ -17,13 +17,13 @@ n=len(re.findall(r'<div class="pg" id="pg\d+"[^>]*>',h))
 inner=h[body_start+len('<main class="book">'):h.index('</main>')]
 inner=re.sub(r'<div class="pg" id="pg(\d+)"[^>]*>',lambda m:'<div class="page" data-density="%s" id="pg%s">'%('hard' if m.group(1)=='1' else 'soft',m.group(1)),inner)
 css='''<style>
-html,body{height:100%;margin:0;overflow:hidden;background:#241a12}
+html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none;touch-action:none;background:#241a12}
 #flip{position:fixed;inset:0}
 .page{background:#e9d3ac;overflow:hidden}
-.page .leaf{height:100%!important;width:100%!important;transform:none!important;animation:none!important;filter:none!important;position:relative;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch}
-.mbtn,.mzoom{display:none!important}.page .leaf .in{padding-bottom:72px}
+.page .leaf{height:100%!important;width:100%!important;transform:none!important;animation:none!important;filter:none!important;position:relative;overflow-y:hidden;overflow-x:hidden;touch-action:none;overscroll-behavior:none}
+.mbtn,.mzoom{display:none!important}.page .leaf .in{padding-bottom:64px}
 .fdock{position:fixed;left:0;right:0;bottom:max(10px,env(safe-area-inset-bottom));display:flex;justify-content:center;gap:10px;z-index:50;pointer-events:none}
-.fdock a{pointer-events:auto;font:600 15px Georgia,serif;font-variant:small-caps;letter-spacing:.06em;color:#2b2118;background:#ead6ad;border:1.5px solid #3b3128;padding:9px 16px;text-decoration:none}
+.fdock a{pointer-events:auto;font:600 13px Georgia,serif;font-variant:small-caps;letter-spacing:.06em;color:#2b2118;background:#ead6ad;border:1.5px solid #3b3128;padding:6px 12px;text-decoration:none}
 </style>'''
 dockhtml='<div class="fdock"><a href="#p2">Route</a><a href="#p3">Map</a><a href="#p4">Today</a></div>'
 js='''<script src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.js"></script>
@@ -31,9 +31,27 @@ js='''<script src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-fli
 (function(){
 var el=document.getElementById('flip');
 if(!window.St){el.insertAdjacentHTML('afterbegin','<p style="color:#fff;padding:20px;font:16px Georgia">The page-turn library did not load.</p>');return}
-var pf=new St.PageFlip(el,{width:390,height:780,size:'stretch',minWidth:280,maxWidth:700,minHeight:480,maxHeight:1500,showCover:true,usePortrait:true,startPage:0,
- flippingTime:650,maxShadowOpacity:.55,drawShadow:true,mobileScrollSupport:true,swipeDistance:25,clickEventForward:true,useMouseEvents:true,autoSize:true});
+var W=el.clientWidth||innerWidth,H=el.clientHeight||innerHeight;
+var pf=new St.PageFlip(el,{width:W,height:H,size:'stretch',minWidth:W*.5,maxWidth:W*2,minHeight:H*.5,maxHeight:H*2,showCover:true,usePortrait:true,startPage:0,
+ flippingTime:650,maxShadowOpacity:.55,drawShadow:true,mobileScrollSupport:false,swipeDistance:25,clickEventForward:true,useMouseEvents:true,autoSize:true});
 pf.loadFromHTML(el.querySelectorAll('.page'));
+
+/* vertical scrolling only when the touch starts in the side strips (about two margins in from each edge); the rest of the page is for page-turning */
+var STRIP=56,sc=null,vel=0,raf=0;
+function leafAt(t){var n=t.target&&t.target.closest&&t.target.closest('.leaf');return n}
+document.addEventListener('touchstart',function(e){
+  cancelAnimationFrame(raf);var t=e.touches[0],l=leafAt(e);sc=null;
+  if(!l||e.touches.length>1)return;
+  if(t.clientX<STRIP||t.clientX>innerWidth-STRIP){sc={l:l,y:t.clientY,t:e.timeStamp};vel=0;e.stopImmediatePropagation()}
+},{capture:true,passive:true});
+document.addEventListener('touchmove',function(e){
+  if(!sc)return;var t=e.touches[0],dy=sc.y-t.clientY,dt=Math.max(1,e.timeStamp-sc.t);
+  sc.l.scrollTop+=dy;vel=dy/dt;sc.y=t.clientY;sc.t=e.timeStamp;e.stopImmediatePropagation();e.preventDefault()
+},{capture:true,passive:false});
+function end(e){if(!sc)return;var l=sc.l;sc=null;e.stopImmediatePropagation();
+  (function f(){if(Math.abs(vel)<.02)return;l.scrollTop+=vel*16;vel*=.94;raf=requestAnimationFrame(f)})()}
+document.addEventListener('touchend',end,{capture:true,passive:true});
+document.addEventListener('touchcancel',end,{capture:true,passive:true});
 function go(n){pf.flip(n-1)}
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="#p"]');if(!a)return;var m=/^#p(\\d+)$/.exec(a.getAttribute('href'));if(!m)return;e.preventDefault();e.stopPropagation();go(+m[1])},true);
 })();
