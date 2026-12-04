@@ -415,14 +415,14 @@ svg+='<g class="L-town">'
 for nm,lo,la,dx,dy,an in [('Bangkok',100.5,13.75,-6,4,'end'),('Nha Trang',109.2,12.25,5,3,'start'),('Phuket',98.4,7.9,6,3,'start'),('Kuala Lumpur',101.7,3.15,-5,3,'end'),('Singapore',103.82,1.35,5,3,'start'),('Yangon',0,0,0,0,'start')]:
     if lo==0: continue
     x,y=P(lo,la)
-    svg+='<circle cx="%.1f" cy="%.1f" r="1.9" fill="#ecc58f" stroke="%s" stroke-width="1"/>'%(x,y,INK)+T(x+dx,y+dy,nm,7.8,BR,True,an,0,0,.95,True)
+    svg+='<g class="tw" style="transform-origin:%.1fpx %.1fpx"><circle cx="%.1f" cy="%.1f" r="1.9" fill="#ecc58f" stroke="%s" stroke-width="1"/>'%(x,y,x,y,INK)+T(x+dx,y+dy,nm,7.8,BR,True,an,0,0,.95,True)+'</g>'
 svg+='</g>'
 off={'Hanoi':(9,4,'start'),'Ninh Binh':(-9,5,'end'),'Hue':(-9,14,'end'),'Hoi An':(10,-4,'start'),'Da Lat':(-8,4,'end'),'Saigon':(9,5,'start'),'Can Tho':(2,15,'middle'),'Chau Doc':(9,-5,'start'),'Phnom Penh':(-8,4,'end'),'Siem Reap':(-8,4,'end'),'Don Det':(9,-6,'start'),'Pakse':(-8,3,'end'),'Vientiane':(8,5,'start'),'Chiang Mai':(0,15,'middle'),'Chiang Khong':(0,0,'end'),'Luang Prabang':(8,16,'start'),'Nong Khiaw':(-9,4,'end'),'Dien Bien Phu':(-8,-3,'end'),'Sapa':(-8,-5,'end'),'Ha Giang':(0,-10,'middle')}
 big=('Hanoi','Hue','Da Lat','Saigon','Phnom Penh','Siem Reap','Pakse','Chiang Mai','Luang Prabang','Sapa','Ha Giang')
 for n,(lo,la) in G.items():
     x,y=P(lo,la); dx,dy,an=off[n]; bg=n in big
     lab='' if n=='Chiang Khong' else n
-    svg+='<a href="#p%d" class="pn"><circle cx="%.1f" cy="%.1f" r="%s" fill="%s" stroke="%s" stroke-width="1.3"/><text class="hd %s" x="%.1f" y="%.1f" font-size="%s" text-anchor="%s" fill="%s" stroke="#ecc58f" stroke-width="3.2" stroke-opacity=".9" paint-order="stroke" %s>%s</text></a>'%(CP[n],x,y,'4.6' if bg else '3.4',INK if bg else '#ecc58f',INK,'cl' if bg else 'cs',x+dx,y+dy,'13.5' if bg else '10.5',an,INK,'' if bg else 'font-style="italic"',lab)
+    svg+='<a href="#p%d" class="pn" style="transform-origin:%.1fpx %.1fpx"><circle cx="%.1f" cy="%.1f" r="%s" fill="%s" stroke="%s" stroke-width="1.3"/><text class="hd %s" x="%.1f" y="%.1f" font-size="%s" text-anchor="%s" fill="%s" stroke="#ecc58f" stroke-width="3.2" stroke-opacity=".9" paint-order="stroke" %s>%s</text></a>'%(CP[n],x,y,x,y,'4.6' if bg else '3.4',INK if bg else '#ecc58f',INK,'cl' if bg else 'cs',x+dx,y+dy,'13.5' if bg else '10.5',an,INK,'' if bg else 'font-style="italic"',lab)
 # sights layer (positions approximate; shown when zoomed in)
 SIGHTS=[('Temple of Literature',105.836,21.028,4,(-3,-4,'end')),('Hoa Lo Prison',105.846,21.022,4,(-3,6,'end')),('Hoan Kiem Lake',105.853,21.029,4,(3,-4,'start')),
 ('Tam Coc',105.935,20.215,5,(3,3,'start')),('Hang Mua',105.929,20.226,5,(-3,-2,'end')),
@@ -430,7 +430,7 @@ SIGHTS=[('Temple of Literature',105.836,21.028,4,(-3,-4,'end')),('Hoa Lo Prison'
 ('Datanla',108.449,11.905,7,(3,3,'start')),('Crazy House',108.430,11.935,7,(-3,-1,'end')),
 ('War Remnants Museum',106.692,10.779,8,(-3,-3,'end')),('Cho Lon',106.660,10.752,8,(-3,6,'end')),('Cu Chi tunnels',106.462,11.142,8,(-3,0,'end')),('Cai Rang market',105.747,10.005,8,(-3,6,'end')),('Ben Tre',106.375,10.241,8,(-3,3,'end')),
 ('Tuol Sleng',104.917,11.549,9,(-3,6,'end')),('Royal Palace',104.931,11.566,9,(3,-3,'start')),('Angkor Wat',103.867,13.412,9,(-3,6,'end')),('Bayon',103.859,13.441,9,(-3,-3,'end')),('Ta Prohm',103.889,13.435,9,(3,-1,'start')),('Beng Mealea',104.238,13.473,9,(3,4,'start')),('Banteay Srei',103.963,13.599,9,(3,-2,'start')),
-('Don Det',105.935,13.99,10,(3,5,'start')),('Bolaven Plateau',106.2,15.1,10,(3,0,'start')),
+('Bolaven Plateau',106.2,15.1,10,(3,0,'start')),
 ('Old city, Chiang Mai',98.987,18.787,11,(3,6,'start')),
 ('Kuang Si Falls',102.286,19.749,12,(3,5,'start')),('Pha Daeng',102.62,20.585,12,(3,-2,'start')),('Muang Ngoi',102.69,20.605,12,(3,0,'start')),
 ('A1 Hill',103.016,21.386,13,(3,0,'start')),('Lao Chai to Ta Van',103.88,22.300,13,(3,5,'start')),('Fansipan',103.775,22.303,13,(-3,-2,'end')),
@@ -439,7 +439,7 @@ SIGHTS=[('Temple of Literature',105.836,21.028,4,(-3,-4,'end')),('Hoa Lo Prison'
 svg+='<g class="L-sight">'
 for nm,lo,la,pg_,(dx,dy,an) in SIGHTS:
     x,y=P(lo,la)
-    svg+='<a href="#p%d" class="sg"><circle cx="%.1f" cy="%.1f" r="1.2" fill="#ecc58f" stroke="%s" stroke-width=".8"/><text class="hd sl" x="%.1f" y="%.1f" font-size="3.8" font-style="italic" text-anchor="%s" fill="%s" stroke="#ecc58f" stroke-width="1.4" stroke-opacity=".85" paint-order="stroke">%s</text></a>'%(pg_,x,y,INK,x+dx,y+dy,an,INK,nm)
+    svg+='<a href="#p%d" class="sg" style="transform-origin:%.1fpx %.1fpx"><circle cx="%.1f" cy="%.1f" r="1.2" fill="#ecc58f" stroke="%s" stroke-width=".8"/><text class="hd sl" x="%.1f" y="%.1f" font-size="3.8" font-style="italic" text-anchor="%s" fill="%s" stroke="#ecc58f" stroke-width="1.4" stroke-opacity=".85" paint-order="stroke">%s</text></a>'%(pg_,x,y,x,y,INK,x+dx,y+dy,an,INK,nm)
 svg+='</g>'
 # compass rose
 cx,cy=P(98.95,4.1)
@@ -472,7 +472,7 @@ chips=''
 zcss=''
 mapp=("""<div class="pg" id="p3"><section class="leaf fit"><div class="in"><div class="frame">
 <div class="run"><span>Southeast Asia</span><span>Map</span></div><h2 class="ch-title">Route</h2>
-<input type="checkbox" class="ly" id="ly-s"><input type="checkbox" class="ly" id="ly-t" checked><input type="checkbox" class="ly" id="ly-r" checked>
+<input type="checkbox" class="ly" id="ly-s" checked><input type="checkbox" class="ly" id="ly-t" checked><input type="checkbox" class="ly" id="ly-r" checked>
 <div class="mapbox">%s<div class="mapvp"><div class="mapin">%s</div><nav class="mlay"><label for="ly-s" class="chip l-s">Sights</label><label for="ly-t" class="chip l-t">Towns</label><label for="ly-r" class="chip l-r">Rivers</label></nav><a class="mapicon" href="%%s" aria-label="Open the route in Google Maps"><svg viewBox="0 0 64 52" fill="none" stroke="#34302d" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 14L22 8L42 14L58 8V40L42 46L22 40L6 46Z" fill="#f3c88f"/><path d="M22 8V40M42 14V46" stroke-width="1"/><path d="M42 14L58 8V40L42 46Z" fill="url(#hd)" stroke="none"/><path d="M10 38Q20 26 30 32T44 20" stroke-width="1" stroke-dasharray="2 2.4"/><path d="M46 12a6 6 0 1 1 12 0c0 6-6 12-6 12s-6-6-6-12z" fill="#fbd6a6"/><circle cx="52" cy="12" r="2"/></svg></a></div>
 </div></div></div>%s</section></div>
 """)%(mz,svg,tabs('p3'))
@@ -521,7 +521,12 @@ extra_css='''
 .mapin{height:100%;aspect-ratio:WW/HH;flex:none}
 .mapsvg text,.mapsvg text.hd{font-family:Georgia,'Times New Roman',serif}
 .mapsvg *{vector-effect:non-scaling-stroke}
-.L-sight{opacity:1}
+.L-sight{display:none}
+.mapvp[data-z="2"] .L-sight{display:block}
+.mapvp[data-z="2"] text.cn,.mapvp[data-z="2"] text.sn{opacity:0}
+.mapin{--ik:1}
+.mapsvg .pn,.mapsvg .tw{transform-box:view-box;transform:scale(var(--ik))}
+.mapsvg .sg{transform-box:view-box;transform:scale(calc(var(--ik)*2.4))}
 .mapicon{position:absolute;top:2px;right:2px;display:block;width:34px;z-index:2}.mapicon svg{width:100%;height:auto}
 '''.replace('WW',str(W)).replace('HH',str(H)))+MAPCSS+'''
 .pg:target .in{transform-origin:left center;animation:tin .8s cubic-bezier(.3,.1,.25,1) backwards}@keyframes tin{from{transform:perspective(1600px) rotateY(-86deg);filter:brightness(.72)}to{transform:none;filter:none}}
