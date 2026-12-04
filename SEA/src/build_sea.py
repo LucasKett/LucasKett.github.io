@@ -268,7 +268,7 @@ cover='''<div class="pg" id="p1"><section class="leaf fit"><div class="in">
 <a class="frame title" href="#p2" aria-label="Open the book">
 <div class="small">The Fifth Leg</div><h1>SOUTHEAST<br>ASIA</h1><hr class="rule">
 <svg class="seal" viewBox="0 0 440 421" aria-hidden="true"><image href="LOTUSGOLD" x="0" y="0" width="440" height="421"/></svg><hr class="rule">
-<div class="sub">A hopelessly auspicious plan</div>
+<div class="sub">The auspicious plan</div>
 <div class="small foot">Vietnam &middot; Cambodia &middot; Laos &middot; Thailand</div>
 </a></div></section></div>
 '''
