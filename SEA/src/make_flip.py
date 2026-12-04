@@ -39,7 +39,7 @@ pf.loadFromHTML(el.querySelectorAll('.page'));
 /* own gestures: a horizontal swipe anywhere turns the page; a vertical drag scrolls only when it starts in the middle (not in the side strips) */
 function curLeaf(e){var L=el.querySelectorAll('.leaf'),i=0;try{i=pf.getCurrentPageIndex()}catch(x){}
   var t=e.target.closest&&e.target.closest('.leaf');return L[i]||t}
-var STRIP=64,g=null,vel=0,raf=0;
+var STRIP=32,g=null,vel=0,raf=0;
 document.addEventListener('touchstart',function(e){
   cancelAnimationFrame(raf);if(e.touches.length>1){g=null;return}
   var t=e.touches[0],l=curLeaf(e);
