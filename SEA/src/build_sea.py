@@ -515,6 +515,35 @@ rr=cr([G[n] for n in route_order[:-1]],t=.6)
 svg+='<path d="%s" stroke="%s" stroke-width="2" stroke-dasharray="5 4" stroke-linecap="butt" opacity=".95"/>'%(rr,INK)
 x0,y0=P(*G['Ha Giang']); x1,y1=P(*G['Hanoi'])
 svg+='<path d="M%.1f %.1f Q%.1f %.1f %.1f %.1f" stroke="%s" stroke-width="1.7" stroke-dasharray="5 4" stroke-linecap="butt" opacity=".75"/>'%(x0,y0,(x0+x1)/2+9,(y0+y1)/2,x1,y1,INK)
+# direction arrows along the route (sampled by arc length, kept clear of stop dots)
+def _cr_segs(pl,t=.6):
+    q=[P(*x) for x in pl];out=[]
+    for i in range(len(q)-1):
+        p0=q[i-1] if i>0 else q[i]; p1=q[i]; p2=q[i+1]; p3=q[i+2] if i+2<len(q) else q[i+1]
+        c1=(p1[0]+(p2[0]-p0[0])*t/3,p1[1]+(p2[1]-p0[1])*t/3); c2=(p2[0]-(p3[0]-p1[0])*t/3,p2[1]-(p3[1]-p1[1])*t/3)
+        out.append((p1,c1,c2,p2))
+    return out
+def _bz(sg,u):
+    a,b,c,d=sg;v=1-u
+    x=v**3*a[0]+3*v*v*u*b[0]+3*v*u*u*c[0]+u**3*d[0];y=v**3*a[1]+3*v*v*u*b[1]+3*v*u*u*c[1]+u**3*d[1]
+    dx=3*v*v*(b[0]-a[0])+6*v*u*(c[0]-b[0])+3*u*u*(d[0]-c[0]);dy=3*v*v*(b[1]-a[1])+6*v*u*(c[1]-b[1])+3*u*u*(d[1]-c[1])
+    return x,y,math.degrees(math.atan2(dy,dx))
+_segs=_cr_segs([G[n] for n in route_order[:-1]])
+_xa,_ya=P(*G['Ha Giang']);_xb,_yb=P(*G['Hanoi'])
+_qc=((_xa+_xb)/2+9,(_ya+_yb)/2)
+_segs.append(((_xa,_ya),(_xa+2*(_qc[0]-_xa)/3,_ya+2*(_qc[1]-_ya)/3),(_xb+2*(_qc[0]-_xb)/3,_yb+2*(_qc[1]-_yb)/3),(_xb,_yb)))
+_pts=[]
+for sg in _segs:
+    for k in range(40): _pts.append(_bz(sg,k/40))
+_pts.append(_bz(_segs[-1],1.0))
+_stops=[P(*G[n]) for n in route_order]
+ARR=[];_acc=0;_gap=ARR_GAP=38
+for i in range(1,len(_pts)):
+    _acc+=math.hypot(_pts[i][0]-_pts[i-1][0],_pts[i][1]-_pts[i-1][1])
+    if _acc>=_gap:
+        _acc=0;x,y,a=_pts[i]
+        if min(math.hypot(x-sx,y-sy) for sx,sy in _stops)>12: ARR.append((x,y,a))
+        else: _acc=_gap*.6
 # flight out
 fx,fy=P(*G['Hanoi']); sx_,sy_=P(103.82,1.35)
 svg+='<path d="M%.1f %.1f Q%.1f %.1f %.1f %.1f" stroke="%s" stroke-width="1.1" stroke-dasharray="12 5 2 5" opacity=".75"/>'%(fx,fy,P(112.3,10.5)[0],P(112.3,10.5)[1],sx_,sy_,INK)
@@ -584,7 +613,8 @@ svg+=T(qx+50,qy,'Route, Hanoi to Australia',10,BR,True,'middle',0,0,.95,False)
 fl=T(*P(109.9,5.0),'flight on',8,BR,True,'middle',0,0,.9,False)
 svg+=T(ax-3,ay-7,'to Australia',8.5,BR,True,'end',0,0,.95,True)
 _o=svg[:i_open]; _geo=svg[i_open:GEO_END]; _mk=svg[GEO_END:MK_END]; _st=svg[MK_END:]
-svg=_o+'<g id="gz"><g id="gb">'+_geo+'</g></g><g id="gm">'+_mk+'</g><g id="gs">'+_st+'</g>'+KEY+'</svg>'
+_ga='<g id="ga" fill="'+INK+'" stroke="#ecc58f" stroke-width=".7" stroke-opacity=".8" paint-order="stroke">'+''.join('<path class="ar" data-x="%.1f" data-y="%.1f" data-a="%.1f" d="M-3.6,-3.3L4.6,0L-3.6,3.3L-1.8,0Z" transform="translate(%.1f %.1f) rotate(%.1f) scale(.5)"/>'%(x,y,a,x,y,a) for x,y,a in ARR)+'</g>'
+svg=_o+'<g id="gz"><g id="gb">'+_geo+_ga+'</g></g><g id="gm">'+_mk+'</g><g id="gs">'+_st+'</g>'+KEY+'</svg>'
 gm='https://www.google.com/maps/dir/'+'/'.join(U.quote_plus(n.replace('Don Det','Don Det, Laos').replace('Chau Doc','Chau Doc, Vietnam').replace('Hue','Hue, Vietnam')) for n in route_order if n not in ('Chiang Khong',))
 
 wsv='<svg viewBox="0 0 %d %d" preserveAspectRatio="xMidYMid slice" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke="#6b5236">'%(W,H)
