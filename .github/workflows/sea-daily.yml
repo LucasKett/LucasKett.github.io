@@ -10,9 +10,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: python3 SEA/src/build_sea.py
+      - run: AGE="$GITHUB_WORKSPACE/SEA" python3 SEA/src/build_sea.py
       - run: |
           git config user.name "sea-bot"
           git config user.email "sea-bot@users.noreply.github.com"
-          git add SEA/index.html
+          git add -A SEA/index.html SEA/assets
           git diff --cached --quiet || git commit -m "SEA page: update today marker" && git push
