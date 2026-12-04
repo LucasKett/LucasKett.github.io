@@ -300,7 +300,15 @@ vn_coast=[(107.9,21.5),(106.9,20.7),(106.0,19.7),(105.8,18.7),(106.8,17.6),(107.
 gulf_coast=[(103.6,10.6),(103.1,11.5),(102.5,12.2),(101.5,12.6),(100.9,13.4),(100.5,13.5),(100.1,13.1),(99.9,12.4),(99.4,11.0),(99.2,10.2),(99.35,9.2),(99.9,8.5),(100.1,7.9),(100.6,7.2),(101.3,6.9),(101.8,6.4),(102.25,6.15),(103.15,5.3),(103.4,3.8),(103.5,3.1),(103.85,2.45),(104.2,1.75),(103.9,1.32),(103.5,1.3)]
 andaman=[(103.5,1.3),(102.3,2.15),(101.8,2.6),(101.3,3.0),(100.8,3.9),(100.4,5.0),(100.35,5.8),(100.1,6.4),(99.6,7.4),(99.0,7.95),(98.5,8.4),(98.3,9.2),(98.55,10.0),(98.6,11.0),(98.55,12.2),(98.2,13.6),(98.15,14.3),(97.85,15.3),(97.6,16.5)]
 coast_full=vn_coast+gulf_coast+andaman[1:]
-poly=[(97.0,24.0),(110.8,24.0),(110.8,22.0)]+coast_full+[(97.0,16.8)]
+EXL,EXR,EXT,EXB=120,120,150,120
+china_e=[(116.8,23.0),(115.5,22.7),(114.3,22.3),(113.5,22.2),(112.5,21.7),(111.5,21.4),(110.6,21.2),(110.5,20.6),(110.2,20.25),(109.9,20.7),(109.8,21.4),(109.1,21.5),(108.3,21.6)]
+mm_w=[(97.25,16.5),(96.85,16.8),(96.2,16.55),(95.6,15.95),(94.9,15.9),(94.3,16.0),(94.4,17.0),(94.4,18.2),(93.8,19.1),(93.2,19.9),(92.5,20.8),(91.9,21.9)]
+poly=[(91.9,31.8),(116.8,31.8)]+china_e+coast_full+mm_w
+suma_ne=[(95.3,5.6),(96.4,5.3),(97.5,5.0),(98.3,4.1),(98.8,3.7),(99.7,3.1),(100.4,2.6),(101.4,2.0),(102.1,1.5),(102.7,0.9),(103.4,0.3),(103.7,-0.6),(104.3,-1.4),(104.9,-2.2),(105.5,-3.2),(105.8,-4.6),(105.9,-7.5)]
+suma_w=[(95.5,5.0),(96.1,4.1),(97.0,3.0),(97.8,2.2),(98.8,1.7),(99.5,0.5),(100.3,-0.9),(101.2,-2.0),(102.2,-3.6),(103.3,-4.8),(104.0,-7.5)]
+suma_poly=suma_ne+suma_w[::-1]
+borneo_poly=[(117.0,5.2),(114.9,5.0),(114.0,4.4),(113.0,3.2),(111.8,2.3),(110.4,1.9),(109.65,2.05),(109.2,1.3),(109.0,0.5),(109.0,-0.2),(109.4,-1.0),(110.0,-1.9),(110.4,-2.7),(111.2,-3.0),(112.0,-3.4),(113.0,-3.7),(114.0,-3.5),(115.0,-3.8),(117.0,-4.5)]
+cm_border=[(97.5,28.4),(98.6,27.3),(98.7,26.0),(98.2,24.9),(97.7,24.2),(98.7,24.1),(99.3,23.1),(99.6,22.2),(100.2,21.5),(101.1,21.8),(102.1,22.4)]
 vb=[(102.1,22.4),(103.0,21.5),(104.0,20.3),(104.8,19.2),(105.6,18.0),(106.5,17.0),(107.3,16.3),(107.5,15.2),(107.6,14.5),(107.5,13.5),(107.5,12.0),(106.8,11.5),(106.0,11.2),(105.2,10.8),(104.5,10.4)]
 vn_north=[(102.1,22.4),(103.0,22.55),(104.0,22.8),(105.0,23.35),(106.0,22.95),(107.0,22.0),(108.0,21.5)]
 kb=[(107.6,14.5),(106.5,14.4),(105.9,14.1),(105.1,14.2),(104.6,14.4),(103.5,14.3),(102.9,14.2),(102.5,12.3)]
@@ -324,7 +332,8 @@ R=random.Random(11)
 svg='<svg class="mapsvg" viewBox="0 0 %d %d" role="img" aria-label="Sketch map of the route" fill="none" stroke-linecap="round" stroke-linejoin="round" style="width:100%%;height:100%%">'%(W,H)
 i_open=len(svg)
 cd=cr(coast_full,t=.9)
-landpoly='<polygon points="%s"/>'%pts(poly)
+landpoly=''.join('<polygon points="%s"/>'%pts(q) for q in (poly,suma_poly,borneo_poly))
+cd2=cr(china_e+coast_full+mm_w,t=.9)
 defs='<defs><linearGradient id="gt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000"/><stop offset="1" stop-color="#000" stop-opacity="0"/></linearGradient><linearGradient id="gl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000"/><stop offset="1" stop-color="#000" stop-opacity="0"/></linearGradient><linearGradient id="gr" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#000"/><stop offset="1" stop-color="#000" stop-opacity="0"/></linearGradient>'
 defs+=''
 #defs+='<filter id="wob" x="-5%%" y="-5%%" width="110%%" height="110%%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.6"/></filter>'
@@ -340,8 +349,10 @@ from PIL import Image as _I, ImageDraw as _D
 from scipy import ndimage as _ndi
 from skimage import measure as _ms
 _res=3
-_im=_I.new('L',(W*_res,H*_res),0); _dr=_D.Draw(_im) if False else _D.Draw(_im)
-_dr.polygon([(x*_res,y*_res) for x,y in (P(*p) for p in poly)],fill=255)
+_W2=W+EXL+EXR; _H2=H+EXT+EXB
+_im=_I.new('L',(_W2*_res,_H2*_res),0); _dr=_D.Draw(_im)
+for _pl in (poly,suma_poly,borneo_poly):
+    _dr.polygon([((x+EXL)*_res,(y+EXT)*_res) for x,y in (P(*q) for q in _pl)],fill=255)
 _land=_np.asarray(_im)>0
 _dist=_ndi.gaussian_filter(_ndi.distance_transform_edt(~_land)/_res,1.2)
 svg+='<g class="L-sea" fill="none" stroke="%s" stroke-width=".7">'%BR
@@ -349,11 +360,10 @@ for d,o in rings:
     for c in _ms.find_contours(_dist,d):
         if len(c)<40: continue
         c=_ms.approximate_polygon(c,.9)
-        # keep only the part away from map edges
         seg=[];out=''
         for r_,c_ in c:
-            x,y=c_/_res,r_/_res
-            if 3<x<W-3 and 3<y<H-3: seg.append((x,y))
+            x,y=c_/_res-EXL,r_/_res-EXT
+            if -EXL+3<x<W+EXR-3 and -EXT+3<y<H+EXB-3: seg.append((x,y))
             else:
                 if len(seg)>3: out+='M'+' L'.join('%.1f %.1f'%s for s in seg)
                 seg=[]
@@ -361,11 +371,10 @@ for d,o in rings:
         if out: svg+='<path d="%s" opacity="%s"/>'%(out,o)
 svg+='</g>'
 # land: soft base, country washes
-svg+='<defs><clipPath id="cin"><rect x="50" y="70" width="%d" height="%d"/></clipPath><clipPath id="ctp"><rect width="%d" height="70"/></clipPath><clipPath id="clf"><rect y="70" width="50" height="%d"/></clipPath><clipPath id="crt"><rect x="%d" y="70" width="50" height="%d"/></clipPath>'%(W-100,H-70,W,H-70,W-50,H-70)
-svg+='<linearGradient id="gy" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="70"><stop offset="0" stop-color="#f0c58c" stop-opacity="0"/><stop offset="1" stop-color="#f0c58c" stop-opacity=".75"/></linearGradient><linearGradient id="gx1" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="50" y2="0"><stop offset="0" stop-color="#f0c58c" stop-opacity="0"/><stop offset="1" stop-color="#f0c58c" stop-opacity=".75"/></linearGradient><linearGradient id="gx2" gradientUnits="userSpaceOnUse" x1="%d" y1="0" x2="%d" y2="0"><stop offset="0" stop-color="#f0c58c" stop-opacity=".75"/><stop offset="1" stop-color="#f0c58c" stop-opacity="0"/></linearGradient></defs>'%(W-50,W)
-for cid,fl in (('cin','#f0c58c" fill-opacity=".75'),('ctp','url(#gy)'),('clf','url(#gx1)'),('crt','url(#gx2)')):
-    svg+='<g clip-path="url(#%s)"><g fill="%s">%s</g></g>'%(cid,fl,landpoly)
-for pl,c,o in [(vn_poly,'vn',.12),(kh_poly,'kh',.14),(la_poly,'la',.12),(th_poly,'th',.10)]:
+svg+='<g fill="#f0c58c" fill-opacity=".75">%s</g>'%landpoly
+china_poly=vn_north+china_e[::-1]+[(116.8,31.8),(97.5,31.8)]+cm_border
+myan_poly=mm+[(100.4,21.2),(100.2,21.5)]+cm_border[8::-1]+[(91.9,28.4),(91.9,21.9)]+mm_w[::-1]+[(97.6,16.5),(97.85,15.3),(98.15,14.3),(98.2,13.6),(98.55,12.2),(98.6,11.0),(98.55,10.0)]
+for pl,c,o in [(vn_poly,'vn',.12),(kh_poly,'kh',.14),(la_poly,'la',.12),(th_poly,'th',.10),(china_poly,'la',.07),(myan_poly,'kh',.09)]:
     svg+='<polygon points="%s" fill="%s" opacity="%s" stroke="none"/>'%(pts(pl),col[c],o)
 # islands
 def isl(lo,la,rx,ry,rot=0):
@@ -374,7 +383,9 @@ for a in [(103.98,10.25,5.5,9,20),(106.6,8.7,2.2,3.2,0),(107.0,20.8,3,2,0),(100.
     svg+=isl(*a)
 svg+='<path d="%s" fill="#f0c58c" fill-opacity=".6" stroke="%s" stroke-width="1"/>'%(cr([(108.65,19.3),(109.2,19.9),(110.0,20.05),(110.7,19.9),(111.0,19.4),(110.6,18.8),(110.0,18.3),(109.2,18.35),(108.65,18.9)],t=.8,close=True),INK)
 # coast line
-svg+='<path d="%s" stroke="%s" stroke-width="1.35" opacity=".9"/>'%(cd,INK)
+svg+='<path d="%s" stroke="%s" stroke-width="1.35" opacity=".9"/>'%(cd2,INK)
+for _q in (suma_poly,borneo_poly): svg+='<path d="%s" stroke="%s" stroke-width="1.35" opacity=".9"/>'%(cr(_q,t=.7,close=True),INK)
+svg+='<path d="%s" stroke="%s" stroke-width=".8" opacity=".5"/>'%(cr(cm_border),BR)
 # borders (thin solid, soft)
 for bd in borders:
     svg+='<path d="%s" stroke="%s" stroke-width=".8" opacity=".5"/>'%(cr(bd),BR)
@@ -390,6 +401,8 @@ def rng(a,b,n,s,jit=.18):
 svg+='<g class="L-mtn">'
 for a,b,n,s in [((103.5,22.6),(104.9,21.3),7,4.6),((104.5,23.0),(106.4,22.6),6,4),((101.2,20.9),(102.9,19.6),5,4),((104.9,19.4),(107.4,13.4),15,4.4),((107.7,12.9),(108.5,11.8),4,3.6),((102.8,12.5),(103.9,11.4),5,3.8),((98.4,19.9),(99.6,17.4),8,4.2),((98.5,16.5),(98.9,14.6),5,3.8),((98.6,21.6),(100.0,20.7),5,4),((99.3,9.0),(99.6,8.0),3,3.4),((101.4,5.3),(101.9,3.6),5,3.8)]:
     svg+=rng(a,b,n,s)
+for a,b,n,s in [((99.0,28.2),(98.8,25.6),8,4.5),((100.6,27.5),(102.6,25.6),6,4.2),((104.2,26.8),(107.2,25.6),6,4),((109.5,25.8),(112.5,25.0),5,3.8),((94.5,19.6),(94.6,16.6),6,4),((96.8,4.8),(103.6,-3.4),14,3.8),((112.0,1.6),(115.2,3.4),5,4)]:
+    svg+=rng(a,b,n,s)
 svg+='</g>'
 # rivers
 svg+='<g class="L-riv">'
@@ -403,6 +416,11 @@ svg+=river([(103.0,23.4),(103.9,22.5),(104.4,22.1),(104.9,21.6),(105.4,21.25),(1
 svg+=river([(104.9,21.6),(105.2,21.9),(105.5,22.2)],.7)
 svg+=river([(100.05,16.5),(100.1,15.3),(100.4,14.3),(100.5,13.7),(100.58,13.45)],1)
 svg+=river([(104.45,12.5),(104.8,11.9),(104.93,11.6)],.9)
+svg+=river([(98.8,28.8),(98.9,27.0),(98.8,25.5),(98.6,24.0),(98.2,22.5),(98.0,20.5),(97.6,18.0),(97.6,16.5)],1.1)
+svg+=river([(99.0,28.8),(99.2,27.0),(99.9,25.5),(100.3,24.0),(100.9,22.5),(101.2,21.6)],1.2)
+svg+=river([(100.6,25.8),(101.5,24.8),(102.3,24.0),(103.0,23.4)],.9)
+svg+=river([(97.5,27.6),(97.4,25.6),(96.5,24.4),(96.0,22.0),(95.2,19.5),(95.3,17.8),(95.0,16.0)],1.2)
+svg+=river([(104.3,25.0),(106.5,24.2),(108.3,23.6),(110.5,23.4),(112.0,23.1),(113.3,22.8)],1.2)
 tx,ty=P(104.0,12.9)
 svg+='<ellipse cx="%.1f" cy="%.1f" rx="14" ry="5" transform="rotate(-28 %.1f %.1f)" fill="%s" fill-opacity=".28" stroke="%s" stroke-width=".9"/>'%(tx,ty,tx,ty,RIV,RIV)
 svg+='</g>'
@@ -417,20 +435,22 @@ svg+='<path d="M%.1f %.1f Q%.1f %.1f %.1f %.1f" stroke="%s" stroke-width="1.1" o
 ax,ay=P(108.9,0.9)
 svg+='<path d="M%.1f %.1f L%.1f %.1f" stroke="%s" stroke-width="1.1" opacity=".75"/><path d="M%.1f %.1f l-7 -2.5 M%.1f %.1f l-3.5 -6" stroke="%s" stroke-width="1.1"/>'%(sx_,sy_,ax,ay,INK,ax,ay,ax,ay,INK)
 svg+='</g>'
+GEO_END=len(svg)
 # labels
 def T(x,y,s,size=9,fill=BR,it=True,anchor='middle',rot=0,ls=0,op=.9,halo=True,cls='hd'):
     h=' stroke="#ecc58f" stroke-width="2.6" stroke-opacity=".8" paint-order="stroke"' if halo else ''
     return '<text class="%s" x="%.1f" y="%.1f" font-size="%s" %s text-anchor="%s" fill="%s" opacity="%s" letter-spacing="%s"%s%s>%s</text>'%(cls,x,y,size,'font-style="italic"' if it else '',anchor,fill,op,ls,' transform="rotate(%d %.1f %.1f)"'%(rot,x,y) if rot else '',h,s)
-for nm,(lo,la),c,rot,sz in [('LAOS',(104.2,17.0),'la',-62,11),('VIETNAM',(109.15,17.3),'vn',-74,11),('CAMBODIA',(105.5,12.75),'kh',0,10.5),('THAILAND',(100.2,15.0),'th',0,11),('MALAYSIA',(102.0,4.7),'th',-35,9.5),('MYANMAR',(98.2,20.6),'th',-80,9),('CHINA',(107.4,23.45),'th',0,9.5)]:
-    x,y=P(lo,la); svg+=T(x,y,nm,sz,col[c],False,'middle',rot,2.6,.95,True,'hd cn')
-for nm,lo,la,rot,sz in [('South China Sea',110.0,9.5,-80,9.5),('Gulf of Thailand',101.4,9.7,0,8.5),('Gulf of Tonkin',108.0,19.9,-20,8),('Andaman Sea',97.95,5.9,-70,8.5)]:
-    x,y=P(lo,la); svg+=T(x,y,nm,sz,BR,True,'middle',rot,.5,.8,False,'hd sn')
+def TG(x,y,*a):
+    return '<g class="mk gl" data-x="%.1f" data-y="%.1f" transform="translate(%.1f %.1f)">%s</g>'%(x,y,x,y,T(0,0,*a))
+for nm,(lo,la),c,rot,sz in [('LAOS',(104.2,17.0),'la',-62,11),('VIETNAM',(109.15,17.3),'vn',-74,11),('CAMBODIA',(105.5,12.75),'kh',0,10.5),('THAILAND',(100.2,15.0),'th',0,11),('MALAYSIA',(102.0,4.7),'th',-35,9.5),('MYANMAR',(95.9,23.3),'th',0,10),('CHINA',(107.4,23.45),'th',0,9.5),('YUNNAN',(101.0,25.6),'th',0,8.5),('GUANGXI',(108.4,24.6),'th',0,8),('GUANGDONG',(111.2,24.5),'th',0,8),('SUMATRA',(101.6,-1.0),'kh',-40,9.5),('BORNEO',(112.0,2.6),'kh',0,9.5)]:
+    x,y=P(lo,la); svg+=TG(x,y,nm,sz,col[c],False,'middle',rot,2.6,.95,True,'hd cn')
+for nm,lo,la,rot,sz in [('South China Sea',110.0,9.5,-80,9.5),('Gulf of Thailand',101.4,9.7,0,8.5),('Gulf of Tonkin',108.0,19.9,-20,8),('Andaman Sea',97.95,5.9,-70,8.5),('Bay of Bengal',93.4,14.0,-78,8.5),('Strait of Malacca',99.9,3.9,-35,7.5)]:
+    x,y=P(lo,la); svg+=TG(x,y,nm,sz,BR,True,'middle',rot,.5,.8,False,'hd sn')
 for nm,lo,la,rot,sz in [('Annamite Range',106.2,16.5,-62,7.8),('Tonle Sap',103.45,12.5,0,7.2),('Mekong',103.6,18.55,12,7.5),('Red R.',104.55,21.95,-38,7),('Hainan',109.7,19.2,0,7.5),('Gulf of Tonkin ',0,0,0,0)]:
-    if sz: x,y=P(lo,la); svg+=T(x,y,nm,sz,RIV if nm in ('Mekong','Red R.','Tonle Sap') else BR,True,'middle',rot,.3,.85,False,'hd sn')
-GEO_END=len(svg)
+    if sz: x,y=P(lo,la); svg+=TG(x,y,nm,sz,RIV if nm in ('Mekong','Red R.','Tonle Sap') else BR,True,'middle',rot,.3,.85,False,'hd sn')
 # extra towns
 svg+='<g class="L-town">'
-for nm,lo,la,dx,dy,an in [('Bangkok',100.5,13.75,-6,4,'end'),('Nha Trang',109.2,12.25,5,3,'start'),('Phuket',98.4,7.9,6,3,'start'),('Kuala Lumpur',101.7,3.15,-5,3,'end'),('Singapore',103.82,1.35,5,3,'start'),('Yangon',0,0,0,0,'start')]:
+for nm,lo,la,dx,dy,an in [('Bangkok',100.5,13.75,-6,4,'end'),('Nha Trang',109.2,12.25,5,3,'start'),('Phuket',98.4,7.9,6,3,'start'),('Kuala Lumpur',101.7,3.15,-5,3,'end'),('Singapore',103.82,1.35,5,3,'start'),('Yangon',96.15,16.8,-5,4,'end'),('Mandalay',96.08,21.97,5,3,'start'),('Kunming',102.7,25.05,5,3,'start'),('Nanning',108.37,22.82,5,3,'start'),('Guangzhou',113.26,23.13,-5,-3,'end'),('Haikou',110.35,20.04,5,3,'start'),('Medan',98.67,3.6,-5,3,'end'),('Banda Aceh',95.32,5.55,5,-3,'start'),('Padang',100.35,-0.95,-5,3,'end'),('Kuching',110.35,1.55,5,3,'start'),('Pontianak',109.34,-0.03,-5,3,'end')]:
     if lo==0: continue
     x,y=P(lo,la)
     svg+='<g class="mk tw" data-x="%.1f" data-y="%.1f" transform="translate(%.1f %.1f)"><circle cx="0" cy="0" r="1.9" fill="#ecc58f" stroke="%s" stroke-width="1"/>'%(x,y,x,y,INK)+T(dx,dy,nm,7.8,BR,True,an,0,0,.95,True)+'</g>'
@@ -566,7 +586,7 @@ body.mo .dock{display:none}
 .mapsvg text,.mapsvg text.hd{font-family:Georgia,'Times New Roman',serif}
 .L-sight{display:none}
 .mapvp[data-z="2"] .L-sight{display:block}
-.mapvp[data-z="2"] text.cn,.mapvp[data-z="2"] text.sn{opacity:0}
+.mapvp[data-c="1"] text.cn,.mapvp[data-c="1"] text.sn{opacity:0}.mapvp text.cn,.mapvp text.sn{transition:opacity .2s}
 .mapicon{position:absolute;top:2px;right:2px;display:block;width:34px;z-index:2}.mapicon svg{width:100%;height:auto}
 '''.replace('WW',str(W)).replace('HH',str(H)))+MAPCSS+'''
 .pg:target .in{transform-origin:left center;animation:tin .8s cubic-bezier(.3,.1,.25,1) backwards}@keyframes tin{from{transform:perspective(1600px) rotateY(-86deg);filter:brightness(.72)}to{transform:none;filter:none}}
@@ -680,5 +700,15 @@ html=html.replace('</body>','<script>'+open(os.path.join(_D,'d3z.js')).read()+'<
 html=html.replace('MOTTLEDATA',_dataurl('mottle'))
 html=html.replace('CLOTHDATA','data:image/webp;base64,'+base64.b64encode(open(IMG+'/cloth.webp','rb').read()).decode())
 
+# move heavy inline assets into separate cached files (content-hashed names, so unchanged files are never re-downloaded)
+import hashlib
+_ad=os.path.join(OUT,'assets'); os.makedirs(_ad,exist_ok=True)
+for _f in os.listdir(_ad): os.remove(os.path.join(_ad,_f))
+def _ext(data,ext):
+    n=hashlib.md5(data).hexdigest()[:10]+'.'+ext
+    open(os.path.join(_ad,n),'wb').write(data); return 'assets/'+n
+html=re.sub(r'data:image/webp;base64,([A-Za-z0-9+/=]+)',lambda m:_ext(base64.b64decode(m.group(1)),'webp'),html)
+_d3=open(os.path.join(_D,'d3z.js'),'rb').read()
+html=html.replace('<script>'+_d3.decode()+'</script>','<script src="%s"></script>'%_ext(_d3,'js'),1)
 open(OUT+'/index.html','w').write(html)
 print('index.html',len(html))
