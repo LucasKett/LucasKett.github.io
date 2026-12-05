@@ -32,6 +32,8 @@ def L(txt):
         return '<a href="%s">%s</a>'%(gq(q).replace('&','&amp;'),a)
     return re.sub(r'\[\[([^\]|]+)(?:\|([^\]]+))?\]\]',r,txt)
 def M(q): return '<a href="%s">Map</a>'%mq(q)
+import guide as GD
+GD.init(L,M,gq)
 
 # ---------- chapters ----------
 C=[]
@@ -179,7 +181,9 @@ PAT=[
 FIRST=[('bwing','r',158,-7,0,'-8px -12px 2px 10px',18,-10),('leaf','r',118,9,0,'6px -8px 0 8px',14,10),('herc','l',140,-5,0,'-4px 10px 0 -8px',-16,8)]
 PATS=[FIRST]+PAT
 
-PN=lambda i:i+4
+WTDI=[7]   # chapters followed by a 'What to do' page
+PN=lambda i:i+4+sum(1 for _j in WTDI if _j<i)
+WP=lambda i:PN(i)+1
 NP=15
 def tabs(cur):
     names=[('p1','Cover'),('p2','Route'),('p3','Map'),('p4','Today')]
@@ -260,13 +264,13 @@ LORE=[
 def chapter(i,c):
     p=PATS[i]; pn=PN(i)
     roman=['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII'][i]
-    h='<div class="pg" id="p%d" data-from="%s" data-to="%s"><section class="leaf"><div class="in"><div class="frame ch2">'%(pn,c['frm'],c['to'])
+    h='<div class="pg" id="p%d" data-from="%s" data-to="%s"><section class="leaf"><div class="in"><div class="frame ch2%s">'%(pn,c['frm'],c['to'],' tall' if i in WTDI else '')
     h+='<div class="run"><span>Southeast Asia</span><span>%s</span></div>'%roman
     h+='<h2 class="ch-title">%s</h2><div class="ch-sub">%s &middot; %s</div>'%(c['t'].replace('&','&amp;'),c['d'].replace(' – ',' &ndash; ').replace('–','&ndash;'),c['sub'])
     h+='<div class="plates">'+''.join(plate(i,j) for j in range(3))+'</div>'
     h+='<p class="about">%s</p>'%L(auto(c['you']))
     h+='<dl class="kv"><dt>Weather</dt><dd>%s</dd>'%c['wx']
-    h+='<dt>See</dt><dd>'+''.join(item(x) for x in c['see'])+'</dd>'
+    h+='<dt>See</dt><dd>'+''.join(item(x) for x in c['see'])+('<div class="it more"><a href="#p%d">What to do here, ranked</a></div>'%WP(i) if i in WTDI else '')+'</dd>'
     h+='<dt>Eat</dt><dd>%s</dd></dl>'%L(c['eat'])
     if c.get('join'):
         tag,tt,body,ev=c['join']
@@ -289,7 +293,8 @@ def chapter(i,c):
         dest=re.sub(r'\(.*?\)','',m.group(1).split('→')[-1]).strip()
         return dest.split()[0] in ctext or any(re.sub(r'\[\[([^\]|]+)(?:\|[^\]]+)?\]\]',r'\1',y).replace('</b>','|').split('|')[-1].strip().startswith(dest) for y in c['legs'] if y is not x)
     gt=''.join(hop(x) for k,x in enumerate(c['legs']) if arriving(x) and here(x,k))
-    h+='<details class="after"><summary>The story</summary><div class="plan lore"><p>%s</p></div></details>'%L(auto(LORE[i]))
+    h+='<details class="after"><summary>The story</summary><div class="plan lore"><p>%s</p></div></details>'%L(auto(GD.CM_LORE if i==7 else LORE[i]))
+    if i==7: h+='<details class="after tld"><summary>Timeline</summary>%s</details>'%GD.timeline(GD.CM_ERAS,GD.CM_EVENTS)
     if gt: h+='<details class="after"><summary>Getting there</summary><div class="plan">%s</div></details>'%gt
     h+='<details class="after"><summary>Beds</summary><div class="plan bd">%s</div></details>'%bh
     h+='</div></div>'+tabs('p4')+'</section></div>\n'
@@ -599,7 +604,7 @@ for n,(lo,la) in G.items():
             if _m and not _e.startswith('Safety') and _m.group(1) not in _top: _top.append(_m.group(1).strip())
     _nt=(datetime.date.fromisoformat(_c['to'])-datetime.date.fromisoformat(_c['frm'])).days
     _dd=_c['d'].replace(' – ',' – ')+(' · %d night%s'%(_nt,'' if _nt==1 else 's') if _nt>0 else '')
-    svg+='<a href="#p%d" class="mk pn" data-n="%s" data-d="%s" data-t="%s" data-x="%.1f" data-y="%.1f" transform="translate(%.1f %.1f)"><circle cx="0" cy="0" r="7" fill="#000" fill-opacity="0" stroke="none"/><circle cx="0" cy="0" r="%s" fill="%s" stroke="%s" stroke-width="1.3"/><text class="hd %s" x="%.1f" y="%.1f" font-size="%s" text-anchor="%s" fill="%s" stroke="#ecc58f" stroke-width="3.2" stroke-opacity=".9" paint-order="stroke" %s>%s</text></a>'%(CP[n],n,_dd,'|'.join(x_.replace('"','') for x_ in _top[:3]),x,y,x,y,'4.6' if bg else '3.4',INK if bg else '#ecc58f',INK,'cl' if bg else 'cs',dx,dy,'13.5' if bg else '10.5',an,INK,'' if bg else 'font-style="italic"',lab)
+    svg+='<a href="#p%d" class="mk pn" data-n="%s" data-d="%s" data-t="%s" data-x="%.1f" data-y="%.1f" transform="translate(%.1f %.1f)"><circle cx="0" cy="0" r="7" fill="#000" fill-opacity="0" stroke="none"/><circle cx="0" cy="0" r="%s" fill="%s" stroke="%s" stroke-width="1.3"/><text class="hd %s" x="%.1f" y="%.1f" font-size="%s" text-anchor="%s" fill="%s" stroke="#ecc58f" stroke-width="3.2" stroke-opacity=".9" paint-order="stroke" %s>%s</text></a>'%(PN(CP[n]-4),n,_dd,'|'.join(x_.replace('"','') for x_ in _top[:3]),x,y,x,y,'4.6' if bg else '3.4',INK if bg else '#ecc58f',INK,'cl' if bg else 'cs',dx,dy,'13.5' if bg else '10.5',an,INK,'' if bg else 'font-style="italic"',lab)
 # sights layer (positions approximate; shown when zoomed in)
 svg+='<g class="L-sight">'
 SQ={'A1 Hill':'A1 Hill Dien Bien Phu','Hang Mua':'Hang Mua Ninh Binh','Crazy House':'Crazy House Da Lat','Datanla':'Datanla Falls Da Lat','Pha Daeng':'Pha Daeng peak Nong Khiaw','Muang Ngoi':'Muang Ngoi Neua','Royal Palace':'Royal Palace Phnom Penh','Cho Lon':'Cho Lon Saigon','Old city, Chiang Mai':'Chiang Mai old city','Singapore layover':'Singapore layover things to do','Imperial Citadel':'Hue Imperial Citadel','Khai Dinh tomb':'Khai Dinh tomb Hue','Lao Chai to Ta Van':'Lao Chai to Ta Van trek Sapa','Quan Ba':'Quan Ba Ha Giang','Yen Minh':'Yen Minh Ha Giang','Dong Van':'Dong Van Ha Giang','Lung Cu':'Lung Cu flag tower'}
@@ -647,6 +652,46 @@ MAPCSS=zcss
 
 # ---------- assemble ----------
 
+GUIDECSS='''
+.wtd .about{font-style:italic;font-size:14.5px}
+.wtd a{color:#6e2a1c;text-decoration:none}
+.sh2{margin:16px 0 5px;font:400 12.5px/1.2 inherit;font-weight:400;font-variant:small-caps;letter-spacing:.16em;color:var(--soft);border-bottom:1px solid rgba(80,50,20,.28);padding-bottom:3px}
+.fort .it,.eats .it{margin:0 0 7px;font-size:14.5px;line-height:1.35}
+.fort .it p{margin:1px 0 0;font-style:italic;font-size:14px}
+.fort .it>span:not(.mp),.eats .it>span:not(.mp){color:var(--soft);font-style:italic;font-size:13.5px}
+.eats .it i{font-style:normal;font-variant:small-caps;letter-spacing:.1em;color:#8a2d1a;font-size:12.5px;margin-right:3px}
+.cost{margin:4px 0 2px;font-size:13.5px;line-height:1.35}
+.mp a{font-size:12px;font-variant:small-caps;letter-spacing:.08em}
+.rank{list-style:none;margin:0;padding:0}
+.rank li{display:grid;grid-template-columns:26px 1fr;column-gap:8px;padding:8px 0;border-top:1px solid rgba(80,50,20,.2)}
+.rank li:first-child{border-top:0}
+.rank .n{font-size:22px;line-height:1;color:#8a2d1a;text-align:center;font-variant-numeric:oldstyle-nums}
+.rank .hd{font-size:15px}.rank .hd span{color:var(--soft);font-style:italic;font-size:13.5px}
+.rank .w{margin:2px 0 3px;font-style:italic;font-size:14.5px;line-height:1.35}
+.rank .mt{font-size:13px;line-height:1.35;color:#4a3d30}
+.rank .mt i{font-style:normal;font-variant:small-caps;letter-spacing:.1em;color:#8a2d1a;margin-right:4px}
+.ev{font-size:12.5px;line-height:1.3;font-style:italic;color:var(--soft);margin-top:3px}.ev.th{color:#8a2d1a}
+.tld[open]{background-image:none!important}.tld summary{background-image:var(--frame);background-size:100% 100%;background-repeat:no-repeat}.tld[open] summary{border-bottom:0!important}.tld .hist{padding:4px 4px 8px}
+.skip{margin:14px 0 80px;font-size:12.5px;font-style:italic;color:var(--soft)}
+.hist{margin:12px 0 2px}
+.hist ol{list-style:none;margin:0;padding:0;position:relative}
+.hist ol::before{content:"";position:absolute;left:62px;top:4px;bottom:4px;width:2px;background:#3b3734;opacity:.5;border-radius:1px;transform-origin:top}
+.hist li{display:grid;grid-template-columns:46px 26px 1fr;column-gap:7px;align-items:start;padding:4px 0}
+.hist .y{text-align:right;font-size:12px;line-height:26px;font-variant-numeric:oldstyle-nums;color:var(--ec);font-variant:small-caps;letter-spacing:.04em}
+.hist .nd{width:26px;height:26px;box-sizing:border-box;border:1.4px solid var(--ec);border-radius:50%;background:var(--paper);display:grid;place-items:center;position:relative;z-index:1}
+.hist .nd svg{width:15px;height:15px}
+.hist .t>b{display:block;font-size:14px;line-height:1.2;margin-top:3px}
+.hist .t>span{display:block;font-size:13px;line-height:1.35;font-style:italic}
+.hist li.era{display:flex;justify-content:space-between;align-items:baseline;margin:10px 0 3px 78px;padding:0 0 2px;border-bottom:1px solid var(--ec);font-variant:small-caps;letter-spacing:.14em;font-size:12px;color:var(--ec);font-style:normal}
+.hist li.era em{font-style:normal;letter-spacing:.04em;font-variant-numeric:oldstyle-nums}
+details[open] .hist ol::before{animation:hspine 1.8s ease-out both}
+details[open] .hist li{animation:hin .6s ease-out both;animation-delay:calc(var(--i)*80ms + 150ms)}
+details[open] .hist .nd{animation:hpop .5s cubic-bezier(.2,.9,.3,1.3) both;animation-delay:calc(var(--i)*80ms + 200ms)}
+@keyframes hspine{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes hin{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+@keyframes hpop{from{transform:scale(.3)}to{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){details[open] .hist *,details[open] .hist ol::before{animation:none!important}}
+'''
 FEATCSS='''
 .mstrip{display:none}
 #mo:checked~.mapbox .mstrip{display:block;position:fixed;left:0;right:0;bottom:0;z-index:6;padding:20px 20px calc(18px + env(safe-area-inset-bottom));background:linear-gradient(#efd2a6,#e6c08c);border-top:1px solid #8a6a43;box-shadow:0 -8px 22px rgba(60,35,10,.28);color:#34302d;text-align:left;text-decoration:none;transform:translateY(110%);transition:transform .4s cubic-bezier(.2,.85,.25,1);-webkit-tap-highlight-color:transparent}
@@ -715,8 +760,8 @@ body{font:15px/1.34 var(--hand)}
 .title{position:relative}.title>*{position:relative;z-index:1}.title>.wash{position:absolute;inset:0;z-index:0;pointer-events:none}.fit .title .wash svg{max-height:none;width:100%;height:100%;margin:0}
 '''
 
-chs=''.join(chapter(i,c) for i,c in enumerate(C))
-z=''.join('#p%d{z-index:%d}'%(n,16-n) for n in range(1,16))
+chs=''.join(chapter(i,c)+(GD.wtd_page(WP(i),['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII'][i],c['t'].replace('&','&amp;'),GD.WTD[i],tabs('p4')) if i in WTDI else '') for i,c in enumerate(C))
+z=''.join('#p%d{z-index:%d}'%(n,60-n) for n in range(1,41))
 extra_css='''
 .sec{margin:14px 0 0}.sh{font-variant:small-caps;letter-spacing:.16em;font-size:13px;color:var(--soft);margin-bottom:2px}.sights{list-style:none;margin:0;padding:0}.sights li{padding:7px 0;background:var(--hl) no-repeat top left/100% 4px;font-size:16.5px}.sights li:first-child{background:none}.after{margin-top:12px}.after summary{font-size:13px;padding:7px 12px}.after .plan{font-size:15px}.after .plan li{margin:4px 0}
 .rn{font-weight:400;font-variant:small-caps;letter-spacing:.06em;font-size:12px;color:var(--c)}
@@ -831,7 +876,8 @@ if os.environ.get('AGE'):
     OUT=os.environ['AGE']
 os.makedirs(OUT,exist_ok=True)
 html=html.replace('IMGFLY',b64('fly'))
-html=html.replace('</style></head>',HANDCSS+FEATCSS+'</style></head>',1)
+GUIDECSS+=':root{--frameT:url("%s")}.frame.tall{background-image:var(--frameT)}.hist .nd{width:28px;height:28px}.hist .nd svg{width:18px;height:18px}.hist li{grid-template-columns:46px 28px 1fr}.hist ol::before{left:63px}.hist .y{line-height:28px}'%GD.flat_frame(open(SRC).read())
+html=html.replace('</style></head>',HANDCSS+FEATCSS+GUIDECSS+'</style></head>',1)
 
 # ---------- page turn (CSS only, sibling selectors) ----------
 import re as _r2
