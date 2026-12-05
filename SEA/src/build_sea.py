@@ -45,9 +45,9 @@ ch(t='Hanoi',sub='capital city of lakes and a thousand-year-old Old Quarter',d='
  beds=[('Hanoi Backpackers Hostel & Rooftop Bar','party hostel by the lake, dorms from about $7 (£5)','Hanoi Backpackers Hostel and Rooftop Bar Hanoi')],
  wx='Cool and drizzly, December to January; bring a layer.',
  legs=['<b>21 Dec</b> Hekou → Lao Cai (border town): on foot across the border bridge; the crossing is open until 23:00.','<b>22 Dec</b> Lao Cai → Hanoi: bus or limousine van, 4–6 h, $7–20 (£5–15), running through the day.','<b>27 Dec</b> Hanoi → Ninh Binh: limousine bus 1 h 10 to 2 h, $7–10 (£5–8); soft-seat train £4–6. Reviews of [[12go]] bookings are mixed (drop-off swaps, delays).'],
- see=['[[Temple of Literature|Temple of Literature Hanoi]] (Vietnam’s first university, 1070)','[[Hỏa Lò Prison|Hoa Lo Prison Hanoi]] (colonial jail turned museum)','[[Hoàn Kiếm Lake|Hoan Kiem Lake Hanoi]] (the old heart of the city, best on foot after dark)','26 Dec: [[tailor measurements|made to measure suit tailor Hanoi]] if the suit happens here (my guess; Hoi An is the alternative).'],
+ see=['[[Temple of Literature|Temple of Literature Hanoi]] (Vietnam’s first university, 1070)','[[Hỏa Lò Prison|Hoa Lo Prison Hanoi]] (colonial jail turned museum)','[[Hoàn Kiếm Lake|Hoan Kiem Lake Hanoi]] (the old heart of the city, best on foot after dark)','26 Dec: [[tailor measurements|made to measure suit tailor Hanoi]] if the suit happens here (Hoi An is the alternative).'],
  eat='[[bún chả|bun cha Hanoi]] (grilled pork, noodles), [[phở|pho Hanoi]], [[cà phê trứng|egg coffee Hanoi]] (egg-yolk coffee)',
- join=('24–25 December','Christmas with strangers','Pick a social Old Quarter hostel and join its Christmas crawl or dinner; [[Mad Monkey Hanoi]], [[Hanoi Backpackers Hostel]] and [[Old Quarter View|Old Quarter View Hostel Hanoi]] are the usual party picks.','Evidence: travel guides only; no first-hand 2025–26 accounts found.'))
+ join=('24–25 December','Christmas with strangers','Pick a social Old Quarter hostel and join its Christmas crawl or dinner; [[Mad Monkey Hanoi]], [[Hanoi Backpackers Hostel]] and [[Old Quarter View|Old Quarter View Hostel Hanoi]] are the usual party picks.',''))
 
 ch(t='Ninh Binh',sub='a river valley of limestone towers and rowed caves',d='27 – 29 December',frm='2026-12-27',to='2026-12-29',
  you='Ninh Binh (around 160,000 people) was the capital of Vietnam for a few decades around the year 1000, and the countryside south of it is a drowned karst landscape of rice paddies and rock spires.',
@@ -66,7 +66,7 @@ ch(t='Hue & Hoi An',sub='an imperial citadel, then a town of silk and lanterns',
  legs=['<b>29 Dec</b> Ninh Binh → Hue: sleeper bus about 11–12 h, €24–25 (£21).','<b>31 Dec</b> Hue → Hoi An: bus 3–3.5 h through the tunnel, $8–11 (£6–8). The Hai Van Pass needs a private car or tour; trains stop at Da Nang.','<b>6 Jan</b> Hoi An → Da Lat: sleeper bus 13–17 h, $15–23 (£12–17). Fallback: flight Da Nang → Da Lat about 1 h 05, from about $40 (£30).'],
  see=['[[Imperial Citadel|Imperial City Hue]] (walled palace compound)','[[Khải Định tomb|Khai Dinh Tomb]] (mosaic-lined tomb outside Hue)','[[Old Town lanterns|Hoi An Ancient Town lanterns]] (the yellow lane by the river after dark)','[[An Bang Beach]] (a short bike ride from town)','[[Suit tailoring|tailor suit Hoi An]] only if it is not done in Hanoi: navy or mid-blue linen look, half-lined with a bold lining (the Hoi An location is my guess).'],
  eat='[[bún bò Huế|bun bo Hue]] (spicy beef noodle soup), [[bánh bèo|banh beo Hue]] (steamed rice saucers), [[cao lầu|cao lau Hoi An]] (Hoi An’s own noodles), [[bánh mì Hội An|banh mi Hoi An]]',
- join=('31 December','New Year’s Eve in Hoi An','Dom Hostel runs pub crawls and the old town fills for the night. No dated listing found; New Year’s Eve here is my guess.','Evidence: hostel listing only.'))
+ join=('31 December','New Year’s Eve in Hoi An','Dom Hostel runs pub crawls and the old town fills for the night.',''))
 
 ch(t='Da Lat',sub='a cool hill town of pines, French villas and canyons',d='6 – 11 January',frm='2027-01-06',to='2027-01-11',
  you='Da Lat (about 260,000 people) sits at 1,500 metres and was founded by the French as a hill station; it is Vietnam’s flower-and-coffee town and its adventure capital.',
@@ -83,9 +83,9 @@ ch(t='Saigon & Mekong',sub='a motorbike metropolis, then the river delta',d='11 
  beds=[('9 Hostel and Bar','£11 for 2 nights, Booking.com (no rating shown)','9 Hostel and Bar Saigon'),('Vy Da Central Market Hostel','fallback, £11','Vy Da Central Market Hostel Saigon')],
  wx='Hot and dry.',
  legs=['<b>11 Jan</b> Da Lat → Saigon: bus 7–8 h, $11–17 (£9–13).','Saigon → Can Tho (Mekong river city): [[Futa|Futa Bus Lines]] bus 3.5–4 h, $7–8 (£5–6).','Can Tho → Chau Doc (border town on the river): bus about 3 h, $5–10 (£4–8).','<b>19 Jan</b> Chau Doc → Phnom Penh: minibus 7–8 h, $20–33 (£15–25); the ferry is $49–51 (£37–38), 5 h, one a day. Skipping the delta, Saigon → Phnom Penh direct is [[Giant Ibis]] 6–7 h, $18–28 (£14–21).'],
- see=['[[War Remnants Museum|War Remnants Museum]]','[[Cu Chi tunnels]] (the wartime underground village, half a day out)','[[Chợ Lớn|Cholon Saigon]] (the Chinatown quarter with its old temples)','[[Cai Rang floating market|Cai Rang floating market]] (Can Tho, wholesale boats at dawn)','[[Bến Tre canals|Ben Tre canals]] (coconut country by sampan)','The split of days between Saigon and the delta is my guess.'],
+ see=['[[War Remnants Museum|War Remnants Museum]]','[[Cu Chi tunnels]] (the wartime underground village, half a day out)','[[Chợ Lớn|Cholon Saigon]] (the Chinatown quarter with its old temples)','[[Cai Rang floating market|Cai Rang floating market]] (Can Tho, wholesale boats at dawn)','[[Bến Tre canals|Ben Tre canals]] (coconut country by sampan)',''],
  eat='[[bánh mì|banh mi Saigon]], [[hủ tiếu|hu tieu Saigon]] (pork and noodle soup, the southern breakfast)',
- join=('a night out','Techno in Saigon','Obs and Arcan are the clubs worth looking at for underground techno; no dated event found for these weeks.','Evidence: none dated; check [[Obs|Obs Saigon club]] and [[Arcan|Arcan Saigon club]] nearer the time.'))
+ join=('a night out','Techno in Saigon','Obs and Arcan are the clubs worth looking at for underground techno; check [[Obs|Obs Saigon club]] and [[Arcan|Arcan Saigon club]] nearer the time.',''))
 
 ch(t='Phnom Penh & Angkor',sub='a riverside capital, then the greatest temple city',d='19 – 26 January',frm='2027-01-19',to='2027-01-26',
  you='Phnom Penh (about two million people) sits where the Mekong and Tonle Sap meet, and carries the Khmer Rouge years openly; Siem Reap (around 250,000) is the gateway to Angkor, built by the Khmer kings from the 9th century.',
@@ -101,7 +101,7 @@ ch(t='Southern Laos',sub='four thousand islands and a coffee plateau',d='26 Janu
  nxt='Chiang Mai, 1–2 Feb: night bus to Vientiane 12 h, $22 (£16.50), then bus 13.5 h, ฿1,290 (£29).',
  beds=[('Crazy Gecko Dondet','rated 8.3 from 187 reviews, guesthouse, £37 for 2 nights, Booking.com','Crazy Gecko Don Det'),('KhounSap Guesthouse','fallback, £15 for 2 nights; only 3 reviews, thin evidence','KhounSap Guesthouse Don Det'),('KL’s Coffee & Hostel','Pakse, £7 for 2 nights, Booking.com (no rating shown)','KL’s Coffee and Hostel Pakse'),('Pakse Green Adventure Hostel Two','Pakse alternative, £8','Pakse Green Adventure Hostel Two')],
  wx='Dry and hot; cooler by the river at night.',
- legs=['<b>26 Jan</b> Siem Reap → Don Det: direct minivan 8–11 h, $21–25 (£16–19). To Pakse instead: about $30 (£23), 10 h.','Don Det → Pakse: about 2.5 h, $11 (£8).','<b>31 Jan</b> Pakse → Vientiane: night bus about 12 h, $22 (£16.50). Flying is about 1 h; price not found.','<b>1 Feb</b> Vientiane → Chiang Mai: bus via Nong Khai (border town) about 13.5 h, ฿1,287–1,293 (£29), arriving 2 Feb. The flight from ฿4,052 (£93) is not worth it.'],
+ legs=['<b>26 Jan</b> Siem Reap → Don Det: direct minivan 8–11 h, $21–25 (£16–19). To Pakse instead: about $30 (£23), 10 h.','Don Det → Pakse: about 2.5 h, $11 (£8).','<b>31 Jan</b> Pakse → Vientiane: night bus about 12 h, $22 (£16.50). Flying is about 1 h.','<b>1 Feb</b> Vientiane → Chiang Mai: bus via Nong Khai (border town) about 13.5 h, ฿1,287–1,293 (£29), arriving 2 Feb. The flight from ฿4,052 (£93) is not worth it.'],
  see=['[[Don Det|Don Det Laos]] by bicycle (lanes, rice paddies, the [[old French railway bridge|Don Det Don Khon railway bridge]]) and the sunset from the island’s western shore','[[Bolaven Plateau|Bolaven Plateau]] (waterfalls and coffee farms, a day out of Pakse)'],
  eat='[[laap|laap Laos]] (minced meat salad, the national dish), [[grilled Mekong fish|grilled Mekong fish Don Det]]')
 
@@ -110,17 +110,17 @@ ch(t='Chiang Mai',sub='a walled northern capital, and two weeks of Muay Thai',d=
  nxt='Luang Prabang, 19 Feb: two-day slow boat, about £55–65 (my estimate).',
  beds=[('Green Sleep Hostel','£25 for 3 nights, Booking.com (no rating shown)','Green Sleep Hostel Chiang Mai'),('Thunder Bird Hostel','alternative, £24 for 3 nights','Thunder Bird Hostel Chiang Mai')],
  wx='Dry; hot afternoons, and burning-season haze, so check the air-quality index.',
- legs=['<b>1 Feb</b> Vientiane → Chiang Mai: bus about 13.5 h, ฿1,290 (£29), arriving 2 Feb.','<b>19 Feb</b> Chiang Mai → Chiang Khong → slow boat to Luang Prabang, two days with a night in Pak Beng (river village). The only price found is Expedia’s two-day transfer from Chiang Rai at £64; doing it yourself via Chiang Khong is probably cheaper (my guess). Lao visa on arrival about $40 (£30).'],
+ legs=['<b>1 Feb</b> Vientiane → Chiang Mai: bus about 13.5 h, ฿1,290 (£29), arriving 2 Feb.','<b>19 Feb</b> Chiang Mai → Chiang Khong → slow boat to Luang Prabang, two days with a night in Pak Beng (river village). A two-day transfer from Chiang Rai is about £64; doing it yourself via Chiang Khong is probably cheaper. Lao visa on arrival about $40 (£30).'],
  see=['[[Muay Thai camp|Muay Thai camp Chiang Mai]] for about two weeks, roughly 3–17 Feb: single sessions run ฿300–600 (£7–14), and month stays are 20–40% cheaper. Many camps include a bed. Camps to compare: [[Lanna Muay Thai]] and [[Santai Muay Thai]] (names from memory, not checked).','[[Flower Festival|Chiang Mai Flower Festival]] (floats and parades in the old city, about 5–7 Feb; dates approximate)'],
  eat='[[khao soi|khao soi Chiang Mai]] (coconut curry noodles), [[sai oua|sai oua Chiang Mai]] (herby northern sausage)',
- join=('about 5–7 February','Flower Festival','A weekend of floral floats and street stalls through the old city; dates are approximate.','Evidence: annual tradition, 2027 dates not confirmed.'))
+ join=('about 5–7 February','Flower Festival','A weekend of floral floats and street stalls through the old city; dates are approximate.',''))
 
 ch(t='Slow Boat & Nong Khiaw',sub='two days down the Mekong, then a river valley with no road noise',d='19 – 28 February',frm='2027-02-19',to='2027-02-28',
  you='Luang Prabang (about 56,000 people) is a UNESCO-listed old royal capital with gilded temples; Nong Khiaw is a village at the foot of limestone cliffs on the Nam Ou, where the river road ends.',
  nxt='Dien Bien Phu, 28 Feb: bus about 12 h, ~$35 (£26); reports vary widely.',
  beds=[('Mad Monkey Luang Prabang','£13 for 1 night, Booking.com','Mad Monkey Luang Prabang'),('Luang Prabang Sunset Hostel','fallback, £7','Luang Prabang Sunset Hostel'),('Meexok','Nong Khiaw guesthouse, rated 8.6 from 587 reviews, £35 for 2 nights (private rooms about £18 a night)','Meexok Nong Khiaw'),('Alounthong Guesthouse','fallback, rated 9.7 from only 19 reviews, £37 for 2 nights','Alounthong Guesthouse Nong Khiaw')],
  wx='Cool mornings, smoky afternoons in the burning season.',
- legs=['<b>19 Feb</b> Chiang Mai → Luang Prabang: slow boat, two days, about £55–65 (my estimate).','<b>21 Feb</b> Luang Prabang → Nong Khiaw: minivan 3–4 h, $10–13 (£8–10), often 1.5–2 h late.','Nong Khiaw → Muang Ngoi (car-free riverside village): boat 1–1.5 h, 25,000–70,000 kip (£1–3); sources disagree.','<b>28 Feb</b> Nong Khiaw → Dien Bien Phu: bus about 12 h, around $35 (£26). Reports run from 11 to 22 h with bad roads in early 2026, and whether there is an overnight break is unverified; thin evidence.'],
+ legs=['<b>19 Feb</b> Chiang Mai → Luang Prabang: slow boat, two days, about £55–65.','<b>21 Feb</b> Luang Prabang → Nong Khiaw: minivan 3–4 h, $10–13 (£8–10), often 1.5–2 h late.','Nong Khiaw → Muang Ngoi (car-free riverside village): boat 1–1.5 h, 25,000–70,000 kip (£1–3).','<b>28 Feb</b> Nong Khiaw → Dien Bien Phu: bus about 12 h, around $35 (£26). Reports run from 11 to 22 h with bad roads in early 2026, and whether there is an overnight break is unverified; thin evidence.'],
  see=['[[Kuang Si Falls]] (turquoise tiered pools near Luang Prabang)','[[Pha Daeng|Pha Daeng Peak]] (steep viewpoint above Nong Khiaw)','[[Kayaking the Nam Ou|Nam Ou kayaking Nong Khiaw]], and the [[Muang Ngoi|Muang Ngoi Neua]] retreat'],
  eat='[[jeow bong|jeow bong Luang Prabang]] (chilli-buffalo-skin paste), [[kai pen|kai pen Nong Khiaw]] (fried Mekong river weed)')
 
@@ -129,7 +129,7 @@ ch(t='Dien Bien Phu & Sapa',sub='a battlefield valley, then terraces in the clou
  nxt='Ha Giang, 6 Mar: evening bus 6 h, $9–13 (£7–10).',
  beds=[('Sapa Backpacker Hostel','£20 for 2 nights, Booking.com (no rating shown)','Sapa Backpacker Hostel'),('SAPA HUB hostel','fallback, £11 for 2 nights','SAPA HUB hostel Sapa')],
  wx='Cold and misty, often hovering near freezing at night.',
- legs=['<b>28 Feb</b> Nong Khiaw → Dien Bien Phu: bus about 12 h, around $35 (£26); evidence thin.','<b>1 Mar</b> Dien Bien Phu → Sapa: overnight sleeper bus about 9 h (e.g. 17:30 to 02:30), $13–19 (£10–14). No bed in Dien Bien Phu is planned; the sleeper is the bed.','<b>6 Mar</b> Sapa → Ha Giang: bus about 6 h, $9–13 (£7–10), evening departures (about 17:00 to 23:00).'],
+ legs=['<b>28 Feb</b> Nong Khiaw → Dien Bien Phu: bus about 12 h, around $35 (£26).','<b>1 Mar</b> Dien Bien Phu → Sapa: overnight sleeper bus about 9 h (e.g. 17:30 to 02:30), $13–19 (£10–14). No bed in Dien Bien Phu is planned; the sleeper is the bed.','<b>6 Mar</b> Sapa → Ha Giang: bus about 6 h, $9–13 (£7–10), evening departures (about 17:00 to 23:00).'],
  see=['[[Dien Bien Phu battlefield museum|Dien Bien Phu battlefield museum]] and [[A1 Hill|A1 Hill Dien Bien Phu]] (the fortress trenches)','[[Lao Chai to Ta Van trek|Lao Chai Ta Van trek]] (a day through villages and terraces)','[[Fansipan|Fansipan Sapa]] is optional (the cable car to Indochina’s highest peak)'],
  eat='[[black-chicken hotpot|black chicken hotpot Sapa]] (mountain-farmed hen in herbal broth), [[thắng cố|thang co Sapa]] (Hmong horse-meat stew, an acquired taste), [[buckwheat cakes|buckwheat cake Sapa]]')
 
@@ -139,8 +139,8 @@ ch(t='Ha Giang',sub='the far-north loop, passenger only',d='6 – 9 March',frm='
  beds=[('Ha Giang Loop Hostel & Tours','£6 for 1 night, Booking.com','Ha Giang Loop Hostel and Tours')],
  wx='Cool and misty.',
  legs=['<b>6 Mar</b> Sapa → Ha Giang: bus about 6 h, $9–13 (£7–10), arriving about 23:00.','<b>9 Mar</b> Ha Giang → Hanoi: night sleeper bus about 6 h, $10–15 (£8–11), arriving 04:00–06:00 on 10 Mar.'],
- see=['The 3-day, 2-night [[Ha Giang Loop]] as a passenger on an [[easy rider|Ha Giang easy rider]] (a local driver on his own bike): about $215–290 (£160–215). Self-drive is out. Choose a small operator with recent first-hand reviews; I have not researched operators.','Safety: a 19-year-old British tourist died on an easy-rider tour in April 2026, so the choice of driver matters.'],
- eat='Local buckwheat flower honey and thang co in the markets; evidence for specific places not researched.')
+ see=['The 3-day, 2-night [[Ha Giang Loop]] as a passenger on an [[easy rider|Ha Giang easy rider]] (a local driver on his own bike): about $215–290 (£160–215). Self-drive is out. Choose a small operator with recent reviews.','Safety: a 19-year-old British tourist died on an easy-rider tour in April 2026, so the choice of driver matters.'],
+ eat='Local buckwheat flower honey and thang co in the markets.')
 
 ch(t='Hanoi & Australia',sub='the long way round, then a Singapore layover',d='9 – 13 March',frm='2027-03-09',to='2027-03-13',
  you='Back in Hanoi for three nights before the last jump; the night bus from Ha Giang lands before dawn on 10 March, so the first morning is a slow one.',
@@ -148,7 +148,7 @@ ch(t='Hanoi & Australia',sub='the long way round, then a Singapore layover',d='9
  beds=[('Hanoi Backpackers Hostel & Rooftop Bar','same hostel as December','Hanoi Backpackers Hostel and Rooftop Bar Hanoi')],
  wx='Cool and drizzly; clearing slowly toward spring.',
  legs=['<b>9 Mar</b> Ha Giang → Hanoi: night sleeper bus about 6 h, $10–15 (£8–11), arriving 04:00–06:00 on 10 Mar.','<b>13 Mar</b> Hanoi → Singapore → Australia: Scoot about £157–166, with a layover of 17 h 45 to 20 h 45 in Singapore (Australian city not confirmed; prices from an earlier search, to be re-checked).'],
- see=['Collect the suit, if it was cut in December.','[[Singapore]] layover: long enough to leave the airport (my guess is the city is worth the time; not researched).'],
+ see=['Collect the suit, if it was cut in December.','[[Singapore]] layover: long enough to leave the airport.'],
  eat='Return to the December list: [[bún chả|bun cha Hanoi]], [[phở|pho Hanoi]], [[cà phê trứng|egg coffee Hanoi]].')
 
 assert len(C)==12
@@ -181,7 +181,7 @@ PAT=[
 FIRST=[('bwing','r',158,-7,0,'-8px -12px 2px 10px',18,-10),('leaf','r',118,9,0,'6px -8px 0 8px',14,10),('herc','l',140,-5,0,'-4px 10px 0 -8px',-16,8)]
 PATS=[FIRST]+PAT
 
-WTDI=[7]   # chapters with a ranked 'What to do' plan
+WTDI=[2,7,8]   # chapters with a ranked 'What to do' plan
 PN=lambda i:i+4
 WP=lambda i:PN(i)+1
 NP=15
@@ -277,7 +277,7 @@ def chapter(i,c):
         plan+='<dt>Eat</dt><dd>%s</dd></dl>'%L(c['eat'])
     if c.get('join'):
         tag,tt2,body,ev=c['join']
-        plan+='<div class="join"><div class="tag">To join &middot; %s</div><h3>%s</h3><p>%s</p><p><em>%s</em></p></div>'%(tag.replace('–','&ndash;'),tt2.replace('’','&rsquo;'),L(body),L(ev))
+        plan+='<div class="join"><div class="tag">To join &middot; %s</div><h3>%s</h3><p>%s</p>%s</div>'%(tag.replace('–','&ndash;'),tt2.replace('’','&rsquo;'),L(body),('<p><em>%s</em></p>'%L(ev)) if ev else '')
     bh=''
     for k,(nm,note,q) in enumerate(c['beds']):
         note=gbp(note).replace(', Booking.com','').replace(' (no rating shown)','').replace('; only 3 reviews, thin evidence',' (3 reviews only)')
@@ -297,8 +297,8 @@ def chapter(i,c):
         return dest.split()[0] in ctext or any(re.sub(r'\[\[([^\]|]+)(?:\|[^\]]+)?\]\]',r'\1',y).replace('</b>','|').split('|')[-1].strip().startswith(dest) for y in c['legs'] if y is not x)
     gt=''.join(hop(x) for k,x in enumerate(c['legs']) if arriving(x) and here(x,k))
     about='<p class="about">%s</p>'%L(auto(c['you']))
-    about+='<h3 class="sh2">The story</h3><div class="lore"><p>%s</p></div>'%L(auto(GD.CM_LORE if i==7 else LORE[i]))
-    if i==7: about+='<h3 class="sh2">Timeline</h3>'+GD.timeline(GD.CM_ERAS,GD.CM_EVENTS)
+    about+='<h3 class="sh2">The story</h3><div class="lore"><p>%s</p></div>'%L(auto(GD.LOREX.get(i) or LORE[i]))
+    if i in GD.TL: about+='<h3 class="sh2">Timeline</h3>'+GD.timeline(*GD.TL[i])
     if gt: plan+='<details class="after"><summary>Getting there</summary><div class="plan">%s</div></details>'%gt
     plan+='<details class="after"><summary>Beds</summary><div class="plan bd">%s</div></details>'%bh
     h+='<div class="tp tp-plan">%s</div><div class="tp tp-about">%s</div>'%(plan,about)

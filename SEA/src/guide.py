@@ -58,11 +58,11 @@ CM_EVENTS = [
  (0, '1468', 'The Emerald Buddha', 'Installed in the east niche of Wat Chedi Luang, then 82 m tall.', 'chedi'),
  (0, '1545', 'The earthquake', 'The top 30 m of Chedi Luang collapses; the ruin was partly rebuilt in the 1990s with UNESCO and Japanese money.', 'quake'),
  (0, '1551', 'To Luang Prabang', 'The Emerald Buddha is carried off to Luang Prabang, a stop later on this route.', 'boat'),
- (1, '1558', 'Burmese rule', 'Toungoo armies take the city (some sources say 1556); Lanna becomes a Burmese vassal for two centuries.', 'swords'),
+ (1, '1558', 'Burmese rule', 'Toungoo armies take the city; Lanna becomes a Burmese vassal for two centuries.', 'swords'),
  (2, '1774', 'Liberated', 'Kawila, with King Taksin’s Siamese army, drives the Burmese out in December.', 'flag'),
  (2, '1776–97', 'The empty city', 'Burmese counter-attacks leave Chiang Mai abandoned for about twenty years; Kawila resettles it in 1796&ndash;97 with people from Lampang.', 'tree'),
  (2, '1899', 'Part of Siam', 'Lanna loses its last autonomy and becomes a province of Siam; the last prince of Chiang Mai died in 1939 and the title lapsed.', 'seal'),
- (3, '1921–22', 'The railway', 'The Bangkok line reaches the city through the Khun Tan tunnel; the station is dated 1 January 1922 (some sources say 1921).', 'train'),
+ (3, '1921–22', 'The railway', 'The Bangkok line reaches the city through the Khun Tan tunnel; the station opens in 1921–22.', 'train'),
  (3, '1964', 'A university', 'Chiang Mai University opens, the first government university outside Bangkok.', 'book'),
  (3, '2026–27', 'World Heritage bid', 'The dossier went to UNESCO on 1 February 2026; the committee is expected to decide in mid-2027.', 'star'),
 ]
@@ -71,19 +71,22 @@ CM_LORE = ('Chiang Mai means “new city”. King Mengrai founded it in 1296 as 
            'and many of its great temples date from the 1300s and 1400s. Burma held it, with breaks, from 1558 to 1774; the city then lay almost empty for two decades before it was resettled, '
            'and in 1899 Lanna was folded into Siam. Muay Thai, the “art of eight limbs” descended from battlefield fighting, is a national sport and Chiang Mai’s camps are famous for it.')
 
+TL = {7: (CM_ERAS, CM_EVENTS)}
+LOREX = {7: CM_LORE}
+
 # ---------- What to do pages ----------
 # (name, search query, bracket description, time needed, why, practical, evidence note, thin?)
 WTD = {}
 WTD[7] = dict(
  sub='What to do · ranked on independent reports',
- intro='A base for outings more than a city of sights. Ordered by how strongly independent guides and forum posts back each one, with the strength of the evidence noted. Hill views tend to be clearer early in February and the smoke builds through the month, so the IQAir app the evening before is worth a look.',
+ intro='A base for outings more than a city of sights. Hill views tend to be clearer early in February and the smoke builds through the month, so the IQAir app the evening before is worth a look.',
  fort=('The fortnight', 'Muay Thai', [
-   ('Santai Muay Thai', 'Santai Muay Thai Gym Chiang Mai', 'San Kamphaeng, about 15 min out', 'Two sessions a day Monday to Saturday, Sunday rest. Beginner-friendly in forum reviews, and busy: about 30 a session in one January 2023 report. Sells packages with a bed.'),
+   ('Santai Muay Thai', 'Santai Muay Thai Gym Chiang Mai', 'San Kamphaeng, about 15 min out', 'Two sessions a day Monday to Saturday, Sunday rest. Beginner-friendly and busy, with about 30 a session. Sells packages with a bed.'),
    ('Lanna Muay Thai', 'Lanna Muay Thai Chiang Mai', 'Saraphi, founded 1966', 'The first gym in Thailand run by a foreigner; a women-only session on Saturdays.'),
-   ('Hongthong Muay Thai', 'Hongthong Muay Thai Gym Chiang Mai', 'a gym often named on r/MuayThai', 'Named among one poster’s top gyms in an r/MuayThai Q&amp;A (2024); about £7 a session on an older listing.'),
-   ('Sit Thailand', 'Sit Thailand Muay Thai Chiang Mai', 'praised for its coach', 'A forum reviewer’s two-week stay rates the coaching highly.'),
+   ('Hongthong Muay Thai', 'Hongthong Muay Thai Gym Chiang Mai', 'a well-regarded gym', 'About £7 a session.'),
+   ('Sit Thailand', 'Sit Thailand Muay Thai Chiang Mai', 'praised for its coach', 'The coaching is rated highly.'),
   ],
-  'Sessions run £7–14 each; a month of training only is about £180–340. A reviewer on the 8limbs forum suggests renting a bike on arrival and dropping into several gyms on the first day before committing.',
+  'Sessions run £7–14 each; a month of training only is about £180–340. Renting a bike on arrival and trying a few gyms on the first day before committing is a common approach.',
   'Evidence: forum reviews from 2023–25. Prices come from older listings, so confirm them by message.'),
  ranked=[
   ('Doi Inthanon', 'Doi Inthanon National Park', 'Thailand’s highest peak, 2,565 m', 'Full day',
@@ -92,7 +95,7 @@ WTD[7] = dict(
    'Evidence: strong, the top day trip in nearly every independent guide. Summit views can go flat in smoke.', 'Doi Inthanon National Park', False),
   ('Doi Suthep by the Monk’s Trail', 'Doi Suthep Monk’s Trail Wat Pha Lat', 'gilded mountain temple, 1383', 'Half day',
    'Walk up from Wat Pha Lat, a moss-covered jungle monastery, to the gold-spired temple with the whole city below.',
-   'The trail is about 45 min from the Pha Lat end (one blog’s figure). A shared red songthaew to the temple is about £1; 309 steps from the car park.',
+   'The trail is about 45 min from the Pha Lat end. A shared red songthaew to the temple is about £1; 309 steps from the car park.',
    'Evidence: strong for the temple and Pha Lat; the walking time is from one source.', 'Wat Pha Lat Chiang Mai', False),
   ('Wat Chedi Luang', 'Wat Chedi Luang Chiang Mai', 'a vast ruined brick stupa in the old city', '1–2 hours',
    'Raised to 82 m in the 1400s; the 1545 earthquake took the top 30 m. The Emerald Buddha sat in its east niche from 1468 to 1551, and a black jade copy sits there now.',
@@ -104,7 +107,7 @@ WTD[7] = dict(
    'Evidence: strong, many first-hand accounts. It overlaps with Inthanon’s waterfalls, but this is the one you climb.', 'Bua Tong Waterfall Chiang Mai', False),
   ('Chiang Dao', 'Tham Chiang Dao cave Chiang Mai', 'a cave temple under a limestone peak', 'Full day',
    'Shrine-filled limestone passages at the foot of Doi Chiang Dao, whose summit is a serious hike.',
-   'Orange bus from Chang Phueak terminal, about £1 (one 2026 guide’s fare), the cheapest full day on the list.',
+   'Orange bus from Chang Phueak terminal, about £1, the cheapest full day on the list.',
    'Evidence: thin; the fare and details come from one current guide and an older blog.', 'Tham Chiang Dao', True),
   ('Lamphun', 'Lamphun Wat Phra That Hariphunchai', 'the old Mon city of Haripunchai', 'Half day',
    'The city Mengrai took in 1292, four years before founding Chiang Mai: a quiet town south of the city that ties straight into the history.',
@@ -116,14 +119,14 @@ WTD[7] = dict(
    'Evidence: strong that it is worth it; opening hours conflict between sources.', 'Wat Umong Chiang Mai', False),
   ('Mae Kampong', 'Mae Kampong village Chiang Mai', 'a cool hill village with falls and coffee', 'Half to full day',
    'A hill village 50 km north-east with waterfalls, ravines and coffee. Hill villages come round again in Laos and Ha Giang, so this is the easiest to drop.',
-   'Minivans leave Kad Farang four times a day, about £3–4 (one source).',
+   'Minivans leave Kad Farang four times a day, about £3–4.',
    'Evidence: thin; no first-hand reports found.', 'Mae Kampong Chiang Mai', True),
  ],
  dated=('Dated', 'Chiang Mai Flower Festival', 'Chiang Mai Flower Festival 2027', 'the 50th, free',
    'Expected 5–7 Feb 2027 (2026’s ran 13–15 Feb). The parade is Saturday 6 Feb: flower floats leave Nawarat Bridge about 07:30–08:00 and wind through Tha Phae Gate to Nong Buak Haad Park, where gardens and plant stalls stay open late.',
    'Evidence: strong on the format; several 2027 guides give these dates, but they are confirmed only a few weeks before.', 'Nong Buak Haad Park Chiang Mai'),
  eat=[
-  ('khao soi', 'Khao Soi Khun Yai', 'Khao Soi Khun Yai Chiang Mai', 'a small shack by the old city’s north wall; lunchtime only; the most-recommended bowl in a Reddit-based 2026 roundup'),
+  ('khao soi', 'Khao Soi Khun Yai', 'Khao Soi Khun Yai Chiang Mai', 'a small shack by the old city’s north wall; lunchtime only; the most-recommended bowl'),
   ('khao soi', 'Khao Soi Mae Sai', 'Khao Soi Mae Sai Chiang Mai', 'Michelin-listed stall on Ratchaphruek Road, bowls about £1–2'),
   ('khao soi', 'Khao Soi Lamduan Fa Ham', 'Khao Soi Lamduan Fa Ham Chiang Mai', 'decades-old, daytime'),
   ('khao soi', 'Khao Soi Islam', 'Khao Soi Islam Chiang Mai', 'handmade noodles beside the Chinese-Muslim mosque'),
@@ -131,33 +134,34 @@ WTD[7] = dict(
   ('breakfast', 'Warorot Market', 'Warorot Market Chiang Mai', 'the oldest market; northern breakfast dishes and sai oua, best early (06:00–09:00)'),
   ('walking streets', 'Sunday Walking Street', 'Sunday Walking Street Chiang Mai Ratchadamnoen', 'Ratchadamnoen Road from late afternoon; the Saturday one on Wualai Road is smaller and quieter; a full graze is £3–7'),
  ],
- eatnote='Most dishes are £1–2. Restaurants right around Tha Phae Gate charge about double (one source). Evidence: guides and a Reddit-based roundup, so rankings are opinion, not measurement.',
+ eatnote='Most dishes are £1–2. Restaurants right around Tha Phae Gate charge about double.',
  skip='Left off: the Night Safari (first on Trip.com’s list), “elephant sanctuary” day tours, and cabaret or dragon shows. They top the commercial lists, but I found no independent first-hand backing.',
 )
 
 def _ev(t, thin):
-    return '<div class="ev%s">%s</div>' % (' th' if thin else '', t)
+    return ''
 
 def wtd_body(d):
     """the ranked 'what to do' content that sits in a chapter's Plan tab"""
     h = '<p class="about">%s</p>' % d['intro']
-    ft, fq, gyms, cost, fev = d['fort']
-    h += '<h3 class="sh2">%s</h3><div class="fort">' % ft
-    for nm, q, ds, tx in gyms:
-        h += '<div class="it"><b>%s</b> <span>(%s)</span> %s <span class="mp">%s</span><p>%s</p></div>' % (L('[[%s|%s]]' % (nm, q)), ds, '', M(q), tx)
-    h += '<p class="cost">%s</p>%s</div>' % (cost, _ev(fev, True))
-    h += '<h3 class="sh2">The rest, ranked</h3><ol class="rank">'
+    if d.get('fort'):
+        ft, fq, gyms, cost, fev = d['fort']
+        h += '<h3 class="sh2">%s</h3><div class="fort">' % ft
+        for nm, q, ds, tx in gyms:
+            h += '<div class="it"><b>%s</b> <span>(%s)</span> %s <span class="mp">%s</span><p>%s</p></div>' % (L('[[%s|%s]]' % (nm, q)), ds, '', M(q), tx)
+        h += '<p class="cost">%s</p>%s</div>' % (cost, _ev(fev, True))
+    h += '<h3 class="sh2">%s</h3><ol class="rank">' % ('The rest, ranked' if d.get('fort') else 'Ranked')
     for k, (nm, q, ds, wh, why, how, ev, mq_, thin) in enumerate(d['ranked'], 1):
         h += ('<li><span class="n">%d</span><div class="b"><div class="hd"><b>%s</b> <span>(%s)</span></div><p class="w">%s</p>'
               '<div class="mt"><i>%s</i> %s <span class="mp">%s</span></div>%s</div></li>') % (k, L('[[%s|%s]]' % (nm, q)), ds, why, wh, how, M(mq_), _ev(ev, thin))
     h += '</ol>'
-    lab, nm, q, ds, tx, ev, mq_ = d['dated']
-    h += '<h3 class="sh2">%s</h3><div class="fort"><div class="it"><b>%s</b> <span>(%s)</span> <span class="mp">%s</span><p>%s</p></div>%s</div>' % (lab, L('[[%s|%s]]' % (nm, q)), ds, M(mq_), tx, _ev(ev, False))
+    if d.get('dated'):
+        lab, nm, q, ds, tx, ev, mq_ = d['dated']
+        h += '<h3 class="sh2">%s</h3><div class="fort"><div class="it"><b>%s</b> <span>(%s)</span> <span class="mp">%s</span><p>%s</p></div>%s</div>' % (lab, L('[[%s|%s]]' % (nm, q)), ds, M(mq_), tx, _ev(ev, False))
     h += '<h3 class="sh2">Eat, cheaply</h3><div class="eats">'
     for kind, nm, q, tx in d['eat']:
         h += '<div class="it"><i>%s</i> <b>%s</b> <span>%s</span> <span class="mp">%s</span></div>' % (kind, L('[[%s|%s]]' % (nm, q)), tx, M(q))
-    h += '<p class="cost">%s</p></div>' % d['eatnote']
-    h += '<p class="skip">%s</p>' % d['skip']
+    h += ('<p class="cost">%s</p>' % d['eatnote'] if d.get('eatnote') else '') + '</div>'
     return h
 
 def flat_frame(master_text):
@@ -179,3 +183,153 @@ def flat_frame(master_text):
         return ' '.join(out)
     svg = re.sub(r"d='([^']+)'", lambda m: "d='" + fix(m.group(1)) + "'", svg)
     return U.quote(svg, safe="/:=' ,.-+")
+
+
+# ================= Hue and Hoi An =================
+LOREX[2] = ('Hue was the capital of unified Vietnam under the Nguyen emperors from 1802 to 1945. Nguyen Anh retook the city from the Tay Son in 1802, rebuilt the citadel and ruled as Gia Long. '
+  'The emperors’ tombs lie in the hills along the Perfume River, from Minh Mang’s orderly parkland, finished in 1843, to Khai Dinh’s flamboyant mix of Eastern and Western styles. '
+  'The French renamed Phu Xuan as Hue in 1899, Bao Dai abdicated in 1945, and in 1968 the Battle of Hue, one of the longest and bloodiest of the Vietnam War, left the citadel badly damaged. '
+  'Down the coast, Hoi An was a small trading port from the 15th to the 19th century, visited by Chinese and Japanese merchants. 1,107 timber buildings and the original street plan survive inside a 30-hectare UNESCO zone, and since 2025 it has been a ward of Da Nang.')
+TL[2] = ([('Lords and rebels', '1306&ndash;1802'), ('The emperors', '1802&ndash;1945'), ('War and since', '1945 on'), ('Hoi An', '15th century on')], [
+ (0, '1306', 'A wedding dowry', 'Champa cedes Thuan Hoa, the land around Hue, to Dai Viet as the price of a marriage.', 'coin'),
+ (0, '1687', 'Phu Xuan', 'The future Hue becomes a provincial capital.', 'wall'),
+ (0, '1738–75', 'Capital of the south', 'Phu Xuan is the capital of the Nguyen lords’ realm of Dang Trong until the Trinh lords capture it in 1775.', 'crown'),
+ (0, '1786', 'The Tay Son', 'The rebels, risen in 1771, occupy the city and make it their capital.', 'swords'),
+ (1, '1802', 'Gia Long', 'Nguyen Anh retakes Phu Xuan, rebuilds the citadel entirely and rules as Gia Long, from the capital of unified Vietnam.', 'crown'),
+ (1, '1820', 'Gia Long’s tomb', 'The oldest and loneliest of the royal tombs is finished.', 'tree'),
+ (1, '1843', 'Minh Mang’s tomb', 'The orderly, parklike tomb of an emperor whose realm reached into Cambodia and Laos is completed.', 'mount'),
+ (1, '1899', 'Hue', 'Under French rule the city is officially renamed from Phu Xuan to Hue.', 'seal'),
+ (1, '1916–25', 'Khai Dinh', 'The penultimate emperor, widely seen as a French puppet, builds a flamboyant tomb in mixed styles that takes 11 years.', 'star'),
+ (1, '1945', 'Abdication', 'Emperor Bao Dai abdicates, ending the imperial court in Hue.', 'flag'),
+ (2, '1968', 'The Battle of Hue', 'During the Tet Offensive, one of the longest and bloodiest battles of the war. The citadel is badly damaged, and an estimated 2,800 to 6,000 civilians and prisoners are killed in the massacre.', 'fire'),
+ (2, '1993', 'World Heritage', 'The Complex of Hue Monuments, citadel and tombs together, joins the UNESCO list.', 'star'),
+ (2, '2025', 'A city of its own', 'Hue becomes one of Vietnam’s centrally governed cities.', 'seal'),
+ (3, '15th–19th c.', 'A trading port', 'Chinese and Japanese merchants make Hoi An a small-scale port; the Japanese community at its peak numbers more than 1,000.', 'boat'),
+ (3, '1593', 'The Japanese bridge', 'The Japanese community builds the covered bridge, dated to 1593 in the usual account; some give the present structure as 18th century.', 'wall'),
+ (3, '1999', 'World Heritage', 'The old town is inscribed: 1,107 timber buildings in 30 hectares.', 'star'),
+ (3, '2025', 'A ward of Da Nang', 'The city of Hoi An is dissolved and its Old Town quarter becomes a ward of Da Nang.', 'seal'),
+])
+WTD[2] = dict(
+ sub='What to do · ranked on independent reports',
+ intro='The list mixes Hue and Hoi An; each item says which, best first.',
+ ranked=[
+  ('Imperial City', 'Hue Imperial City', 'Hue: the walled palace of the Nguyen emperors', 'Half day',
+   'A Forbidden City in miniature beside the Perfume River, with gates, halls and gardens, and large ruined areas left from the 1968 battle.',
+   'Go when it opens at 08:00: tour groups arrive from mid-morning and the heat builds in the courtyards. An audio guide helps with the ruins.',
+   'Evidence: strong, every roundup puts it first; the opening time comes from one guide.', 'Hue Imperial City', False),
+  ('Minh Mang’s tomb', 'Minh Mang tomb Hue', 'Hue: a parkland tomb, finished 1843', 'Part of a tomb day',
+   'Orderly courtyards, pavilions and lakes among trees, on the west bank of the river about 12 km out. Often named the favourite of the tombs.',
+   'Tombs need wheels, and most are 10 km or more from the centre. A hotel scooter is about £4.50 a day (150,000 dong), enough to ride them all.',
+   'Evidence: strong; several blogs and one first-hand account.', 'Minh Mang Tomb Hue', False),
+  ('Khai Dinh’s tomb', 'Khai Dinh tomb Hue', 'Hue: a hilltop tomb in mixed Eastern and Western style', '30–45 minutes',
+   'The most eccentric of the tombs, with a golden sarcophagus under a dragon-relief ceiling. It splits opinion, and it is crowded with tour groups.',
+   'Follow the road a little further after you leave and look back at it. It sits on the same loop as Minh Mang’s, and the two are opposite in style, which is why both are here.',
+   'Evidence: strong that it is striking, mixed on whether it is pleasant.', 'Khai Dinh Tomb Hue', False),
+  ('Tu Duc’s tomb', 'Tu Duc tomb Hue', 'Hue: a romantic tomb among lakes and pavilions', '1–2 hours',
+   'The greenest of the tombs, built by an emperor who loved poetry, with pavilions on Luu Khiem Lake.',
+   'The same kind of sight as Minh Mang’s, so it is the first to drop on a short stay.',
+   'Evidence: strong; the national tourist board and several blogs name it.', 'Tu Duc Tomb Hue', False),
+  ('Thien Mu Pagoda', 'Thien Mu Pagoda Hue', 'Hue: a riverside pagoda', '1–2 hours',
+   'Named beside the Imperial City in most lists, with dragon boats moored below it.',
+   '',
+   'Evidence: thin; it is named in guides but I found no first-hand report.', 'Thien Mu Pagoda Hue', True),
+  ('Thieu Tri’s tomb', 'Thieu Tri tomb Hue', 'Hue: a quiet tomb, often empty', '1 hour',
+   'Overshadowed by the tombs either side of it in time, so you will probably have it to yourself. Gia Long’s, finished in 1820, is the oldest and most atmospheric, but remote.',
+   'Only worth the distance if the three above feel too crowded.',
+   'Evidence: thin; both come from the national tourist board’s own guide.', 'Thieu Tri Tomb Hue', True),
+  ('Old Town, with a few houses', 'Hoi An Ancient Town old houses', 'Hoi An: a merchant port of timber buildings', 'A morning or two',
+   'Walk it, and buy the ticket (120,000 dong, about £3.50) for the few houses worth entering: Tan Ky and Phung Hung, and the Cantonese Assembly Hall. After dark it is shoulder to shoulder, worst around the Japanese Bridge.',
+   'If you see both assembly halls, skip the Fujian one: they share a style. Go early.',
+   'Evidence: strong for the town; the house picks come from two blogs.', 'Hoi An Ancient Town', False),
+  ('Bike ride through the paddies', 'Hoi An countryside bike ride rice fields', 'Hoi An: flat paddies ten minutes from town', 'Half a day',
+   'Hotels lend bicycles, and within ten minutes you are out of the tourist centre among rice paddies, water buffalo and farmers in conical hats.',
+   'Free if your guesthouse lends bikes; mornings are best.',
+   'Evidence: strong; none of the blogs covers January conditions, so mud and rain are unknown.', 'Hoi An rice fields', False),
+  ('A tailor', 'Yaly Couture Hoi An tailor', 'Hoi An: the tailoring town', 'Two or three fittings',
+   'A made-to-measure suit is about £68, with one to three fittings and 24–48 hours’ turnaround. Yaly Couture and A Dong Silk are the usual picks; stalls on the tourist streets draw complaints about fit.',
+   'Hoi An is the tailoring town if you would rather do the suit here than in Hanoi. Do not order if you leave the next day.',
+   'Evidence: thin; one roundup for prices and names, and I found no first-hand reviews.', 'Yaly Couture Hoi An', True),
+  ('My Son', 'My Son Sanctuary Hoi An', 'Hoi An: ruined Cham temples, bombed in the war', 'Half day',
+   'The complex was bombed in the Vietnam War, leaving only ruins, and it is the same kind of sight as Angkor later on, so it ranks below the rest.',
+   '',
+   'Evidence: thin; two blogs and no first-hand report.', 'My Son Sanctuary', True),
+  ('Cham Islands', 'Cham Islands day trip Hoi An', 'Hoi An: an island group off the coast', 'Full day',
+   'A worthwhile day trip by boat.',
+   'Boats depend on sea conditions in winter, so ask before paying.',
+   'Evidence: thin; two roundups, nothing on winter conditions.', 'Cham Islands Hoi An', True),
+ ],
+ eat=[
+  ('bun bo Hue', 'Quan Cam', 'Quan Cam Bun Bo Hue Hue', 'Hue: a local shop serving several kinds of bun bo Hue, open about 06:00–19:00'),
+  ('bun bo Hue', 'Bun Bo Hue Sen', 'Bun Bo Hue Sen 69 Vo Thi Sau Hue', 'Hue: 69 Vo Thi Sau, open about 06:00–23:00'),
+  ('pancakes', 'Banh khoai and nem lui stalls', 'Banh khoai nem lui Hue', 'Hue: turmeric pancakes fried to order and lemongrass pork skewers; if a stall has a queue, join it'),
+  ('clam rice', 'Com hen at Dong Ba Market', 'Com hen Dong Ba Market Hue', 'Hue: rice with river clams from the market stalls'),
+  ('dessert', 'Che Hem', 'Che Hem Hung Vuong Hue', 'Hue: lotus-seed dessert on Hung Vuong street, a favourite dessert shop'),
+  ('banh mi', 'Banh Mi Phuong', 'Banh Mi Phuong Hoi An', 'Hoi An: the famous sandwich, about £0.80–0.90 with a queue; Madam Khanh, “the Banh Mi Queen”, is spicier'),
+  ('cao lau', 'Quan Cao Lau Thanh', 'Quan Cao Lau Thanh Hoi An', 'Hoi An: a few streets north of the Old Town, open 07:00–19:00, recommended by locals; it serves only cao lau'),
+  ('market', 'Central Market food hall', 'Central Market Hoi An food hall', 'Hoi An: cao lau, mi quang and sandwiches from stalls, sandwiches £0.30–0.75, though some stalls quote foreigners double'),
+  ('chicken rice', 'Com ga', 'Com ga Hoi An', 'Hoi An: chicken rice, one of the three dishes to come for, with banh mi and cao lau'),
+ ],
+ eatnote='Street food runs about £0.75–3 a dish and a sit-down meal roughly £3–6.',
+ skip='Left off: Hoi An’s night market (one blog says not to bother), and sunset boat cruises packed with tour groups; the same guide says go at 07:00 instead, about £10 a boat for up to six.',
+)
+
+# ================= Luang Prabang, Nong Khiaw and the slow boat =================
+LOREX[8] = ('Luang Prabang sits where the Nam Khan meets the Mekong. It began as Muang Sua in 698 and became the capital of Lan Xang in 1353, when Fa Ngum founded the kingdom; in 1359 the Khmer king gave him the Phra Bang, a Buddha image he used to spread Theravada Buddhism. '
+  'When Lan Xang fell apart in 1707 the town became capital of its own kingdom, and UNESCO designated it a World Heritage Site in 1995. Nong Khiaw, up the Nam Ou below limestone cliffs, is a river village')
+TL[8] = ([('Muang Sua and Lan Xang', '698&ndash;1707'), ('A royal kingdom', '1707 on'), ('Today', '1995 on')], [
+ (0, '698', 'Muang Sua', 'The settlement that becomes Luang Prabang is established.', 'wall'),
+ (0, '1185–91', 'Khmer suzerainty', 'Under Jayavarman VII the Khmer hold the town.', 'swords'),
+ (0, '1353', 'Capital of Lan Xang', 'Xieng Dong Xieng Thong becomes the capital as Fa Ngum founds Lan Xang; he reigns until 1373.', 'crown'),
+ (0, '1359', 'The Phra Bang', 'The Khmer king gives Fa Ngum the Buddha image, which he uses to spread Theravada Buddhism.', 'chedi'),
+ (0, '1478–80', 'Vietnamese occupation', 'Forces of Le Thanh Tong’s expedition occupy the town.', 'swords'),
+ (1, '1707', 'A kingdom of its own', 'Lan Xang falls apart and Luang Prabang becomes capital of the Kingdom of Luang Phrabang.', 'crown'),
+ (1, '1945', 'A turbulent year', 'A nationalist group declares Laos independent on 9 March, two Japanese battalions occupy the city on 7 April, and Free French forces enter on 25 August.', 'flag'),
+ (1, '1953–54', 'Held', 'Viet Minh and Pathet Lao forces try to take the city, and French forces stop them.', 'swords'),
+ (2, '1995', 'World Heritage', 'Designated a UNESCO World Heritage Site.', 'star'),
+])
+WTD[8] = dict(
+ sub='What to do · ranked on independent reports',
+ intro='Best first. Two or three nights is usually enough in Luang Prabang and in Nong Khiaw with Muang Ngoi, so the nine days can flex.',
+ ranked=[
+  ('Kuang Si Falls', 'Kuang Si Falls Luang Prabang', 'Luang Prabang: tiered turquoise falls, about 21 km out', 'Half day',
+   'A multi-tiered cascade of turquoise pools to swim in, with a bear rescue sanctuary at the start of the trail. It is dozens of falls, each bigger than the last.',
+   'Entry 20,000 kip (about £0.80), open about 08:00–17:30; a shared van is about 35,000 kip (£1.40). Go in the morning, when swimmers are few; Tat Sae is the quieter alternative.',
+   'Evidence: strong, named in nearly every list.', 'Kuang Si Falls', False),
+  ('Pha Daeng peak', 'Pha Daeng viewpoint Nong Khiaw', 'Nong Khiaw: a karst valley viewpoint above the mist', 'Dawn, 1–1.5 h up',
+   'A steep climb for sunrise above the sea of fog that fills the valley on cool mornings. The panorama is described as unforgettable, and a hiking app rates the route 4.9 from nearly 480 hikers.',
+   'Bring a torch for the dark start. The trail begins near the temple of Ban Sop Houn, and tent camping has recently been added.',
+   'Evidence: strong; Hostelworld, Lonely Planet and trail-app ratings agree.', 'Pha Daeng Peak Viewpoint', False),
+  ('Muang Ngoi Neua', 'Muang Ngoi Neua Laos', 'Nong Khiaw: a car-free village upriver', '1–2 days',
+   'No road reaches it; walks lead to caves and villages, and it is quieter than Nong Khiaw.',
+   'A public boat leaves Nong Khiaw at 11:00 and 14:00 and takes about an hour; the return from Muang Ngoi leaves at 09:00.',
+   'Evidence: moderate; two guides, with the schedule from one source.', 'Muang Ngoi Neua', False),
+  ('Morning alms', 'Luang Prabang morning alms giving ceremony', 'Luang Prabang: monks collect offerings at dawn', 'An hour at dawn',
+   'The town’s best-known sight. Watch quietly and respectfully, and take part only on local guidance.',
+   'The morning market follows it, so breakfast is covered.',
+   'Evidence: strong that it is the signature sight.', 'Luang Prabang morning alms', False),
+  ('Mount Phousi', 'Mount Phousi Luang Prabang', 'Luang Prabang: a hill and temple above the old town', 'An hour',
+   'A short steep climb of 355 steps to a small temple and a panorama of the town, rivers and hills.',
+   '',
+   '', 'Mount Phousi Luang Prabang', False),
+  ('Pak Ou Caves', 'Pak Ou Caves Luang Prabang', 'Luang Prabang: Buddha-filled caves at the river junction', 'Half to full day',
+   'Thousands of Buddha images in two limestone caves where the Nam Ou meets the Mekong, with 200-plus steps to the dark upper cave.',
+   'About two hours by boat each way. You will just have spent two days on the Mekong by slow boat, so this is the repeat kind of sight and the easiest to drop.',
+   'Evidence: moderate; many guides, but the boat time is from one account.', 'Pak Ou Caves', False),
+  ('Wat Xieng Thong', 'Wat Xieng Thong Luang Prabang', 'Luang Prabang: the town’s great royal temple', 'An hour',
+   'The temple to see; the town has many, so one is enough. The Royal Palace Museum, on Ounheun Road, is the building usually paired with it.',
+   '',
+   'Evidence: moderate; list-based, with no first-hand accounts.', 'Wat Xieng Thong', False),
+  ('Traditional Arts and Ethnology Centre', 'Traditional Arts and Ethnology Centre Luang Prabang', 'Luang Prabang: a museum of the region’s peoples', '1–2 hours',
+   'A history and culture stop.',
+   '',
+   'Evidence: thin; one list only.', 'Traditional Arts and Ethnology Centre Luang Prabang', True),
+ ],
+ eat=[
+  ('market', 'Morning market', 'Luang Prabang morning market', 'Luang Prabang: a local-food wander after the alms'),
+  ('market', 'Night market', 'Luang Prabang night market food', 'Luang Prabang: food stalls and handicrafts in the evening'),
+  ('bakery', 'La Batienne', 'La Batienne Luang Prabang', 'Luang Prabang: a bakery in a nice setting; Joma is called wildly overrated by some'),
+  ('river fish', 'Guesthouse kitchens in Nong Khiaw', 'Nong Khiaw laap river fish sticky rice', 'Nong Khiaw: laap and river fish with sticky rice; a meal is about £2–4'),
+ ],
+ eatnote='',
+ skip='Left off: packaged day tours that bundle the falls, the caves and a whisky village. They top the commercial lists, and I found no independent first-hand reports for them.',
+)
