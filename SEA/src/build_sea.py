@@ -1,4 +1,4 @@
-import re, os, shutil, sys, urllib.parse as U
+import re, os, shutil, sys, datetime, urllib.parse as U
 HERE=os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0,HERE)
 import sketches as SKM
@@ -512,9 +512,10 @@ svg+='</g>'
 svg+='</g>'
 # route
 rr=cr([G[n] for n in route_order[:-1]],t=.6)
-svg+='<path d="%s" stroke="%s" stroke-width="2" stroke-dasharray="5 4" stroke-linecap="butt" opacity=".95"/>'%(rr,INK)
+svg+='<path id="rt1" d="%s" stroke="%s" stroke-width="2" stroke-dasharray="5 4" stroke-linecap="butt" opacity=".95"/>'%(rr,INK)
 x0,y0=P(*G['Ha Giang']); x1,y1=P(*G['Hanoi'])
-svg+='<path d="M%.1f %.1f Q%.1f %.1f %.1f %.1f" stroke="%s" stroke-width="1.7" stroke-dasharray="5 4" stroke-linecap="butt" opacity=".75"/>'%(x0,y0,(x0+x1)/2+9,(y0+y1)/2,x1,y1,INK)
+svg+='<path id="rt2" d="M%.1f %.1f Q%.1f %.1f %.1f %.1f" stroke="%s" stroke-width="1.7" stroke-dasharray="5 4" stroke-linecap="butt" opacity=".75"/>'%(x0,y0,(x0+x1)/2+9,(y0+y1)/2,x1,y1,INK)
+import json as _js0
 # direction arrows along the route (sampled by arc length, kept clear of stop dots)
 def _cr_segs(pl,t=.6):
     q=[P(*x) for x in pl];out=[]
@@ -571,14 +572,6 @@ for nm,lo,la,dx,dy,an in [] and [('Bangkok',100.5,13.75,-6,4,'end'),('Nha Trang'
     x,y=P(lo,la)
     svg+='<g class="mk tw" data-x="%.1f" data-y="%.1f" transform="translate(%.1f %.1f)"><circle cx="0" cy="0" r="1.9" fill="#ecc58f" stroke="%s" stroke-width="1"/>'%(x,y,x,y,INK)+T(dx,dy,nm,7.8,BR,True,an,0,0,.95,True)+'</g>'
 svg+='</g>'
-off={'Hanoi':(9,4,'start'),'Ninh Binh':(-9,5,'end'),'Hue':(-9,14,'end'),'Hoi An':(10,-4,'start'),'Da Lat':(-8,4,'end'),'Saigon':(9,5,'start'),'Can Tho':(2,15,'middle'),'Chau Doc':(9,-5,'start'),'Phnom Penh':(-8,4,'end'),'Siem Reap':(-8,4,'end'),'Don Det':(9,-6,'start'),'Pakse':(-8,3,'end'),'Vientiane':(8,5,'start'),'Chiang Mai':(-4,17,'start'),'Chiang Khong':(0,0,'end'),'Luang Prabang':(8,16,'start'),'Nong Khiaw':(-9,4,'end'),'Dien Bien Phu':(-8,-3,'end'),'Sapa':(-8,-5,'end'),'Ha Giang':(0,-10,'middle')}
-big=('Hanoi','Hue','Da Lat','Saigon','Phnom Penh','Siem Reap','Pakse','Chiang Mai','Luang Prabang','Sapa','Ha Giang')
-for n,(lo,la) in G.items():
-    if n in ('Can Tho','Chau Doc','Vientiane','Chiang Khong','Dien Bien Phu'): continue
-    x,y=P(lo,la); dx,dy,an=off[n]; bg=n in big
-    lab='' if n=='Chiang Khong' else n
-    svg+='<a href="#p%d" class="mk pn" data-x="%.1f" data-y="%.1f" transform="translate(%.1f %.1f)"><circle cx="0" cy="0" r="7" fill="#000" fill-opacity="0" stroke="none"/><circle cx="0" cy="0" r="%s" fill="%s" stroke="%s" stroke-width="1.3"/><text class="hd %s" x="%.1f" y="%.1f" font-size="%s" text-anchor="%s" fill="%s" stroke="#ecc58f" stroke-width="3.2" stroke-opacity=".9" paint-order="stroke" %s>%s</text></a>'%(CP[n],x,y,x,y,'4.6' if bg else '3.4',INK if bg else '#ecc58f',INK,'cl' if bg else 'cs',dx,dy,'13.5' if bg else '10.5',an,INK,'' if bg else 'font-style="italic"',lab)
-# sights layer (positions approximate; shown when zoomed in)
 SIGHTS=[('Temple of Literature',105.836,21.028,4,(-3,-4,'end')),('Hoa Lo Prison',105.846,21.022,4,(-3,6,'end')),('Hoan Kiem Lake',105.853,21.029,4,(3,-4,'start')),
 ('Tam Coc',105.935,20.215,5,(3,3,'start')),('Hang Mua',105.929,20.226,5,(-3,-2,'end')),
 ('Imperial Citadel',107.578,16.469,6,(3,-3,'start')),('Khai Dinh tomb',107.590,16.400,6,(3,5,'start')),('Hoi An Old Town',108.328,15.877,6,(3,5,'start')),('An Bang Beach',108.358,15.909,6,(3,-2,'start')),
@@ -591,6 +584,23 @@ SIGHTS=[('Temple of Literature',105.836,21.028,4,(-3,-4,'end')),('Hoa Lo Prison'
 ('A1 Hill',103.016,21.386,13,(3,0,'start')),('Lao Chai to Ta Van',103.88,22.300,13,(3,5,'start')),('Fansipan',103.775,22.303,13,(-3,-2,'end')),
 ('Quan Ba',104.99,23.07,14,(-3,5,'end')),('Yen Minh',105.17,23.12,14,(-1,6,'middle')),('Dong Van',105.36,23.28,14,(3,-2,'start')),('Ma Pi Leng Pass',105.40,23.23,14,(3,5,'start')),('Lung Cu',105.32,23.36,14,(-3,-3,'end')),
 ('Singapore layover',103.82,1.35,15,(4,-4,'start'))]
+off={'Hanoi':(9,4,'start'),'Ninh Binh':(-9,5,'end'),'Hue':(-9,14,'end'),'Hoi An':(10,-4,'start'),'Da Lat':(-8,4,'end'),'Saigon':(9,5,'start'),'Can Tho':(2,15,'middle'),'Chau Doc':(9,-5,'start'),'Phnom Penh':(-8,4,'end'),'Siem Reap':(-8,4,'end'),'Don Det':(9,-6,'start'),'Pakse':(-8,3,'end'),'Vientiane':(8,5,'start'),'Chiang Mai':(-4,17,'start'),'Chiang Khong':(0,0,'end'),'Luang Prabang':(8,16,'start'),'Nong Khiaw':(-9,4,'end'),'Dien Bien Phu':(-8,-3,'end'),'Sapa':(-8,-5,'end'),'Ha Giang':(0,-10,'middle')}
+big=('Hanoi','Hue','Da Lat','Saigon','Phnom Penh','Siem Reap','Pakse','Chiang Mai','Luang Prabang','Sapa','Ha Giang')
+for n,(lo,la) in G.items():
+    if n in ('Can Tho','Chau Doc','Vientiane','Chiang Khong','Dien Bien Phu'): continue
+    x,y=P(lo,la); dx,dy,an=off[n]; bg=n in big
+    lab='' if n=='Chiang Khong' else n
+    _c=C[CP[n]-4]; _top=[]
+    _lo,_la=G[n]
+    for _s in sorted([q for q in SIGHTS if q[3]==CP[n] and abs(q[1]-_lo)<.75 and abs(q[2]-_la)<.75],key=lambda q:(q[1]-_lo)**2+(q[2]-_la)**2)[:3]: _top.append(_s[0])
+    if len(_top)<2:
+        for _e in _c['see']:
+            _m=re.search(r'\[\[([^|\]]+)',_e)
+            if _m and not _e.startswith('Safety') and _m.group(1) not in _top: _top.append(_m.group(1).strip())
+    _nt=(datetime.date.fromisoformat(_c['to'])-datetime.date.fromisoformat(_c['frm'])).days
+    _dd=_c['d'].replace(' – ',' – ')+(' · %d night%s'%(_nt,'' if _nt==1 else 's') if _nt>0 else '')
+    svg+='<a href="#p%d" class="mk pn" data-n="%s" data-d="%s" data-t="%s" data-x="%.1f" data-y="%.1f" transform="translate(%.1f %.1f)"><circle cx="0" cy="0" r="7" fill="#000" fill-opacity="0" stroke="none"/><circle cx="0" cy="0" r="%s" fill="%s" stroke="%s" stroke-width="1.3"/><text class="hd %s" x="%.1f" y="%.1f" font-size="%s" text-anchor="%s" fill="%s" stroke="#ecc58f" stroke-width="3.2" stroke-opacity=".9" paint-order="stroke" %s>%s</text></a>'%(CP[n],n,_dd,'|'.join(x_.replace('"','') for x_ in _top[:3]),x,y,x,y,'4.6' if bg else '3.4',INK if bg else '#ecc58f',INK,'cl' if bg else 'cs',dx,dy,'13.5' if bg else '10.5',an,INK,'' if bg else 'font-style="italic"',lab)
+# sights layer (positions approximate; shown when zoomed in)
 svg+='<g class="L-sight">'
 SQ={'A1 Hill':'A1 Hill Dien Bien Phu','Hang Mua':'Hang Mua Ninh Binh','Crazy House':'Crazy House Da Lat','Datanla':'Datanla Falls Da Lat','Pha Daeng':'Pha Daeng peak Nong Khiaw','Muang Ngoi':'Muang Ngoi Neua','Royal Palace':'Royal Palace Phnom Penh','Cho Lon':'Cho Lon Saigon','Old city, Chiang Mai':'Chiang Mai old city','Singapore layover':'Singapore layover things to do','Imperial Citadel':'Hue Imperial Citadel','Khai Dinh tomb':'Khai Dinh tomb Hue','Lao Chai to Ta Van':'Lao Chai to Ta Van trek Sapa','Quan Ba':'Quan Ba Ha Giang','Yen Minh':'Yen Minh Ha Giang','Dong Van':'Dong Van Ha Giang','Lung Cu':'Lung Cu flag tower'}
 for nm,lo,la,pg_,(dx,dy,an) in SIGHTS:
@@ -613,7 +623,8 @@ svg+=T(qx+50,qy,'Route, Hanoi to Australia',10,BR,True,'middle',0,0,.95,False)
 fl=T(*P(109.9,5.0),'flight on',8,BR,True,'middle',0,0,.9,False)
 svg+=T(ax-3,ay-7,'to Australia',8.5,BR,True,'end',0,0,.95,True)
 _o=svg[:i_open]; _geo=svg[i_open:GEO_END]; _mk=svg[GEO_END:MK_END]; _st=svg[MK_END:]
-_ga='<g id="ga" fill="'+INK+'" stroke="#ecc58f" stroke-width=".7" stroke-opacity=".8" paint-order="stroke">'+''.join('<path class="ar" data-x="%.1f" data-y="%.1f" data-a="%.1f" d="M-3.6,-3.3L4.6,0L-3.6,3.3L-1.8,0Z" transform="translate(%.1f %.1f) rotate(%.1f) scale(.5)"/>'%(x,y,a,x,y,a) for x,y,a in ARR)+'</g>'
+_stp=_js0.dumps([[n]+[round(v,1) for v in P(*G[n])] for n in route_order[:-1]+['Hanoi']])
+_ga='<g id="ga" data-stops=\''+_stp.replace('"','&quot;')+'\' fill="'+INK+'" stroke="#ecc58f" stroke-width=".7" stroke-opacity=".8" paint-order="stroke">'+''.join('<path class="ar" data-x="%.1f" data-y="%.1f" data-a="%.1f" d="M-3.6,-3.3L4.6,0L-3.6,3.3L-1.8,0Z" transform="translate(%.1f %.1f) rotate(%.1f) scale(.5)"/>'%(x,y,a,x,y,a) for x,y,a in ARR)+'</g>'
 svg=_o+'<g id="gz"><g id="gb">'+_geo+_ga+'</g></g><g id="gm">'+_mk+'</g><g id="gs">'+_st+'</g>'+KEY+'</svg>'
 gm='https://www.google.com/maps/dir/'+'/'.join(U.quote_plus(n.replace('Don Det','Don Det, Laos').replace('Chau Doc','Chau Doc, Vietnam').replace('Hue','Hue, Vietnam')) for n in route_order if n not in ('Chiang Khong',))
 
@@ -629,12 +640,34 @@ zcss=''
 mapp=("""<div class="pg" id="p3"><section class="leaf fit"><div class="in"><div class="frame">
 <div class="run"><span>Southeast Asia</span><span>Map</span></div><h2 class="ch-title">The Map</h2>
 <input type="checkbox" class="ly" id="mo"><input type="checkbox" class="ly" id="ly-s" checked><input type="checkbox" class="ly" id="ly-t" checked><input type="checkbox" class="ly" id="ly-r" checked>
-<div class="mapbox">%s<div class="mapvp"><div class="mapin">%s</div><label for="mo" class="mbtn mopen">Open map</label><label for="mo" class="mbtn mclose">Close map</label><div class="mzoom"><button type="button" id="mzi" aria-label="Zoom in">+</button><button type="button" id="mzo" aria-label="Zoom out">&minus;</button></div><nav class="mlay"><label for="ly-s" class="chip l-s">Sights</label><label for="ly-t" class="chip l-t">Towns</label><label for="ly-r" class="chip l-r">Rivers</label></nav><a class="mapicon" href="%%s" aria-label="Open the route in Google Maps"><svg viewBox="0 0 64 52" fill="none" stroke="#34302d" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 14L22 8L42 14L58 8V40L42 46L22 40L6 46Z" fill="#f3c88f"/><path d="M22 8V40M42 14V46" stroke-width="1"/><path d="M42 14L58 8V40L42 46Z" fill="url(#hd)" stroke="none"/><path d="M10 38Q20 26 30 32T44 20" stroke-width="1" stroke-dasharray="2 2.4"/><path d="M46 12a6 6 0 1 1 12 0c0 6-6 12-6 12s-6-6-6-12z" fill="#fbd6a6"/><circle cx="52" cy="12" r="2"/></svg></a></div>
+<div class="mapbox">%s<div class="mapvp"><div class="mapin">%s</div><label for="mo" class="mbtn mopen">Open map</label><label for="mo" class="mbtn mclose">Close map</label><div class="mzoom"><button type="button" id="mplay" aria-label="Follow the route"><svg viewBox="0 0 24 24" width="22" height="22" fill="none"><path class="pa" d="M3 19c5-1 3-8 9-8s4 6 9 4" stroke="#34302d" stroke-width="1.4" stroke-dasharray="2.4 2.4" stroke-linecap="round"/><path class="pp" d="M8.5 4.5 16 9l-7.5 4.5z" fill="#34302d"/><path class="ps" d="M8 5h3v9H8zM13 5h3v9h-3z" fill="#34302d"/></svg></button><button type="button" id="mzi" aria-label="Zoom in">+</button><button type="button" id="mzo" aria-label="Zoom out">&minus;</button></div><nav class="mlay"><label for="ly-s" class="chip l-s">Sights</label><label for="ly-t" class="chip l-t">Towns</label><label for="ly-r" class="chip l-r">Rivers</label></nav><a class="mapicon" href="%%s" aria-label="Open the route in Google Maps"><svg viewBox="0 0 64 52" fill="none" stroke="#34302d" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 14L22 8L42 14L58 8V40L42 46L22 40L6 46Z" fill="#f3c88f"/><path d="M22 8V40M42 14V46" stroke-width="1"/><path d="M42 14L58 8V40L42 46Z" fill="url(#hd)" stroke="none"/><path d="M10 38Q20 26 30 32T44 20" stroke-width="1" stroke-dasharray="2 2.4"/><path d="M46 12a6 6 0 1 1 12 0c0 6-6 12-6 12s-6-6-6-12z" fill="#fbd6a6"/><circle cx="52" cy="12" r="2"/></svg></a></div>
 </div></div></div>%s</section></div>
 """)%(mz,svg,tabs('p3'))
 MAPCSS=zcss
 
 # ---------- assemble ----------
+
+FEATCSS='''
+.mstrip{display:none}
+#mo:checked~.mapbox .mstrip{display:block;position:fixed;left:0;right:0;bottom:0;z-index:6;padding:20px 20px calc(18px + env(safe-area-inset-bottom));background:linear-gradient(#efd2a6,#e6c08c);border-top:1px solid #8a6a43;box-shadow:0 -8px 22px rgba(60,35,10,.28);color:#34302d;text-align:left;text-decoration:none;transform:translateY(110%);transition:transform .4s cubic-bezier(.2,.85,.25,1);-webkit-tap-highlight-color:transparent}
+#mo:checked~.mapbox .mstrip.on{transform:none}
+#mo:checked~.mapbox .mstrip.bump{animation:mbump .7s .4s ease-in-out}
+@keyframes mbump{0%,100%{transform:none}40%{transform:translateY(-7px)}70%{transform:translateY(-2px)}}
+.mstrip b{display:block;font:400 25px/1.1 var(--disp,serif);letter-spacing:.01em}
+.mstrip i{display:block;font:italic 14px/1.4 var(--hand,serif);color:#6b5236;margin:2px 0 6px}
+.mstrip em{display:block;font:15px/1.4 var(--hand,serif);font-style:normal}
+.mstrip .x{position:absolute;top:8px;right:8px;width:34px;height:34px;font:26px/32px Georgia,serif;text-align:center;color:#6b5236}
+.mstrip::before{content:"";position:absolute;top:7px;left:50%;width:38px;height:4px;margin-left:-19px;border-radius:2px;background:rgba(80,50,20,.28)}
+.pn.sel circle:nth-of-type(2){stroke-width:2.8;fill:#8a2d1a}
+#mplay .ps{display:none}#mplay.on .ps{display:block}#mplay.on .pp,#mplay.on .pa{display:none}
+#trv .rg{fill:none;stroke:#8a2d1a;stroke-width:1.4;opacity:.6;animation:trvp 1.5s ease-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes trvp{0%{transform:scale(.6);opacity:.8}100%{transform:scale(1.9);opacity:0}}
+.rib{position:fixed;top:0;right:24px;z-index:900;min-height:96px;max-height:170px;width:38px;padding:14px 4px 26px;background:#8a2d1a;color:#f3dfb8;font:12px/1 var(--hand,serif);letter-spacing:.08em;text-transform:uppercase;writing-mode:vertical-rl;text-align:left;overflow:hidden;text-decoration:none;clip-path:polygon(0 0,100% 0,100% 100%,50% 88%,0 100%);animation:ribd .9s .5s cubic-bezier(.2,.9,.3,1.2) both}
+@keyframes ribd{from{transform:translateY(-110%)}to{transform:none}}
+html.dk .rib{display:none}
+.inkin path,.inkin ellipse,.inkin circle,.inkin line,.inkin polyline{stroke-dasharray:1 1!important;stroke-dashoffset:1;animation:inkd 1.7s cubic-bezier(.45,.05,.35,1) var(--d,0ms) both}
+@keyframes inkd{to{stroke-dashoffset:0}}
+'''
 HANDCSS='''
 
 @font-face{font-family:"Crimson Text";font-weight:400;font-style:normal;font-display:swap;src:url(FONTCRIMSON) format("woff")}
@@ -798,7 +831,7 @@ if os.environ.get('AGE'):
     OUT=os.environ['AGE']
 os.makedirs(OUT,exist_ok=True)
 html=html.replace('IMGFLY',b64('fly'))
-html=html.replace('</style></head>',HANDCSS+'</style></head>',1)
+html=html.replace('</style></head>',HANDCSS+FEATCSS+'</style></head>',1)
 
 # ---------- page turn (CSS only, sibling selectors) ----------
 import re as _r2
