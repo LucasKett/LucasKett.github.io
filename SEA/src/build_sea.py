@@ -627,7 +627,7 @@ mz=''
 chips=''
 zcss=''
 mapp=("""<div class="pg" id="p3"><section class="leaf fit"><div class="in"><div class="frame">
-<div class="run"><span>Southeast Asia</span><span>Map</span></div><h2 class="ch-title">Route</h2>
+<div class="run"><span>Southeast Asia</span><span>Map</span></div><h2 class="ch-title">The Map</h2>
 <input type="checkbox" class="ly" id="mo"><input type="checkbox" class="ly" id="ly-s" checked><input type="checkbox" class="ly" id="ly-t" checked><input type="checkbox" class="ly" id="ly-r" checked>
 <div class="mapbox">%s<div class="mapvp"><div class="mapin">%s</div><label for="mo" class="mbtn mopen">Open map</label><label for="mo" class="mbtn mclose">Close map</label><div class="mzoom"><button type="button" id="mzi" aria-label="Zoom in">+</button><button type="button" id="mzo" aria-label="Zoom out">&minus;</button></div><nav class="mlay"><label for="ly-s" class="chip l-s">Sights</label><label for="ly-t" class="chip l-t">Towns</label><label for="ly-r" class="chip l-r">Rivers</label></nav><a class="mapicon" href="%%s" aria-label="Open the route in Google Maps"><svg viewBox="0 0 64 52" fill="none" stroke="#34302d" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 14L22 8L42 14L58 8V40L42 46L22 40L6 46Z" fill="#f3c88f"/><path d="M22 8V40M42 14V46" stroke-width="1"/><path d="M42 14L58 8V40L42 46Z" fill="url(#hd)" stroke="none"/><path d="M10 38Q20 26 30 32T44 20" stroke-width="1" stroke-dasharray="2 2.4"/><path d="M46 12a6 6 0 1 1 12 0c0 6-6 12-6 12s-6-6-6-12z" fill="#fbd6a6"/><circle cx="52" cy="12" r="2"/></svg></a></div>
 </div></div></div>%s</section></div>
@@ -851,5 +851,36 @@ _d3=open(os.path.join(_D,'d3z.js'),'rb').read()
 for _k in ('CRIMSONBI','CRIMSONB','CRIMSONI','CRIMSON','CHORUS'):
     html=html.replace('FONT'+_k,_ext(open(os.path.join(_D,'fonts',_k.lower()+'.woff'),'rb').read(),'woff'))
 html=html.replace('<script>'+_d3.decode()+'</script>','<script src="%s"></script>'%_ext(_d3,'js'),1)
+# ---------- offline: manifest, icon, service worker ----------
+html=html.replace('<meta name="viewport" content="width=device-width, initial-scale=1">','<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><link rel="manifest" href="/SEA/manifest.webmanifest"><link rel="apple-touch-icon" href="/SEA/icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="SE Asia"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#241a12">',1)
+html=html.replace('</body>',"<script>if('serviceWorker' in navigator)addEventListener('load',function(){navigator.serviceWorker.register('/SEA/sw.js',{scope:'/SEA/'}).catch(function(){})})</script></body>",1)
 open(OUT+'/index.html','w').write(html)
+import json as _js
+from PIL import Image as _Im
+_lg=_Im.open(IMG+'/lotus_gold.webp').convert('RGBA')
+_ic=_Im.new('RGBA',(512,512),(36,26,18,255))
+_w=int(512*.66); _h=int(_w*_lg.size[1]/_lg.size[0]); _l=_lg.resize((_w,_h),_Im.LANCZOS)
+_ic.alpha_composite(_l,((512-_w)//2,(512-_h)//2))
+_ic.convert('RGB').save(OUT+'/icon-512.png'); _ic.convert('RGB').resize((192,192),_Im.LANCZOS).save(OUT+'/icon-192.png'); _ic.convert('RGB').resize((180,180),_Im.LANCZOS).save(OUT+'/icon.png')
+open(OUT+'/manifest.webmanifest','w').write(_js.dumps({'name':'Southeast Asia: Hanoi to Australia','short_name':'SE Asia','start_url':'/SEA/','scope':'/SEA/','display':'standalone','background_color':'#241a12','theme_color':'#241a12','icons':[{'src':'/SEA/icon-192.png','sizes':'192x192','type':'image/png'},{'src':'/SEA/icon-512.png','sizes':'512x512','type':'image/png'}]}))
+_files=sorted('/SEA/assets/'+f for f in os.listdir(_ad))+['/SEA/icon.png','/SEA/manifest.webmanifest']
+_ver=hashlib.md5((html+''.join(_files)).encode()).hexdigest()[:10]
+SW="""const V='sea-%s';
+const LOCAL=%s;
+const CDN=['https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.js'];
+self.addEventListener('install',e=>{e.waitUntil((async()=>{const c=await caches.open(V);
+  await Promise.allSettled(['/SEA/'].concat(LOCAL).map(u=>c.add(new Request(u,{cache:'reload'}))));
+  await Promise.allSettled(CDN.map(u=>fetch(new Request(u,{mode:'no-cors'})).then(r=>c.put(u,r))));
+  self.skipWaiting()})())});
+self.addEventListener('activate',e=>{e.waitUntil((async()=>{for(const k of await caches.keys())if(k!==V&&k.indexOf('sea-')===0)await caches.delete(k);await self.clients.claim()})())});
+function key(u){const x=new URL(u);return x.origin+x.pathname}
+self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET')return;const u=new URL(r.url);
+  const ok=u.origin===location.origin?u.pathname.indexOf('/SEA/')===0:u.href.indexOf('cdn.jsdelivr.net')>-1;if(!ok)return;
+  if(r.mode==='navigate'){e.respondWith((async()=>{const c=await caches.open(V);
+    try{const net=await Promise.race([fetch(r),new Promise((_,j)=>setTimeout(j,4000))]);if(net&&net.ok)c.put(key(r.url),net.clone());return net}
+    catch(_){return (await c.match(key(r.url)))||(await c.match('/SEA/'))||Response.error()}})());return}
+  e.respondWith((async()=>{const c=await caches.open(V);const hit=await c.match(r,{ignoreSearch:true});if(hit)return hit;
+    try{const net=await fetch(r);if(net&&(net.ok||net.type==='opaque'))c.put(r,net.clone());return net}catch(_){return Response.error()}})())});
+"""%(_ver,_js.dumps(_files))
+open(OUT+'/sw.js','w').write(SW)
 print('index.html',len(html))
