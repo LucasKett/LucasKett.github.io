@@ -138,35 +138,27 @@ WTD[7] = dict(
 def _ev(t, thin):
     return '<div class="ev%s">%s</div>' % (' th' if thin else '', t)
 
-def wtd_page(pid, roman, title, d, tabs_html):
-    h = '<div class="pg" id="p%d"><section class="leaf"><div class="in"><div class="frame ch2 wtd tall">' % pid
-    h += '<div class="run"><span>Southeast Asia</span><span>%s</span></div>' % roman
-    h += '<h2 class="ch-title">%s</h2><div class="ch-sub">%s</div>' % (title, d['sub'])
-    h += '<p class="about">%s</p>' % d['intro']
-    # the main block of the stay
+def wtd_body(d):
+    """the ranked 'what to do' content that sits in a chapter's Plan tab"""
+    h = '<p class="about">%s</p>' % d['intro']
     ft, fq, gyms, cost, fev = d['fort']
     h += '<h3 class="sh2">%s</h3><div class="fort">' % ft
     for nm, q, ds, tx in gyms:
         h += '<div class="it"><b>%s</b> <span>(%s)</span> %s <span class="mp">%s</span><p>%s</p></div>' % (L('[[%s|%s]]' % (nm, q)), ds, '', M(q), tx)
     h += '<p class="cost">%s</p>%s</div>' % (cost, _ev(fev, True))
-    # ranked
     h += '<h3 class="sh2">The rest, ranked</h3><ol class="rank">'
     for k, (nm, q, ds, wh, why, how, ev, mq_, thin) in enumerate(d['ranked'], 1):
         h += ('<li><span class="n">%d</span><div class="b"><div class="hd"><b>%s</b> <span>(%s)</span></div><p class="w">%s</p>'
               '<div class="mt"><i>%s</i> %s <span class="mp">%s</span></div>%s</div></li>') % (k, L('[[%s|%s]]' % (nm, q)), ds, why, wh, how, M(mq_), _ev(ev, thin))
     h += '</ol>'
-    # dated
     lab, nm, q, ds, tx, ev, mq_ = d['dated']
     h += '<h3 class="sh2">%s</h3><div class="fort"><div class="it"><b>%s</b> <span>(%s)</span> <span class="mp">%s</span><p>%s</p></div>%s</div>' % (lab, L('[[%s|%s]]' % (nm, q)), ds, M(mq_), tx, _ev(ev, False))
-    # food
     h += '<h3 class="sh2">Eat, cheaply</h3><div class="eats">'
     for kind, nm, q, tx in d['eat']:
         h += '<div class="it"><i>%s</i> <b>%s</b> <span>%s</span> <span class="mp">%s</span></div>' % (kind, L('[[%s|%s]]' % (nm, q)), tx, M(q))
     h += '<p class="cost">%s</p></div>' % d['eatnote']
     h += '<p class="skip">%s</p>' % d['skip']
-    h += '</div></div>%s</section></div>\n' % tabs_html
     return h
-
 
 def flat_frame(master_text):
     """The page frame art, with the top and bottom edges flattened, for very tall pages (the art is stretched to the page height, which exaggerates its wobble)."""

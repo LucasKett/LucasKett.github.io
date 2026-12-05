@@ -181,8 +181,8 @@ PAT=[
 FIRST=[('bwing','r',158,-7,0,'-8px -12px 2px 10px',18,-10),('leaf','r',118,9,0,'6px -8px 0 8px',14,10),('herc','l',140,-5,0,'-4px 10px 0 -8px',-16,8)]
 PATS=[FIRST]+PAT
 
-WTDI=[7]   # chapters followed by a 'What to do' page
-PN=lambda i:i+4+sum(1 for _j in WTDI if _j<i)
+WTDI=[7]   # chapters with a ranked 'What to do' plan
+PN=lambda i:i+4
 WP=lambda i:PN(i)+1
 NP=15
 def tabs(cur):
@@ -264,17 +264,20 @@ LORE=[
 def chapter(i,c):
     p=PATS[i]; pn=PN(i)
     roman=['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII'][i]
-    h='<div class="pg" id="p%d" data-from="%s" data-to="%s"><section class="leaf"><div class="in"><div class="frame ch2%s">'%(pn,c['frm'],c['to'],' tall' if i in WTDI else '')
+    h='<div class="pg" id="p%d" data-from="%s" data-to="%s"><section class="leaf"><div class="in"><div class="frame ch2%s" data-tab="plan">'%(pn,c['frm'],c['to'],' tall' if i in WTDI else '')
     h+='<div class="run"><span>Southeast Asia</span><span>%s</span></div>'%roman
-    h+='<h2 class="ch-title">%s</h2><div class="ch-sub">%s &middot; %s</div>'%(c['t'].replace('&','&amp;'),c['d'].replace(' – ',' &ndash; ').replace('–','&ndash;'),c['sub'])
+    tt=c['t'].replace('&','&amp;')
+    h+='<div class="ch-head"><button type="button" class="ct" data-t="plan">Plan</button><h2 class="ch-title">%s</h2><button type="button" class="ct" data-t="about">About</button></div><div class="ch-sub">%s &middot; %s</div>'%(tt,c['d'].replace(' – ',' &ndash; ').replace('–','&ndash;'),c['sub'])
     h+='<div class="plates">'+''.join(plate(i,j) for j in range(3))+'</div>'
-    h+='<p class="about">%s</p>'%L(auto(c['you']))
-    h+='<dl class="kv"><dt>Weather</dt><dd>%s</dd>'%c['wx']
-    h+='<dt>See</dt><dd>'+''.join(item(x) for x in c['see'])+('<div class="it more"><a href="#p%d">What to do here, ranked</a></div>'%WP(i) if i in WTDI else '')+'</dd>'
-    h+='<dt>Eat</dt><dd>%s</dd></dl>'%L(c['eat'])
+    if i in WTDI:
+        plan='<dl class="kv"><dt>Weather</dt><dd>%s</dd></dl>'%c['wx']+GD.wtd_body(GD.WTD[i])
+    else:
+        plan='<dl class="kv"><dt>Weather</dt><dd>%s</dd>'%c['wx']
+        plan+='<dt>See</dt><dd>'+''.join(item(x) for x in c['see'])+'</dd>'
+        plan+='<dt>Eat</dt><dd>%s</dd></dl>'%L(c['eat'])
     if c.get('join'):
-        tag,tt,body,ev=c['join']
-        h+='<div class="join"><div class="tag">To join &middot; %s</div><h3>%s</h3><p>%s</p><p><em>%s</em></p></div>'%(tag.replace('–','&ndash;'),tt.replace('’','&rsquo;'),L(body),L(ev))
+        tag,tt2,body,ev=c['join']
+        plan+='<div class="join"><div class="tag">To join &middot; %s</div><h3>%s</h3><p>%s</p><p><em>%s</em></p></div>'%(tag.replace('–','&ndash;'),tt2.replace('’','&rsquo;'),L(body),L(ev))
     bh=''
     for k,(nm,note,q) in enumerate(c['beds']):
         note=gbp(note).replace(', Booking.com','').replace(' (no rating shown)','').replace('; only 3 reviews, thin evidence',' (3 reviews only)')
@@ -293,10 +296,12 @@ def chapter(i,c):
         dest=re.sub(r'\(.*?\)','',m.group(1).split('→')[-1]).strip()
         return dest.split()[0] in ctext or any(re.sub(r'\[\[([^\]|]+)(?:\|[^\]]+)?\]\]',r'\1',y).replace('</b>','|').split('|')[-1].strip().startswith(dest) for y in c['legs'] if y is not x)
     gt=''.join(hop(x) for k,x in enumerate(c['legs']) if arriving(x) and here(x,k))
-    h+='<details class="after"><summary>The story</summary><div class="plan lore"><p>%s</p></div></details>'%L(auto(GD.CM_LORE if i==7 else LORE[i]))
-    if i==7: h+='<details class="after tld"><summary>Timeline</summary>%s</details>'%GD.timeline(GD.CM_ERAS,GD.CM_EVENTS)
-    if gt: h+='<details class="after"><summary>Getting there</summary><div class="plan">%s</div></details>'%gt
-    h+='<details class="after"><summary>Beds</summary><div class="plan bd">%s</div></details>'%bh
+    about='<p class="about">%s</p>'%L(auto(c['you']))
+    about+='<h3 class="sh2">The story</h3><div class="lore"><p>%s</p></div>'%L(auto(GD.CM_LORE if i==7 else LORE[i]))
+    if i==7: about+='<h3 class="sh2">Timeline</h3>'+GD.timeline(GD.CM_ERAS,GD.CM_EVENTS)
+    if gt: plan+='<details class="after"><summary>Getting there</summary><div class="plan">%s</div></details>'%gt
+    plan+='<details class="after"><summary>Beds</summary><div class="plan bd">%s</div></details>'%bh
+    h+='<div class="tp tp-plan">%s</div><div class="tp tp-about">%s</div>'%(plan,about)
     h+='</div></div>'+tabs('p4')+'</section></div>\n'
     return h
 
@@ -629,7 +634,22 @@ fl=T(*P(109.9,5.0),'flight on',8,BR,True,'middle',0,0,.9,False)
 svg+=T(ax-3,ay-7,'to Australia',8.5,BR,True,'end',0,0,.95,True)
 _o=svg[:i_open]; _geo=svg[i_open:GEO_END]; _mk=svg[GEO_END:MK_END]; _st=svg[MK_END:]
 _stp=_js0.dumps([[n]+[round(v,1) for v in P(*G[n])] for n in route_order[:-1]+['Hanoi']])
-_ga='<g id="ga" data-stops=\''+_stp.replace('"','&quot;')+'\' fill="'+INK+'" stroke="#ecc58f" stroke-width=".7" stroke-opacity=".8" paint-order="stroke">'+''.join('<path class="ar" data-x="%.1f" data-y="%.1f" data-a="%.1f" d="M-3.6,-3.3L4.6,0L-3.6,3.3L-1.8,0Z" transform="translate(%.1f %.1f) rotate(%.1f) scale(.5)"/>'%(x,y,a,x,y,a) for x,y,a in ARR)+'</g>'
+
+_W={'Hue':1.2,'Hoi An':1.2,'Saigon':1.7,'Can Tho':1,'Chau Doc':.8,'Siem Reap':1.4,'Vientiane':.5,'Chiang Khong':.6,'Nong Khiaw':1.2}
+_wn=route_order[:-1]+['Hanoi']
+_wc=[CP[n]-4 for n in route_order[:-1]]+[11]
+_D=datetime.date.fromisoformat
+_d0=_D(C[0]['frm']); _span=(_D(C[11]['to'])-_d0).days
+def _shr(a,b):
+    f=lambda d:d.strftime('%b'); return ('%d–%d %s'%(a.day,b.day,f(a)) if a.month==b.month else '%d %s–%d %s'%(a.day,f(a),b.day,f(b)))
+_sch=[None]*len(_wn)
+for _ci in range(12):
+    _ws=[j for j,c_ in enumerate(_wc) if c_==_ci]
+    _a,_b=_D(C[_ci]['frm']),_D(C[_ci]['to']); _x=(_a-_d0).days; _tot=sum(_W.get(_wn[j],1) for j in _ws); _w0=(_b-_a).days
+    for j in _ws:
+        _w=_W.get(_wn[j],1)/_tot*_w0; _sch[j]=[round(_x,2),round(_x+_w,2),'%s · %d night%s'%(_shr(_a,_b),_w0,'' if _w0==1 else 's')]; _x+=_w
+_schj=_js0.dumps(_sch,ensure_ascii=False).replace('"','&quot;')
+_ga='<g id="ga" data-stops=\''+_stp.replace('"','&quot;')+'\' data-sched=\''+_schj+'\' data-ep="'+C[0]['frm']+'" data-span="'+str(_span)+'" fill="'+INK+'" stroke="#ecc58f" stroke-width=".7" stroke-opacity=".8" paint-order="stroke">'+''.join('<path class="ar" data-x="%.1f" data-y="%.1f" data-a="%.1f" d="M-3.6,-3.3L4.6,0L-3.6,3.3L-1.8,0Z" transform="translate(%.1f %.1f) rotate(%.1f) scale(.5)"/>'%(x,y,a,x,y,a) for x,y,a in ARR)+'</g>'
 svg=_o+'<g id="gz"><g id="gb">'+_geo+_ga+'</g></g><g id="gm">'+_mk+'</g><g id="gs">'+_st+'</g>'+KEY+'</svg>'
 gm='https://www.google.com/maps/dir/'+'/'.join(U.quote_plus(n.replace('Don Det','Don Det, Laos').replace('Chau Doc','Chau Doc, Vietnam').replace('Hue','Hue, Vietnam')) for n in route_order if n not in ('Chiang Khong',))
 
@@ -645,7 +665,7 @@ zcss=''
 mapp=("""<div class="pg" id="p3"><section class="leaf fit"><div class="in"><div class="frame">
 <div class="run"><span>Southeast Asia</span><span>Map</span></div><h2 class="ch-title">The Map</h2>
 <input type="checkbox" class="ly" id="mo"><input type="checkbox" class="ly" id="ly-s" checked><input type="checkbox" class="ly" id="ly-t" checked><input type="checkbox" class="ly" id="ly-r" checked>
-<div class="mapbox">%s<div class="mapvp"><div class="mapin">%s</div><label for="mo" class="mbtn mopen">Open map</label><label for="mo" class="mbtn mclose">Close map</label><div class="mzoom"><button type="button" id="mplay" aria-label="Follow the route"><svg viewBox="0 0 24 24" width="22" height="22" fill="none"><path class="pa" d="M3 19c5-1 3-8 9-8s4 6 9 4" stroke="#34302d" stroke-width="1.4" stroke-dasharray="2.4 2.4" stroke-linecap="round"/><path class="pp" d="M8.5 4.5 16 9l-7.5 4.5z" fill="#34302d"/><path class="ps" d="M8 5h3v9H8zM13 5h3v9h-3z" fill="#34302d"/></svg></button><button type="button" id="mzi" aria-label="Zoom in">+</button><button type="button" id="mzo" aria-label="Zoom out">&minus;</button></div><nav class="mlay"><label for="ly-s" class="chip l-s">Sights</label><label for="ly-t" class="chip l-t">Towns</label><label for="ly-r" class="chip l-r">Rivers</label></nav><a class="mapicon" href="%%s" aria-label="Open the route in Google Maps"><svg viewBox="0 0 64 52" fill="none" stroke="#34302d" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 14L22 8L42 14L58 8V40L42 46L22 40L6 46Z" fill="#f3c88f"/><path d="M22 8V40M42 14V46" stroke-width="1"/><path d="M42 14L58 8V40L42 46Z" fill="url(#hd)" stroke="none"/><path d="M10 38Q20 26 30 32T44 20" stroke-width="1" stroke-dasharray="2 2.4"/><path d="M46 12a6 6 0 1 1 12 0c0 6-6 12-6 12s-6-6-6-12z" fill="#fbd6a6"/><circle cx="52" cy="12" r="2"/></svg></a></div>
+<div class="mapbox">%s<div class="mapvp"><div class="mapin">%s</div><label for="mo" class="mbtn mopen">Open map</label><label for="mo" class="mbtn mclose">Close map</label><div class="mzoom"><button type="button" id="mzi" aria-label="Zoom in">+</button><button type="button" id="mzo" aria-label="Zoom out">&minus;</button></div><div class="mscrub" aria-label="Trip timeline"><button type="button" id="mplay" aria-label="Follow the route"><svg viewBox="0 0 24 24" width="22" height="22" fill="none"><path class="pa" d="M3 19c5-1 3-8 9-8s4 6 9 4" stroke="#34302d" stroke-width="1.4" stroke-dasharray="2.4 2.4" stroke-linecap="round"/><path class="pp" d="M8.5 4.5 16 9l-7.5 4.5z" fill="#34302d"/><path class="ps" d="M8 5h3v9H8zM13 5h3v9h-3z" fill="#34302d"/></svg></button><div class="msb"><div class="msl"><b></b><i></i></div><div class="mtr" role="slider" tabindex="0" aria-label="Trip date"><s class="mln"></s><s class="mfl"></s><span class="mtks"></span><u class="mth"></u></div><div class="mmo"></div></div></div><nav class="mlay"><label for="ly-s" class="chip l-s">Sights</label><label for="ly-t" class="chip l-t">Towns</label><label for="ly-r" class="chip l-r">Rivers</label></nav><a class="mapicon" href="%%s" aria-label="Open the route in Google Maps"><svg viewBox="0 0 64 52" fill="none" stroke="#34302d" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 14L22 8L42 14L58 8V40L42 46L22 40L6 46Z" fill="#f3c88f"/><path d="M22 8V40M42 14V46" stroke-width="1"/><path d="M42 14L58 8V40L42 46Z" fill="url(#hd)" stroke="none"/><path d="M10 38Q20 26 30 32T44 20" stroke-width="1" stroke-dasharray="2 2.4"/><path d="M46 12a6 6 0 1 1 12 0c0 6-6 12-6 12s-6-6-6-12z" fill="#fbd6a6"/><circle cx="52" cy="12" r="2"/></svg></a></div>
 </div></div></div>%s</section></div>
 """)%(mz,svg,tabs('p3'))
 MAPCSS=zcss
@@ -672,7 +692,7 @@ GUIDECSS='''
 .rank .mt i{font-style:normal;font-variant:small-caps;letter-spacing:.1em;color:#8a2d1a;margin-right:4px}
 .ev{font-size:12.5px;line-height:1.3;font-style:italic;color:var(--soft);margin-top:3px}.ev.th{color:#8a2d1a}
 .tld[open]{background-image:none!important}.tld summary{background-image:var(--frame);background-size:100% 100%;background-repeat:no-repeat}.tld[open] summary{border-bottom:0!important}.tld .hist{padding:4px 4px 8px}
-.skip{margin:14px 0 80px;font-size:12.5px;font-style:italic;color:var(--soft)}
+.skip{margin:10px 0 14px;font-size:12.5px;font-style:italic;color:var(--soft)}
 .hist{margin:12px 0 2px}
 .hist ol{list-style:none;margin:0;padding:0;position:relative}
 .hist ol::before{content:"";position:absolute;left:62px;top:4px;bottom:4px;width:2px;background:#3b3734;opacity:.5;border-radius:1px;transform-origin:top}
@@ -684,13 +704,13 @@ GUIDECSS='''
 .hist .t>span{display:block;font-size:13px;line-height:1.35;font-style:italic}
 .hist li.era{display:flex;justify-content:space-between;align-items:baseline;margin:10px 0 3px 78px;padding:0 0 2px;border-bottom:1px solid var(--ec);font-variant:small-caps;letter-spacing:.14em;font-size:12px;color:var(--ec);font-style:normal}
 .hist li.era em{font-style:normal;letter-spacing:.04em;font-variant-numeric:oldstyle-nums}
-details[open] .hist ol::before{animation:hspine 1.8s ease-out both}
-details[open] .hist li{animation:hin .6s ease-out both;animation-delay:calc(var(--i)*80ms + 150ms)}
-details[open] .hist .nd{animation:hpop .5s cubic-bezier(.2,.9,.3,1.3) both;animation-delay:calc(var(--i)*80ms + 200ms)}
+[data-tab=about] .hist ol::before{animation:hspine 1.8s ease-out both}
+[data-tab=about] .hist li{animation:hin .6s ease-out both;animation-delay:calc(var(--i)*80ms + 150ms)}
+[data-tab=about] .hist .nd{animation:hpop .5s cubic-bezier(.2,.9,.3,1.3) both;animation-delay:calc(var(--i)*80ms + 200ms)}
 @keyframes hspine{from{transform:scaleY(0)}to{transform:scaleY(1)}}
 @keyframes hin{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
 @keyframes hpop{from{transform:scale(.3)}to{transform:scale(1)}}
-@media (prefers-reduced-motion:reduce){details[open] .hist *,details[open] .hist ol::before{animation:none!important}}
+@media (prefers-reduced-motion:reduce){[data-tab] .hist *,[data-tab] .hist ol::before{animation:none!important}}
 '''
 FEATCSS='''
 .mstrip{display:none}
@@ -760,7 +780,7 @@ body{font:15px/1.34 var(--hand)}
 .title{position:relative}.title>*{position:relative;z-index:1}.title>.wash{position:absolute;inset:0;z-index:0;pointer-events:none}.fit .title .wash svg{max-height:none;width:100%;height:100%;margin:0}
 '''
 
-chs=''.join(chapter(i,c)+(GD.wtd_page(WP(i),['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII'][i],c['t'].replace('&','&amp;'),GD.WTD[i],tabs('p4')) if i in WTDI else '') for i,c in enumerate(C))
+chs=''.join(chapter(i,c) for i,c in enumerate(C))
 z=''.join('#p%d{z-index:%d}'%(n,60-n) for n in range(1,41))
 extra_css='''
 .sec{margin:14px 0 0}.sh{font-variant:small-caps;letter-spacing:.16em;font-size:13px;color:var(--soft);margin-bottom:2px}.sights{list-style:none;margin:0;padding:0}.sights li{padding:7px 0;background:var(--hl) no-repeat top left/100% 4px;font-size:16.5px}.sights li:first-child{background:none}.after{margin-top:12px}.after summary{font-size:13px;padding:7px 12px}.after .plan{font-size:15px}.after .plan li{margin:4px 0}
@@ -877,6 +897,32 @@ if os.environ.get('AGE'):
 os.makedirs(OUT,exist_ok=True)
 html=html.replace('IMGFLY',b64('fly'))
 GUIDECSS+=':root{--frameT:url("%s")}.frame.tall{background-image:var(--frameT)}.hist .nd{width:28px;height:28px}.hist .nd svg{width:18px;height:18px}.hist li{grid-template-columns:46px 28px 1fr}.hist ol::before{left:63px}.hist .y{line-height:28px}'%GD.flat_frame(open(SRC).read())
+
+GUIDECSS+=""".ct{display:none}
+html.tb .ch-head{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;column-gap:8px;margin-top:2px}
+html.tb .ch-head .ch-title{margin:0;grid-column:2;grid-row:1}html.tb .ch-head .ct:first-child{grid-column:1;grid-row:1}html.tb .ch-head .ct:last-child{grid-column:3;grid-row:1}
+html.tb .ct{display:block;font:400 13px/1 var(--hand,serif);font-variant:small-caps;letter-spacing:.12em;color:var(--soft);padding:7px 9px 6px;border:1px solid transparent;border-radius:3px;background:none;-webkit-tap-highlight-color:transparent;position:relative;z-index:2}
+html.tb [data-tab=plan] .ct:first-child,html.tb [data-tab=about] .ct:last-child{border-color:var(--c);background:rgba(236,200,150,.55);color:#34302d;font-weight:700}
+html.tb [data-tab=plan] .tp-about,html.tb [data-tab=about] .tp-plan{display:none}
+.tp-about .about{margin-top:12px}
+"""
+GUIDECSS+=""".mscrub{display:none}
+#mo:checked~.mapbox.sc .mscrub{display:grid;grid-template-columns:38px 1fr;gap:10px;align-items:center;position:fixed;left:10px;right:10px;bottom:var(--pb,calc(max(18px,env(safe-area-inset-bottom)) + 43px));z-index:7;padding:8px 14px 6px 8px;background:rgba(236,200,150,.95);border:1px solid var(--c);border-radius:3px;transition:bottom .4s cubic-bezier(.2,.85,.25,1);touch-action:none;box-shadow:0 2px 8px rgba(60,35,10,.18)}
+#mo:checked~.mapbox.sc .mzoom{bottom:calc(var(--pb,calc(max(18px,env(safe-area-inset-bottom)) + 43px)) + 84px);transition:bottom .4s cubic-bezier(.2,.85,.25,1)}
+.mscrub button{width:38px;height:38px;padding:0;display:flex;align-items:center;justify-content:center;border:1px solid var(--c);border-radius:3px;background:rgba(246,214,170,.9);-webkit-tap-highlight-color:transparent}
+.msb{min-width:0}.msl{display:flex;align-items:baseline;gap:8px;height:21px;white-space:nowrap;overflow:hidden}
+.msl b{font:400 17px/21px var(--disp,serif);color:#34302d;flex:none}.msl i{font:italic 13px/21px var(--hand,serif);color:#6b5236;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.mtr{position:relative;height:26px;margin:0 8px;touch-action:none;cursor:pointer;outline:0;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+.mtr::before{content:"";position:absolute;left:-12px;right:-12px;top:-8px;bottom:-8px}
+.mln{position:absolute;left:0;right:0;top:12px;height:0;border-top:1.5px solid #8a7355}
+.mfl{position:absolute;left:0;top:12px;width:0;height:0;border-top:3px solid rgba(138,45,26,.7);margin-top:-1px;border-radius:2px}
+.mtks i{position:absolute;top:8px;width:9px;height:9px;margin-left:-4.5px;border-radius:50%;background:#ecc58f;border:1.4px solid #4a3d2e;box-sizing:border-box}
+.mtks i.p{background:#8a2d1a;border-color:#8a2d1a}
+.mth{position:absolute;left:0;top:3px;width:20px;height:20px;margin-left:-10px;border-radius:50%;background:#8a2d1a;border:2.5px solid #f6dfb8;box-shadow:0 1px 5px rgba(40,20,5,.55);box-sizing:border-box;pointer-events:none}
+.mtr:focus-visible .mth{outline:2px solid #34302d;outline-offset:2px}
+.mmo{position:relative;height:13px;margin:0 8px;font:italic 11px/13px var(--hand,serif);color:#6b5236}
+.mmo span{position:absolute;padding-left:3px;border-left:1px solid #8a7355;line-height:11px;top:0}
+"""
 html=html.replace('</style></head>',HANDCSS+FEATCSS+GUIDECSS+'</style></head>',1)
 
 # ---------- page turn (CSS only, sibling selectors) ----------
