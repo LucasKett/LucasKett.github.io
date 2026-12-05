@@ -732,6 +732,8 @@ FEATCSS='''
 html.dk .rib{display:none}
 .inkin path,.inkin ellipse,.inkin circle,.inkin line,.inkin polyline{stroke-dasharray:1 1!important;stroke-dashoffset:1;animation:inkd 1.7s cubic-bezier(.45,.05,.35,1) var(--d,0ms) both}
 @keyframes inkd{to{stroke-dashoffset:0}}
+html.inkjs .plates svg path,html.inkjs .plates svg ellipse,html.inkjs .plates svg circle,html.inkjs .plates svg line,html.inkjs .plates svg polyline{stroke-dasharray:1 1;stroke-dashoffset:1}
+html.inkjs .plates svg.inkdone path,html.inkjs .plates svg.inkdone ellipse,html.inkjs .plates svg.inkdone circle,html.inkjs .plates svg.inkdone line,html.inkjs .plates svg.inkdone polyline{stroke-dasharray:none;stroke-dashoffset:0}
 '''
 HANDCSS='''
 
@@ -858,7 +860,7 @@ y[1].animate([{transform:P+'rotateY(-104deg)',filter:'brightness(.7)',opacity:0}
 });}catch(e){}})()</script>'''
 js=''
 html='''<!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><script>document.documentElement.className+=' inkjs'</script>
 <title>Southeast Asia: Hanoi to Australia (book sample)</title>
 <style>%s</style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>%s
