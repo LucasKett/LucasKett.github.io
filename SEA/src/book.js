@@ -217,7 +217,7 @@ if(vp&&sv&&mo&&window.d3){
     function frame(now){
       if(play!==P)return;var dt=Math.min(.05,(now-P.last)/1000);P.last=now;var px,py,fy=.5;
       if(P.mode==='move'){var u=Math.min(1,(now-P.t0)/P.dur);P.s=P.from+(P.to-P.from)*ease(u);var q=pathAt(P.s);px=q.px;py=q.py;trail(P.s);
-        if(u>=1){P.mode='dwell';var st=seq[P.i];if(st.m){showStrip(st.m);P.until=now+3600}else P.until=now+200;P.ds=now;P.dd=P.until-now}else if(scrubSync)scrubSync('m',P.i-1,u)}
+        if(u>=1){P.mode='dwell';var st=seq[P.i];if(st.m){showStrip(st.m);P.until=now+4100}else P.until=now+200;P.ds=now;P.dd=P.until-now}else if(scrubSync)scrubSync('m',P.i-1,u)}
       else{var q2=pathAt(P.s);px=q2.px;py=q2.py;fy=selM?.3:.5;if(scrubSync)scrubSync('d',P.i,Math.min(1,(now-P.ds)/P.dd));
         if(now>=P.until){if(P.i>=seq.length-1){stopPlay(true);setTimeout(function(){if(!play&&tr1)trail(0)},2200);return}hideStrip();begin(P.i+1,now)}}
       var T=target(px,py,fy),a=1-Math.exp(-dt*(P.mode==='move'?5:3.2));
