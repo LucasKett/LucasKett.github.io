@@ -1,4 +1,4 @@
-const V='sea-7860777dd4';
+const V='sea-5b288f92f4';
 const LOCAL=["/SEA/assets/1e443bb48d.woff", "/SEA/assets/40c39ae77c.webp", "/SEA/assets/4573294cda.woff", "/SEA/assets/4ffd525273.woff", "/SEA/assets/5141792169.js", "/SEA/assets/5961ef8bb3.webp", "/SEA/assets/d01a3efc7c.webp", "/SEA/assets/d2237de315.woff", "/SEA/assets/d4652c9232.woff", "/SEA/assets/da2bf45d37.webp", "/SEA/assets/ee90b86438.webp", "/SEA/assets/f9e0a22b6e.webp", "/SEA/icon.png", "/SEA/manifest.webmanifest"];
 const CDN=['https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.js'];
 self.addEventListener('install',e=>{e.waitUntil((async()=>{const c=await caches.open(V);
