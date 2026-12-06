@@ -636,6 +636,35 @@ WTD[6] = dict(
    'The honest answer from several guides: the islands are a great place to kick back and do nothing. A bungalow with a hammock and a Mekong sunset counts as the activity.',
    '',
    '', 'Don Det', False),
+ ],
+ eat=[
+  ('coffee', 'Bolaven coffee', 'Bolaven Plateau coffee Pakse cafe', 'the plateau’s main crop; farms on the loop pour it'),
+  ('Lao dish', 'Laap', 'laap Pakse', 'minced meat or fish salad with herbs and toasted rice, with sticky rice'),
+  ('baguette', 'Khao jee', 'khao jee Laos baguette', 'the French-legacy baguette sandwich sold in the mornings'),
+ ],
+ eatnote='',
+)
+
+# ================= Dien Bien Phu and Sapa =================
+TL[9] = ([('Dien Bien Phu', '1954'), ('Sapa', '1903&ndash;1920')], [
+ (0, '13 Mar 1954', 'The battle begins', 'Viet Minh forces attack Beatrice, which is overrun by about 01:00 on 14 March; Gabrielle is abandoned the next morning.', 'swords'),
+ (0, '30 Mar', 'Dominique and Eliane', 'Dominique 1 and 2 fall on 30 March and Eliane 1 is taken that night; the French retake it on 10 April.', 'fire'),
+ (0, '1–6 May', 'The last strongholds', 'Dominique 3 is overrun on 1 May; Eliane 2, the hill now called A1, falls on 6 May after a mine blast.', 'mount'),
+ (0, '7 May', 'Surrender', 'The last position, Lily, surrenders that night.', 'flag'),
+ (0, '8 May', 'Geneva', 'The Geneva Conference opens the next day; its July agreement splits Vietnam at the 17th parallel.', 'seal'),
+ (1, '1903', 'A name on a map', 'An Indochina Geographical Service expedition identifies the area.', 'mount'),
+ (1, '1909', 'A sanatorium', 'The first sanatorium is built.', 'coin'),
+ (1, '1912', 'A garrison', 'A military garrison is established, and a tourist office follows in 1917.', 'wall'),
+ (1, '1918', 'Villas', 'French residents begin to build villas.', 'tree'),
+ (1, '1920', 'The railway', 'The Hanoi–Lao Cai line is completed and Sa Pa becomes a summer retreat.', 'train'),
+])
+WTD[9] = dict(
+ intro='Dien Bien Phu is a one-day stop on the way, and Sapa is where the days go. Everything for Dien Bien Phu sits within a few kilometres, so one day covers it.',
+ ranked=[
+  ('Muong Hoa Valley trek', 'Muong Hoa Valley trek Lao Chai Ta Van Sapa', 'Sapa: Y Linh Ho, Lao Chai and Ta Van through the terraces', 'A full day',
+   'The classic: about 10 km down the valley past Black Hmong and Giay villages, with the river below the rice terraces. If you only do one thing in Sapa, it is this.',
+   'Most people arrange a pickup from Ta Van at the end to skip the final ascent. It can be walked without a guide.',
+   '', 'Muong Hoa Valley Sapa', False),
   ('Dien Bien Phu Victory Museum', 'Dien Bien Phu Victory Museum', 'Dien Bien Phu: the 1954 battle explained', '1–2 hours',
    'Start here, in the morning: the context makes the ground readable. The panoramic mural is the highlight, with good English captions.',
    'Do the museum first, then A1 Hill, the bunker and the cemetery on foot or by short ride.',
