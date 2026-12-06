@@ -140,11 +140,40 @@ if(vp&&sv&&mo&&window.d3){
   strip.className='mstrip';strip.innerHTML='<span class="x">&times;</span><b></b><i></i><em></em>';vp.appendChild(strip);
   var sX=strip.querySelector('.x'),sB=strip.querySelector('b'),sI=strip.querySelector('i'),sE=strip.querySelector('em'),selM=null;
   mks.forEach(function(m){var n=m.e.getAttribute('data-n');if(n)byName[n]=m});
+  /* weather for a stop's dates: the forecast when they are close, otherwise the average of the same dates over the last three years (Open-Meteo) */
+  var wxd={};try{wxd=JSON.parse(document.getElementById('ga').getAttribute('data-wx')||'{}')}catch(x){}
+  var wxE=document.createElement('span');wxE.className='wx';strip.appendChild(wxE);
+  var MN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  function wiso(d){return d.toISOString().slice(0,10)}
+  function wpd(s){var q=s.split('-');return new Date(Date.UTC(+q[0],+q[1]-1,+q[2]))}
+  function wadd(d,n){return new Date(d.getTime()+n*864e5)}
+  function wrng(a,b){var x=wpd(a),y=wpd(b),f=function(d){return d.getUTCDate()+' '+MN[d.getUTCMonth()]};return a===b?f(x):(x.getUTCMonth()===y.getUTCMonth()?x.getUTCDate()+'–'+f(y):f(x)+'–'+f(y))}
+  function wsum(list){var mx=[],mn=[],wet=0,n=0;list.forEach(function(d){if(!d||!d.time||!d.temperature_2m_max)return;for(var i=0;i<d.time.length;i++){var a=d.temperature_2m_max[i],b=d.temperature_2m_min[i],p=d.precipitation_sum?d.precipitation_sum[i]:null;if(a==null||b==null)continue;mx.push(a);mn.push(b);n++;if(p!=null&&p>=1)wet++}});if(!n)return null;var av=function(z){return z.reduce(function(s,v){return s+v},0)/z.length};return{hi:Math.round(av(mx)),lo:Math.round(av(mn)),wet:wet,n:n}}
+  function wgetC(k,ttl){try{var o=JSON.parse(localStorage.getItem('seaWx')||'{}')[k];if(o&&(Date.now()-o.t<ttl))return o.v}catch(x){}return null}
+  function wputC(k,v){try{var o=JSON.parse(localStorage.getItem('seaWx')||'{}');o[k]={t:Date.now(),v:v};localStorage.setItem('seaWx',JSON.stringify(o))}catch(x){}}
+  function wjson(u,cb){try{fetch(u).then(function(r){return r.ok?r.json():null}).then(cb,function(){cb(null)})}catch(x){cb(null)}}
+  var WQ='&daily=temperature_2m_max,temperature_2m_min,precipitation_sum&timezone=auto';
+  function wxGet(name,cb){var w=wxd[name];if(!w){cb('');return}
+    var t=new Date(),td=wpd(t.getFullYear()+'-'+('0'+(t.getMonth()+1)).slice(-2)+'-'+('0'+t.getDate()).slice(-2)),s=wpd(w[2]),e=wpd(w[3]),lim=wadd(td,15);
+    if(e<td){cb('');return}
+    var ll='latitude='+w[0]+'&longitude='+w[1];
+    if(s<=lim){var a=s<td?td:s,b=e>lim?lim:e,k='f|'+name+'|'+wiso(a)+'|'+wiso(b),c=wgetC(k,108e5);if(c!=null){cb(c);return}
+      wjson('https://api.open-meteo.com/v1/forecast?'+ll+'&start_date='+wiso(a)+'&end_date='+wiso(b)+WQ,function(j){var r=j&&wsum([j.daily]);
+        if(!r){cb(wgetC(k,1e15)||'');return}
+        var v='Forecast '+wrng(wiso(a),wiso(b))+': '+r.lo+'–'+r.hi+'°, '+(r.wet?'rain on '+r.wet+' of '+r.n+' days':'dry')+' · Open-Meteo';wputC(k,v);cb(v)});return}
+    var k2='h|'+name+'|'+w[2]+'|'+w[3],c2=wgetC(k2,2592e6);if(c2!=null){cb(c2);return}
+    var span=Math.round((e-s)/864e5),got=[],left=3;
+    [1,2,3].forEach(function(y){var st=new Date(Date.UTC(s.getUTCFullYear()-y,s.getUTCMonth(),s.getUTCDate()));
+      wjson('https://archive-api.open-meteo.com/v1/archive?'+ll+'&start_date='+wiso(st)+'&end_date='+wiso(wadd(st,span))+WQ,function(j){got.push(j&&j.daily);if(--left)return;
+        var r=wsum(got);if(!r){cb(wgetC(k2,1e15)||'');return}
+        var wn=Math.round(10*r.wet/r.n),v='Usual for these dates: '+r.lo+'–'+r.hi+'°, '+(wn?'rain on about '+wn+' days in 10':'mostly dry')+' · Open-Meteo';wputC(k2,v);cb(v)})})}
+
   function ox0(){return mks[0].px-mks[0].x*s0}function oy0(){return mks[0].py-mks[0].y*s0}
   function hideStrip(){vp.style.removeProperty('--pb');strip.classList.remove('on','bump');if(selM)selM.e.classList.remove('sel');selM=null}
   function showStrip(m){if(selM)selM.e.classList.remove('sel');selM=m;m.e.classList.add('sel');var a=m.e;
     strip.setAttribute('href',a.getAttribute('href'));sB.textContent=a.getAttribute('data-n');sI.textContent=a.getAttribute('data-d');
     sE.textContent=(a.getAttribute('data-t')||'').split('|').join(' · ');
+    wxE.textContent='';wxGet(a.getAttribute('data-n'),function(tx){if(selM===m&&tx){wxE.textContent=tx;vp.style.setProperty('--pb',(strip.offsetHeight+8)+'px')}});
     strip.classList.remove('bump');void strip.offsetWidth;strip.classList.add('on','bump');vp.style.setProperty('--pb',(strip.offsetHeight+8)+'px')}
   function clampT(k,tx,ty){var W=pgEl.clientWidth,H=pgEl.clientHeight;return d3.zoomIdentity.translate(Math.max(W-k*W,Math.min(0,tx)),Math.max(H-k*H,Math.min(0,ty))).scale(k)}
   function glide(m,k,dur){var W=pgEl.clientWidth,H=pgEl.clientHeight;k=Math.max(t.k,k);
@@ -314,3 +343,9 @@ if(FM){try{
   document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.ct');if(!b)return;e.preventDefault();var v=b.getAttribute('data-t');if(v===cur)return;
     var lf=b.closest('.leaf');apply(v);if(lf)lf.scrollTop=0},false);
 })();
+
+/* the Today button follows the date on the device: Today during the trip, Start before it, End after it */
+(function(){var n=new Date(),iso=n.getFullYear()+'-'+('0'+(n.getMonth()+1)).slice(-2)+'-'+('0'+n.getDate()).slice(-2),pg=[].slice.call(document.querySelectorAll('.pg[data-from]'));if(!pg.length)return;
+  var hit=null;pg.forEach(function(p){if(p.getAttribute('data-from')<=iso&&iso<p.getAttribute('data-to'))hit=p});
+  var lab='Today',t=hit;if(!hit){if(iso<pg[0].getAttribute('data-from')){lab='Start';t=pg[0]}else{lab='End';t=pg[pg.length-1]}}
+  [].forEach.call(document.querySelectorAll('a.tdy'),function(a){a.setAttribute('href','#'+t.id.replace(/^pg/,'p'));a.textContent=lab})})();

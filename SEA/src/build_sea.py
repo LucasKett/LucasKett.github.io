@@ -190,7 +190,7 @@ def tabs(cur):
     out=''
     for h,n in names:
         a=' aria-current="page"' if h==cur else ''
-        out+='<a href="#%s"%s>%s</a>'%(h,a,n)
+        out+='<a href="#%s"%s%s>%s</a>'%(h,a,' class="tdy"' if h=='p4' else '',n)
     return '<nav class="turn tabs">%s</nav>'%out
 
 AUTO=[('Old Quarter','Hanoi Old Quarter'),('Nguyen emperors','Nguyen dynasty Hue'),('Mekong','Mekong Delta'),('Khmer Rouge','Khmer Rouge Cambodia'),('Tonle Sap','Tonle Sap lake'),('Angkor','Angkor Wat'),('Si Phan Don','Si Phan Don Laos'),('Lanna kingdom','Lanna kingdom'),('Hoang Lien range','Hoang Lien Son range'),('Scoot','Scoot airline'),('Expedia','Expedia'),('Pak Beng','Pak Beng Laos'),('Nong Khai','Nong Khai Thailand'),('Chau Doc','Chau Doc Vietnam'),('Can Tho','Can Tho Vietnam'),('Muang Ngoi','Muang Ngoi Neua'),('Chiang Khong','Chiang Khong Thailand'),('Hmong','Hmong people'),('Nam Ou','Nam Ou river'),('Tam Coc','Tam Coc Ninh Binh')]
@@ -649,7 +649,13 @@ for _ci in range(12):
     for j in _ws:
         _w=_W.get(_wn[j],1)/_tot*_w0; _sch[j]=[round(_x,2),round(_x+_w,2),'%s · %d night%s'%(_shr(_a,_b),_w0,'' if _w0==1 else 's')]; _x+=_w
 _schj=_js0.dumps(_sch,ensure_ascii=False).replace('"','&quot;')
-_ga='<g id="ga" data-stops=\''+_stp.replace('"','&quot;')+'\' data-sched=\''+_schj+'\' data-ep="'+C[0]['frm']+'" data-span="'+str(_span)+'" fill="'+INK+'" stroke="#ecc58f" stroke-width=".7" stroke-opacity=".8" paint-order="stroke">'+''.join('<path class="ar" data-x="%.1f" data-y="%.1f" data-a="%.1f" d="M-3.6,-3.3L4.6,0L-3.6,3.3L-1.8,0Z" transform="translate(%.1f %.1f) rotate(%.1f) scale(.5)"/>'%(x,y,a,x,y,a) for x,y,a in ARR)+'</g>'
+_wx={}
+for _j,_n in enumerate(_wn):
+    if _n in _wx: continue
+    _s0=int(math.floor(_sch[_j][0]+.01)); _e0=max(_s0,int(math.ceil(_sch[_j][1]-.01))-1)
+    _wx[_n]=[round(G[_n][1],2),round(G[_n][0],2),(_d0+datetime.timedelta(_s0)).isoformat(),(_d0+datetime.timedelta(_e0)).isoformat()]
+_wxj=_js0.dumps(_wx,ensure_ascii=False).replace('"','&quot;')
+_ga='<g id="ga" data-stops=\''+_stp.replace('"','&quot;')+'\' data-sched=\''+_schj+'\' data-wx=\''+_wxj+'\' data-ep="'+C[0]['frm']+'" data-span="'+str(_span)+'" fill="'+INK+'" stroke="#ecc58f" stroke-width=".7" stroke-opacity=".8" paint-order="stroke">'+''.join('<path class="ar" data-x="%.1f" data-y="%.1f" data-a="%.1f" d="M-3.6,-3.3L4.6,0L-3.6,3.3L-1.8,0Z" transform="translate(%.1f %.1f) rotate(%.1f) scale(.5)"/>'%(x,y,a,x,y,a) for x,y,a in ARR)+'</g>'
 svg=_o+'<g id="gz"><g id="gb">'+_geo+_ga+'</g></g><g id="gm">'+_mk+'</g><g id="gs">'+_st+'</g>'+KEY+'</svg>'
 gm='https://www.google.com/maps/dir/'+'/'.join(U.quote_plus(n.replace('Don Det','Don Det, Laos').replace('Chau Doc','Chau Doc, Vietnam').replace('Hue','Hue, Vietnam')) for n in route_order if n not in ('Chiang Khong',))
 
@@ -721,6 +727,7 @@ FEATCSS='''
 .mstrip b{display:block;font:400 25px/1.1 var(--disp,serif);letter-spacing:.01em}
 .mstrip i{display:block;font:italic 14px/1.4 var(--hand,serif);color:#6b5236;margin:2px 0 6px}
 .mstrip em{display:block;font:15px/1.4 var(--hand,serif);font-style:normal}
+.mstrip .wx{display:block;font:italic 14px/1.4 var(--hand,serif);color:#6b5236;margin-top:6px}.mstrip .wx:empty{display:none}
 .mstrip .x{position:absolute;top:8px;right:8px;width:34px;height:34px;font:26px/32px Georgia,serif;text-align:center;color:#6b5236}
 .mstrip::before{content:"";position:absolute;top:7px;left:50%;width:38px;height:4px;margin-left:-19px;border-radius:2px;background:rgba(80,50,20,.28)}
 .pn.sel circle:nth-of-type(2){stroke-width:2.8;fill:#8a2d1a}
@@ -870,22 +877,29 @@ html='''<!DOCTYPE html>
 <pattern id="hh" width="2.4" height="2.4" patternUnits="userSpaceOnUse"><path d="M0 0H2.4" stroke="#3b3734" stroke-width=".4"/></pattern>
 <pattern id="hs" width="3" height="3" patternUnits="userSpaceOnUse"><circle cx="1.2" cy="1.2" r=".35" fill="#3b3734"/></pattern></defs></svg>
 <main class="book">
-<div class="dock"><nav class="tabs2"><a href="#p2" class="t1">Route</a><a href="#p3" class="t2">Map</a><a href="#p4" class="t3">Today</a></nav></div>
+<div class="dock"><nav class="tabs2"><a href="#p2" class="t1">Route</a><a href="#p3" class="t2">Map</a><a href="#p4" class="t3 tdy">Today</a></nav></div>
 %s%s%s%s</main>%s</body></html>'''%(css2,hat,cover,route,mapp,chs,js)
 
 # Bake "today" in at build time (works with no JavaScript; the page needs a rebuild each day to move on)
 import datetime,re as _re
 TODAY=os.environ.get('SEA_TODAY') or datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=7))).date().isoformat()
-for m in _re.finditer(r'<div class="pg" id="(p\d+)" data-from="([^"]+)" data-to="([^"]+)">',html):
-    if m.group(2)<=TODAY<m.group(3):
-        pid=m.group(1)
-        a=m.end(); b=html.find('</figure>',a)+9
+_cp=_re.findall(r'<div class="pg" id="(p\d+)" data-from="([^"]+)" data-to="([^"]+)">',html)
+_tl,_tp='Today',None
+for pid,fr,to in _cp:
+    if fr<=TODAY<to:
+        _tp=pid
+        m=_re.search(r'<div class="pg" id="%s" data-from'%pid,html)
+        a=html.find('>',m.start())+1; b=html.find('</figure>',a)+9
         html=html[:b]+'<b>You are here.</b> '+html[b:]
         html=_re.sub(r'(<li class="[^"]*?)("[^>]*>(?:(?!</li>).)*?href="#%s")'%pid,r'\1 on\2',html,count=1,flags=_re.S)
-        html=_re.sub(r'(<nav class="tabs2">.*?<a href=")#p4(" class="t3">)',r'\1#%s\2'%pid,html,count=1,flags=_re.S)
-        html=html.replace('<a href="#p4">Today</a>','<a href="#%s">Today</a>'%pid)
         print('baked today',TODAY,'->',pid)
         break
+else:
+    if _cp:
+        if TODAY<_cp[0][1]: _tl,_tp='Start',_cp[0][0]
+        else: _tl,_tp='End',_cp[-1][0]
+        print('before/after trip',TODAY,'->',_tl,_tp)
+if _tp: html=_re.sub(r'(<a href=")#p4("[^>]*>)Today(</a>)',lambda m:m.group(1)+'#'+_tp+m.group(2)+_tl+m.group(3),html)
 
 # Optional aged-paper variant (test page): AGE=1 python3 build_sea.py, writes to AGE_OUT
 if os.environ.get('AGE'):
