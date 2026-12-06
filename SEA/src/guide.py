@@ -153,7 +153,7 @@ def wtd_body(d):
     h += '<h3 class="sh2">%s</h3><ol class="rank">' % ('The rest' if d.get('fort') else 'What to do')
     for k, (nm, q, ds, wh, why, how, ev, mq_, thin) in enumerate(d['ranked'], 1):
         h += ('<li><div class="b"><div class="hd"><b>%s</b> <span>(%s)</span></div><p class="w">%s</p>'
-              '<div class="mt"><i>%s</i> %s <span class="mp">%s</span></div>%s</div></li>') % (L('[[%s|%s]]' % (nm, q)), ds, why, wh, how, M(mq_), _ev(ev, thin))
+              '<div class="mt">%s <span class="mp">%s</span></div>%s</div></li>') % (L('[[%s|%s]]' % (nm, q)), ds, why, how, M(mq_), _ev(ev, thin))
     h += '</ol>'
     if d.get('dated'):
         lab, nm, q, ds, tx, ev, mq_ = d['dated']
