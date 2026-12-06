@@ -291,6 +291,7 @@ window.__pg=function(i){
   try{if(i>=3)localStorage.setItem('seaPg',String(i+1))}catch(x){}
   if(rb)rb.style.display=i>0?'none':'';
   var p=pgsAll[i];if(!p)return;
+  pgsAll.forEach(function(q){if(q!==p){var f=q.querySelector('.frame[data-tab]');if(f&&f.getAttribute('data-tab')!=='plan')f.setAttribute('data-tab','plan')}});
   pgsAll.forEach(function(q){if(q!==p)[].forEach.call(q.querySelectorAll('.plates svg'),function(s3){clearTimeout(s3.__t);s3.classList.remove('inkin','inkdone')})});
   [].forEach.call(p.querySelectorAll('.plates svg'),function(s2){s2.classList.remove('inkin','inkdone');void s2.getBoundingClientRect();s2.classList.add('inkin');clearTimeout(s2.__t);s2.__t=setTimeout(function(){s2.classList.remove('inkin');s2.classList.add('inkdone')},3200)})};
 (function(){var sv3=0;try{sv3=+localStorage.getItem('seaPg')||0}catch(x){}
@@ -344,14 +345,11 @@ if(FM){try{
 }catch(e){}})();
 
 
-/* ---------- Plan / About tabs on each chapter page; the choice carries to every chapter ---------- */
+/* ---------- Plan / About tabs on each chapter page; every chapter opens on Plan, and a page you have left goes back to Plan ---------- */
 (function(){
-  var de=document.documentElement,key='seaTab',cur='plan';
-  try{if(localStorage.getItem(key)==='about')cur='about'}catch(x){}
-  function apply(v){cur=v;[].forEach.call(document.querySelectorAll('.frame[data-tab]'),function(f){f.setAttribute('data-tab',v)});try{localStorage.setItem(key,v)}catch(x){}}
-  de.classList.add('tb');apply(cur);
-  document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.ct');if(!b)return;e.preventDefault();var v=b.getAttribute('data-t');if(v===cur)return;
-    var lf=b.closest('.leaf');apply(v);if(lf)lf.scrollTop=0},false);
+  document.documentElement.classList.add('tb');
+  document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.ct');if(!b)return;e.preventDefault();var v=b.getAttribute('data-t'),f=b.closest('.frame[data-tab]');if(!f||f.getAttribute('data-tab')===v)return;
+    f.setAttribute('data-tab',v);var lf=b.closest('.leaf');if(lf)lf.scrollTop=0},false);
 })();
 
 /* the Today button follows the date on the device: Today during the trip, Start before it, End after it */
