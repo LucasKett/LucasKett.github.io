@@ -181,7 +181,7 @@ PAT=[
 FIRST=[('bwing','r',158,-7,0,'-8px -12px 2px 10px',18,-10),('leaf','r',118,9,0,'6px -8px 0 8px',14,10),('herc','l',140,-5,0,'-4px 10px 0 -8px',-16,8)]
 PATS=[FIRST]+PAT
 
-WTDI=[0,1,2,3,7,8]   # chapters with a ranked 'What to do' plan
+WTDI=[0,1,2,3,4,5,6,7,8,9,10]   # chapters with a ranked 'What to do' plan
 PN=lambda i:i+4
 WP=lambda i:PN(i)+1
 NP=15
