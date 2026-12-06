@@ -792,6 +792,7 @@ body{font:15px/1.34 var(--hand)}
 .title{position:relative}.title>*{position:relative;z-index:1}.title>.wash{position:absolute;inset:0;z-index:0;pointer-events:none}.fit .title .wash svg{max-height:none;width:100%;height:100%;margin:0}
 '''
 
+import prose; prose.apply(GD,C)
 chs=''.join(chapter(i,c) for i,c in enumerate(C))
 z=''.join('#p%d{z-index:%d}'%(n,60-n) for n in range(1,41))
 extra_css='''
