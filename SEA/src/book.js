@@ -5,7 +5,7 @@ var R=function(i){var x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x
  nodes.forEach(function(t){if(!t.nodeValue.trim())return;var f=document.createDocumentFragment();
   t.nodeValue.split(/(\s+)/).forEach(function(p){if(!p)return;if(/^\s+$/.test(p)){f.appendChild(document.createTextNode(p));return}
    var s=document.createElement('span');n++;var r=R(n),q=R(n+999),o=R(n+555);s.className='hw';
-   var k=R(n+222);s.style.transform='translateY('+((r-.5)*2.6).toFixed(2)+'px) rotate('+((q-.5)*4).toFixed(2)+'deg) skewX('+((k-.5)*7).toFixed(1)+'deg) scale('+(.96+o*.08).toFixed(3)+')';s.style.opacity=(.82+o*.18).toFixed(2);s.textContent=p;f.appendChild(s)});
+   s.style.transform='translateY('+((r-.5)*1.4).toFixed(2)+'px) rotate('+((q-.5)*2.2).toFixed(2)+'deg)';s.style.opacity=(.86+o*.14).toFixed(2);s.textContent=p;f.appendChild(s)});
   t.parentNode.replaceChild(f,t)})})
 }catch(e){}})();
 (function(){try{
