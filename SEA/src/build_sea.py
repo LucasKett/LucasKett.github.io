@@ -920,8 +920,11 @@ GUIDECSS+=':root{--frameT:url("%s")}.frame.tall{background-image:var(--frameT)}.
 GUIDECSS+=""".ct{display:none}
 html.tb .ch-head{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;column-gap:8px;margin-top:2px}
 html.tb .ch-head .ch-title{margin:0;grid-column:2;grid-row:1}html.tb .ch-head .ct:first-child{grid-column:1;grid-row:1}html.tb .ch-head .ct:last-child{grid-column:3;grid-row:1}
-html.tb .ct{display:block;font:400 13px/1 var(--hand,serif);font-variant:small-caps;letter-spacing:.12em;color:var(--soft);padding:7px 9px 6px;border:1px solid transparent;border-radius:3px;background:none;-webkit-tap-highlight-color:transparent;position:relative;z-index:2}
-html.tb [data-tab=plan] .ct:first-child,html.tb [data-tab=about] .ct:last-child{border-color:var(--c);background:rgba(236,200,150,.55);color:#34302d;font-weight:700}
+html.tb .ct{display:block;font:600 15px/1 var(--hand,serif);font-variant:small-caps;letter-spacing:.12em;color:#34302d;padding:9px 12px 8px;border:1px solid var(--c);border-radius:3px;background:rgba(236,200,150,.75);box-shadow:0 1px 3px rgba(60,35,10,.28);-webkit-tap-highlight-color:transparent;position:relative;z-index:2}
+html.tb [data-tab=plan] .ct:first-child,html.tb [data-tab=about] .ct:last-child{border-color:#4a3a2c;background:#4a3a2c;color:#f3deb9;box-shadow:0 2px 5px rgba(60,35,10,.4)}
+html.tb [data-tab=plan] .ct:last-child,html.tb [data-tab=about] .ct:first-child{animation:ctp 2.3s ease-in-out infinite}
+@keyframes ctp{0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(110,42,28,.4)}50%{transform:scale(1.06);box-shadow:0 0 0 7px rgba(110,42,28,0)}}
+@media (prefers-reduced-motion:reduce){html.tb .ct{animation:none!important}}
 html.tb [data-tab=plan] .tp-about,html.tb [data-tab=about] .tp-plan{display:none}
 .tp-about .about{margin-top:12px}
 """
