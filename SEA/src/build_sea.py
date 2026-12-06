@@ -689,7 +689,7 @@ GUIDECSS='''
 .cost{margin:4px 0 2px;font-size:13.5px;line-height:1.35}
 .mp a{font-size:12px;font-variant:small-caps;letter-spacing:.08em}
 .rank{list-style:none;margin:0;padding:0}
-.rank li{display:grid;grid-template-columns:26px 1fr;column-gap:8px;padding:8px 0;border-top:1px solid rgba(80,50,20,.2)}
+.rank li{display:block;padding:9px 0;border-top:1px solid rgba(80,50,20,.2)}
 .rank li:first-child{border-top:0}
 .rank .n{font-size:22px;line-height:1;color:#8a2d1a;text-align:center;font-variant-numeric:oldstyle-nums}
 .rank .hd{font-size:15px}.rank .hd span{color:var(--soft);font-style:italic;font-size:13.5px}

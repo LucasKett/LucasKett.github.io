@@ -150,10 +150,10 @@ def wtd_body(d):
         for nm, q, ds, tx in gyms:
             h += '<div class="it"><b>%s</b> <span>(%s)</span> %s <span class="mp">%s</span><p>%s</p></div>' % (L('[[%s|%s]]' % (nm, q)), ds, '', M(q), tx)
         h += '<p class="cost">%s</p>%s</div>' % (cost, _ev(fev, True))
-    h += '<h3 class="sh2">%s</h3><ol class="rank">' % ('The rest, ranked' if d.get('fort') else 'Ranked')
+    h += '<h3 class="sh2">%s</h3><ol class="rank">' % ('The rest' if d.get('fort') else 'What to do')
     for k, (nm, q, ds, wh, why, how, ev, mq_, thin) in enumerate(d['ranked'], 1):
-        h += ('<li><span class="n">%d</span><div class="b"><div class="hd"><b>%s</b> <span>(%s)</span></div><p class="w">%s</p>'
-              '<div class="mt"><i>%s</i> %s <span class="mp">%s</span></div>%s</div></li>') % (k, L('[[%s|%s]]' % (nm, q)), ds, why, wh, how, M(mq_), _ev(ev, thin))
+        h += ('<li><div class="b"><div class="hd"><b>%s</b> <span>(%s)</span></div><p class="w">%s</p>'
+              '<div class="mt"><i>%s</i> %s <span class="mp">%s</span></div>%s</div></li>') % (L('[[%s|%s]]' % (nm, q)), ds, why, wh, how, M(mq_), _ev(ev, thin))
     h += '</ol>'
     if d.get('dated'):
         lab, nm, q, ds, tx, ev, mq_ = d['dated']
