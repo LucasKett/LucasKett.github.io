@@ -211,7 +211,7 @@ TL[2] = ([('Lords and rebels', '1306&ndash;1802'), ('The emperors', '1802&ndash;
 ])
 WTD[2] = dict(
  sub='What to do · ranked on independent reports',
- intro='The list mixes Hue and Hoi An; each item says which, best first.',
+ intro='The list covers Hue and Hoi An together.',
  ranked=[
   ('Imperial City', 'Hue Imperial City', 'Hue: the walled palace of the Nguyen emperors', 'Half day',
    'A Forbidden City in miniature beside the Perfume River, with gates, halls and gardens, and large ruined areas left from the 1968 battle.',
@@ -289,7 +289,7 @@ TL[8] = ([('Muang Sua and Lan Xang', '698&ndash;1707'), ('A royal kingdom', '170
 ])
 WTD[8] = dict(
  sub='What to do · ranked on independent reports',
- intro='Best first. Two or three nights is usually enough in Luang Prabang and in Nong Khiaw with Muang Ngoi, so the nine days can flex.',
+ intro='Two or three nights is enough in Luang Prabang and in Nong Khiaw with Muang Ngoi, so the nine days can flex.',
  ranked=[
   ('Kuang Si Falls', 'Kuang Si Falls Luang Prabang', 'Luang Prabang: tiered turquoise falls, about 21 km out', 'Half day',
    'A multi-tiered cascade of turquoise pools to swim in, with a bear rescue sanctuary at the start of the trail. It is dozens of falls, each bigger than the last.',
@@ -352,7 +352,7 @@ TL[0] = ([('Citadel to capital', '3rd c. BC&ndash;1397'), ('Rule from abroad', '
  (3, '2008', 'Much bigger', 'Ha Tay, Me Linh and part of Hoa Binh are merged into the city.', 'seal'),
 ])
 WTD[0] = dict(
- intro='Hanoi is the one place on this leg you pass through twice, so the items are ranked for the first visit, 22 to 27 December. The Old Quarter alone fills a day or two.',
+ intro='Hanoi is the one place on this leg you pass through twice; this is the first visit, 22 to 27 December. The Old Quarter alone fills a day or two.',
  ranked=[
   ('Old Quarter and Hoan Kiem Lake', 'Hanoi Old Quarter Hoan Kiem Lake', 'a maze of trade streets around the lake', 'A day or two',
    'Every guide starts here: hundreds of interlocking alleys, one trade to a street, and the lake as the calm centre. Walk with no plan and let it pull you around.',
@@ -402,7 +402,7 @@ TL[1] = ([('Ancient capital', '968&ndash;1010'), ('Today', '2014 on')], [
  (1, '2016', 'Skull Island', 'Scenes for the film Kong: Skull Island are shot around Trang An.', 'mount'),
 ])
 WTD[1] = dict(
- intro='Two nights is the length most guides give it. Trang An and the viewpoint are the two things that justify the stop; the rest is bonus.',
+ intro='Two nights covers it. Trang An and the viewpoint justify the stop; the rest is a bonus.',
  ranked=[
   ('Trang An boat ride', 'Trang An boat tour Ninh Binh', 'rowing boats through limestone caves', '2.5–3 hours',
    'Sit in a small boat while a local rows you through low caves under karst peaks. Writers who did both boat rides put this one first: it is calmer and better organised than Tam Coc.',
@@ -452,7 +452,7 @@ TL[3] = ([('A hill station is found', '1893&ndash;1916'), ('Summer capital', '19
  (2, '1990', 'The Crazy House', 'The Hang Nga guesthouse, a tree-shaped fantasy of concrete, opens.', 'tree'),
 ])
 WTD[3] = dict(
- intro='Two or three days is the usual advice: one for the town and the Crazy House, one for canyoning, and one for the countryside. The best of it is outside the centre, so group things by area.',
+ intro='Two or three days: one for the town and the Crazy House, one for canyoning, and one for the countryside. The best of it is outside the centre, so group things by area.',
  ranked=[
   ('Canyoning', 'Dalat canyoning Datanla', 'abseiling and jumping down a waterfall gorge', 'A day',
    'Called the single best thing to do in Da Lat: abseils, cliff jumps and swims through a forested canyon. It usually costs about £22–35 with lunch and gear.',
@@ -508,7 +508,7 @@ TL[4] = ([('Prey Nokor to Gia Dinh', 'c. 1145&ndash;1859'), ('French Saigon', '1
  (2, '2025', 'Much bigger', 'Binh Duong and Ba Ria–Vung Tau merge into the city.', 'seal'),
 ])
 WTD[4] = dict(
- intro='This chapter is two things: Saigon, then the delta by bus. The delta is best done in two bases rather than rushed, so the Mekong items below say where each one sits.',
+ intro='Saigon first, then the delta by bus. The delta works best from two bases rather than rushed.',
  ranked=[
   ('War Remnants Museum', 'War Remnants Museum Ho Chi Minh City', 'Saigon: the American War from the Vietnamese side', '2 hours',
    'Named the city’s most powerful sight: photographs, captured aircraft outside, and the effects of Agent Orange. Expect disturbing images.',
@@ -563,7 +563,7 @@ TL[5] = ([('Angkor', 'c. 1113&ndash;1431'), ('Lost and found', '1432&ndash;1992'
  (1, '1992', 'World Heritage', 'Angkor is inscribed, and listed as in danger until 2004.', 'star'),
 ])
 WTD[5] = dict(
- intro='Phnom Penh takes two days at most and Angkor is the reason for the second half; the list mixes them, best first. Most writers recommend three days for the temples, and some say the sunrise crowd cannot be avoided.',
+ intro='Phnom Penh takes two days at most; Angkor is the reason for the second half and wants three days. The sunrise crowd at Angkor Wat is hard to dodge.',
  ranked=[
   ('Angkor Wat', 'Angkor Wat sunrise', 'Siem Reap: the great temple of the Khmer empire', 'A morning',
    'The largest religious monument in the world and the centre of the pass. Sunrise is the classic start; one writer who tried to dodge the crowd concluded you cannot.',
