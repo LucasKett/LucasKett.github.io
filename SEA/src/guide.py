@@ -158,7 +158,7 @@ def wtd_body(d):
     if d.get('dated'):
         lab, nm, q, ds, tx, ev, mq_ = d['dated']
         h += '<h3 class="sh2">%s</h3><div class="fort"><div class="it"><b>%s</b> <span>(%s)</span> <span class="mp">%s</span><p>%s</p></div>%s</div>' % (lab, L('[[%s|%s]]' % (nm, q)), ds, M(mq_), tx, _ev(ev, False))
-    h += '<h3 class="sh2">Eat, cheaply</h3><div class="eats">'
+    h += '<h3 class="sh2">Where to eat</h3><div class="eats">'
     for kind, nm, q, tx in d['eat']:
         h += '<div class="it"><i>%s</i> <b>%s</b> <span>%s</span> <span class="mp">%s</span></div>' % (kind, L('[[%s|%s]]' % (nm, q)), tx, M(q))
     h += ('<p class="cost">%s</p>' % d['eatnote'] if d.get('eatnote') else '') + '</div>'
@@ -332,4 +332,163 @@ WTD[8] = dict(
  ],
  eatnote='',
  skip='Left off: packaged day tours that bundle the falls, the caves and a whisky village. They top the commercial lists, and I found no independent first-hand reports for them.',
+)
+
+# ================= Hanoi =================
+TL[0] = ([('Citadel to capital', '3rd c. BC&ndash;1397'), ('Rule from abroad', '1397&ndash;1831'), ('French Hanoi', '1873&ndash;1945'), ('Capital again', '1945 on')], [
+ (0, '3rd c. BC', 'Co Loa', 'A citadel is built in the area that later becomes Hanoi.', 'wall'),
+ (0, '866', 'Dai La', 'The Tang general Gao Pian retakes the city and renames it Dai La.', 'swords'),
+ (0, '1010', 'Thang Long', 'Ly Thai To makes it his capital and names it Thang Long, the Ascending Dragon.', 'crown'),
+ (0, '1070', 'A first university', 'The Temple of Literature is built in honour of Confucius and his disciples.', 'book'),
+ (1, '1397', 'Dong Do', 'The capital moves to Thanh Hoa and Thang Long becomes the Eastern Capital.', 'flag'),
+ (1, '1408', 'The Ming', 'The Ming occupy Dai Viet and rename the city Dongguan.', 'swords'),
+ (1, '1428', 'Dong Kinh', 'Le Loi renames the city Dong Kinh, the Eastern Capital.', 'crown'),
+ (1, '1831', 'Ha Noi', 'Minh Mang gives it the name it still has: the city within the rivers.', 'seal'),
+ (2, '1873', 'The French arrive', 'They occupy Hanoi, and in 1888 take it over as a concession.', 'flag'),
+ (2, '1902', 'Indochina’s capital', 'Hanoi becomes the capital of French Indochina.', 'seal'),
+ (3, '1945', 'Independence', 'On 2 September Ho Chi Minh proclaims independence and Hanoi becomes the capital of the Democratic Republic.', 'star'),
+ (3, '1954', 'The French leave', 'On 10 October the army of the Democratic Republic takes over the city under the Geneva terms.', 'flag'),
+ (3, '1976', 'Capital of one country', 'On 2 July Hanoi becomes the capital of the unified Socialist Republic.', 'star'),
+ (3, '2008', 'Much bigger', 'Ha Tay, Me Linh and part of Hoa Binh are merged into the city.', 'seal'),
+])
+WTD[0] = dict(
+ intro='Hanoi is the one place on this leg you pass through twice, so the items are ranked for the first visit, 22 to 27 December. The Old Quarter alone fills a day or two.',
+ ranked=[
+  ('Old Quarter and Hoan Kiem Lake', 'Hanoi Old Quarter Hoan Kiem Lake', 'a maze of trade streets around the lake', 'A day or two',
+   'Every guide starts here: hundreds of interlocking alleys, one trade to a street, and the lake as the calm centre. Walk with no plan and let it pull you around.',
+   'Go round the lake early, before the scooters and the crowds.',
+   '', 'Hanoi Old Quarter', False),
+  ('Temple of Literature', 'Temple of Literature Hanoi', 'Vietnam’s first university, 1070', '1–2 hours',
+   'Courtyards and gardens built to honour Confucius, often called the country’s first university. It is the calmest large place in the centre.',
+   'Open 08:00–17:00 from November to March, at 58 Quoc Tu Giam; the ticket is about £0.90.',
+   '', 'Temple of Literature Hanoi', False),
+  ('Hoa Lo Prison', 'Hoa Lo Prison Museum Hanoi', 'a French colonial jail, later the “Hanoi Hilton”', '1–2 hours',
+   'Built by the French to hold Vietnamese revolutionaries, later used for American prisoners of war. Hoa Lo means “stove”.',
+   'It is the one place that covers both the French and the American war from the Vietnamese side.',
+   '', 'Hoa Lo Prison Hanoi', False),
+  ('Vietnam Museum of Ethnology', 'Vietnam Museum of Ethnology Hanoi', 'the country’s 54 peoples, with houses outdoors', 'Half a day',
+   'Reviewers who say pick one museum in Hanoi pick this. Indoor displays on everyday life, and full-size stilt houses and a longhouse in the garden.',
+   'It sets up the north: the groups you meet around Sapa and Ha Giang are in here. It is out of the centre, so take a Grab.',
+   '', 'Vietnam Museum of Ethnology', False),
+  ('Ho Chi Minh complex', 'Ho Chi Minh Mausoleum complex Hanoi', 'Ba Dinh Square: mausoleum, stilt house, One Pillar Pagoda', 'A morning',
+   'The embalmed leader lies in a marble mausoleum modelled on Lenin’s. The stilt house, the presidential palace grounds and the One Pillar Pagoda sit in the same gardens.',
+   'The mausoleum is open mornings and closed on Mondays and Fridays; it is sometimes shut for maintenance, so ask at your hostel. Entry is free, and the stilt house and pagoda are about £0.75 each.',
+   '', 'Ho Chi Minh Mausoleum', False),
+  ('Long Bien Bridge', 'Long Bien Bridge Hanoi', 'a French-built iron rail bridge over the Red River', '1 hour',
+   'A long rusting span still carrying trains, with the river and its sandbanks below. A good place for photographs at dawn or dusk.',
+   '',
+   '', 'Long Bien Bridge', False),
+  ('Water puppets', 'Thang Long Water Puppet Theatre Hanoi', 'a performance of folk legends on a pool', '1 hour',
+   'Puppets dance on water in the story of the sword and the golden tortoise of Hoan Kiem Lake. It is the most touristy thing on the list, so it is last.',
+   '',
+   '', 'Thang Long Water Puppet Theatre', False),
+ ],
+ dated=('26 December','Tailor measurements','made to measure suit tailor Hanoi','if the suit is cut here','Measurements for the navy suit, if it happens in Hanoi rather than Hoi An.','','tailor Hanoi made to measure'),
+ eat=[
+  ('bun cha', 'Bun cha Huong Lien', 'Bun cha Huong Lien Hanoi', 'grilled pork patties with noodles and herbs, Hanoi’s lunch dish'),
+  ('beef noodle soup', 'Pho bo', 'pho bo Hanoi Old Quarter', 'beef noodle soup, the northern clear-broth version; any busy street stall'),
+  ('egg coffee', 'Cafe Giang', 'Cafe Giang egg coffee Hanoi', 'cà phê trứng, coffee under whipped egg yolk, from the cafe that started it'),
+  ('beer', 'Ta Hien bia hoi corner', 'Ta Hien Street Hanoi', 'fresh draught beer at the cheapest prices in the city, on plastic stools'),
+  ('banh mi', 'Banh mi stalls', 'banh mi Hanoi Hang Ca', 'a sandwich for a few pence; follow the queue'),
+ ],
+ eatnote='',
+)
+
+# ================= Ninh Binh =================
+TL[1] = ([('Ancient capital', '968&ndash;1010'), ('Today', '2014 on')], [
+ (0, '968', 'Hoa Lu', 'The first capital of an independent Vietnam is established in the valley, and temples to the Dinh and Le emperors still stand there.', 'crown'),
+ (0, '1010', 'The capital leaves', 'Ly Thai To moves the court north to Thang Long, now Hanoi.', 'flag'),
+ (1, '2014', 'World Heritage', 'The Trang An Landscape Complex is inscribed: limestone peaks, river caves and the old capital together.', 'star'),
+ (1, '2016', 'Skull Island', 'Scenes for the film Kong: Skull Island are shot around Trang An.', 'mount'),
+])
+WTD[1] = dict(
+ intro='Two nights is the length most guides give it. Trang An and the viewpoint are the two things that justify the stop; the rest is bonus.',
+ ranked=[
+  ('Trang An boat ride', 'Trang An boat tour Ninh Binh', 'rowing boats through limestone caves', '2.5–3 hours',
+   'Sit in a small boat while a local rows you through low caves under karst peaks. Writers who did both boat rides put this one first: it is calmer and better organised than Tam Coc.',
+   'About £7–9, and start around 07:00 for the quiet. Three routes to choose from.',
+   '', 'Trang An Ninh Binh', False),
+  ('Hang Mua viewpoint', 'Hang Mua viewpoint Ninh Binh', 'about 500 steps up for the whole valley', '1.5 hours',
+   'The most photographed view in the province: the river winding through paddies below, with peaks on every side. The steps are steep, uneven and unshaded.',
+   'About £3, open 06:00–19:00. Go when it opens: one visitor at 16:00 found it so crowded it felt unsafe. Wear shoes with grip.',
+   '', 'Hang Mua Ninh Binh', False),
+  ('Hoa Lu', 'Hoa Lu ancient capital Ninh Binh', 'Vietnam’s capital from 968 to 1010', '1–2 hours',
+   'Temples to the Dinh and Le emperors in a valley ringed by cliffs. It is the history that links Ninh Binh to Hanoi, which became the capital when the court left here.',
+   'The ticket is about £0.60.',
+   '', 'Hoa Lu Ninh Binh', False),
+  ('Tam Coc boat ride', 'Tam Coc boat ride Ninh Binh', 'three caves along the Ngo Dong River', '1.5–2 hours',
+   'The same kind of ride as Trang An, so do one or the other. Tam Coc runs between rice fields and through three low caves. Some writers report pushy vendors selling snacks on the water.',
+   'Ticket about £3.50 plus about £4.50 for the boat. Duck when the boat enters a cave.',
+   '', 'Tam Coc Ninh Binh', False),
+  ('Cycle the Tam Coc lanes', 'Tam Coc Bich Dong Pagoda cycling', 'paddies, pagodas and small lanes by bike', 'Half a day',
+   'Distances are short, so a second day can be spent on a bike between the paddies, Bich Dong Pagoda and the villages.',
+   'Many guesthouses lend bikes free.',
+   '', 'Bich Dong Pagoda Ninh Binh', False),
+  ('Bai Dinh Pagoda', 'Bai Dinh Pagoda Ninh Binh', 'a vast modern temple complex', '2 hours',
+   'Named in roundups as one of the stops, and very large. It is the same kind of sight as the temples you will pass on every other leg.',
+   '',
+   '', 'Bai Dinh Pagoda', True),
+ ],
+ eat=[
+  ('crispy rice', 'Com chay', 'com chay Ninh Binh crispy rice', 'the province’s famous scorched rice crust, eaten with goat or dipped in sauce; sold almost everywhere'),
+  ('mountain goat', 'Goat noodle soup', 'pho de Ninh Binh goat noodle soup', 'the cheapest way into goat, about £1.50–2.40 a bowl'),
+  ('mountain goat', 'Cuong De', 'Nhà hàng Cường Dê Tam Coc', 'goat restaurant nearest the Tam Coc boat pier, open 08:00–21:00; try goat in lime juice (dê tái chanh) or charcoal-grilled'),
+  ('sour pork', 'Nem Yen Mac', 'Nem chua Yen Mac Ninh Binh', 'a fermented pork snack from the Yen Mac area, sold roadside'),
+ ],
+ eatnote='',
+)
+
+# ================= Da Lat =================
+TL[3] = ([('A hill station is found', '1893&ndash;1916'), ('Summer capital', '1927&ndash;1949'), ('Since 1975', '1975 on')], [
+ (0, '1893', 'Yersin', 'Alexandre Yersin finds the Lam Vien plateau and the French begin to ask for a highland resort.', 'mount'),
+ (0, '1898–99', 'A road and a site', 'A road-building expedition runs; Etienne Tardif proposes the site of today’s town.', 'flag'),
+ (0, '1907', 'The first hotel', 'The first hotel is built.', 'coin'),
+ (0, '1916', 'A town', 'The Hue court announces the establishment of Da Lat.', 'seal'),
+ (1, '1927', 'Lycée Yersin', 'The school opens, and by the 1930s French plans to make Da Lat a summer or federal capital of Indochina are being argued.', 'book'),
+ (1, '1933–38', 'Bao Dai’s villa', 'The Third Mansion is built for the family of the last emperor; Governor Jean Decoux’s summer house dates from 1933.', 'crown'),
+ (1, '1938', 'The station', 'Da Lat Railway Station is built, and still stands; it was declared a national monument in 2001.', 'train'),
+ (1, '1949', 'Bao Dai buys a mansion', 'The emperor buys the First Mansion.', 'coin'),
+ (2, '1975', 'Presidents’ summer houses end', 'The mansions had been used as summer residences by South Vietnam’s presidents until 1975.', 'flag'),
+ (2, '1990', 'The Crazy House', 'The Hang Nga guesthouse, a tree-shaped fantasy of concrete, opens.', 'tree'),
+])
+WTD[3] = dict(
+ intro='Two or three days is the usual advice: one for the town and the Crazy House, one for canyoning, and one for the countryside. The best of it is outside the centre, so group things by area.',
+ ranked=[
+  ('Canyoning', 'Dalat canyoning Datanla', 'abseiling and jumping down a waterfall gorge', 'A day',
+   'Called the single best thing to do in Da Lat: abseils, cliff jumps and swims through a forested canyon. It usually costs about £22–35 with lunch and gear.',
+   'There have been accidents with cheap outfits, so choose an operator on recent reviews, not on price.',
+   '', 'Datanla Waterfall Dalat', False),
+  ('Langbiang Mountain', 'Langbiang mountain hike Dalat', 'the highest peak around Da Lat', 'Half a day',
+   'A hike to the top for views over grassy hills, fields and still lakes in the valley below.',
+   '',
+   '', 'Langbiang Mountain Dalat', False),
+  ('Pongour Waterfall', 'Pongour Waterfall Dalat', 'a wide waterfall out in the countryside', 'Half a day',
+   'One travel site says that if you only see one waterfall, it should be this one, ahead of the closer ones. It needs a ride out of town.',
+   '',
+   '', 'Pongour Waterfall', False),
+  ('Crazy House', 'Crazy House Dalat Hang Nga', 'a fantasy building shaped like a tree', 'About an hour',
+   'A maze of tunnels, stairs and organic rooms begun by the architect Dang Viet Nga, who trained in Russia. Everyone puts it on the list, and a few pounds covers it.',
+   'Best early or late: the corridors are narrow and tour groups arrive mid-morning.',
+   '', 'Crazy House Dalat', False),
+  ('Bao Dai’s villa', 'Bao Dai Summer Palace Dalat', 'the last emperor’s 1930s villa', '1 hour',
+   'A 1930s villa built for Emperor Bao Dai’s family, kept furnished. It adds the colonial side of Da Lat’s story, rather than another imperial palace like Hue’s.',
+   '',
+   '', 'Bao Dai Summer Palace Dalat', False),
+  ('Da Lat Railway Station', 'Da Lat Railway Station', 'an art deco station from 1938', '30 minutes',
+   'A short look at a station that is a national monument.',
+   '',
+   '', 'Da Lat Railway Station', True),
+  ('Linh Phuoc Pagoda', 'Linh Phuoc Pagoda Dalat', 'a pagoda covered in mosaic', '1 hour',
+   'Named in roundups. Pagodas are the repeat sight of this trip, so it ranks last.',
+   '',
+   '', 'Linh Phuoc Pagoda Dalat', True),
+ ],
+ eat=[
+  ('grilled rice paper', 'Banh trang nuong', 'Dì Đinh bánh tráng nướng Dalat', 'the “Dalat pizza”, grilled rice paper with egg and toppings, about £0.50–0.75; the night market has dozens of stalls and Di Dinh is named'),
+  ('mini pancakes', 'Banh can Co Thuong', 'Bánh căn Cô Thương Dalat', 'small rice cakes cooked in clay moulds, a breakfast dish; the Tang Bat Ho morning street has several'),
+  ('chicken rice rolls', 'Banh uot long ga', 'bánh ướt lòng gà Dalat', 'wet rice pancake with chicken, rarely found outside Da Lat, about £0.75–1.20, mid-morning'),
+  ('grilled pork', 'Nem nuong Hanh Tam', 'Hạnh Tâm Bún và Nem Nướng Đà Lạt', 'lemongrass pork skewers with a peanut sauce'),
+  ('soy milk', 'Hot soy milk', 'sữa đậu nành nóng Dalat', 'warm soy milk from the night-market stalls for about £0.30–0.60'),
+ ],
+ eatnote='',
 )
