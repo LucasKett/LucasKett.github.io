@@ -174,9 +174,9 @@ if(vp&&sv&&mo&&window.d3){
   function placeStrip(){var sc=vp.querySelector('.mscrub'),B=10;if(sc&&sc.offsetHeight)B=Math.max(10,window.innerHeight-sc.getBoundingClientRect().top+8);strip.style.setProperty('--sb',B+'px');vp.style.setProperty('--pb',(B+strip.offsetHeight+8-84)+'px')}
   function hideStrip(){vp.style.removeProperty('--pb');strip.classList.remove('on','bump');if(selM)selM.e.classList.remove('sel');selM=null}
   function showStrip(m){if(selM)selM.e.classList.remove('sel');selM=m;m.e.classList.add('sel');var a=m.e;
-    strip.setAttribute('href',a.getAttribute('href'));sB.textContent=a.getAttribute('data-n');sI.textContent=a.getAttribute('data-d');
+    strip.setAttribute('href',a.getAttribute('href'));sB.textContent=a.getAttribute('data-n');sI.textContent=(a.getAttribute('data-d')||'').replace(/(January|February|March|April|May|June|July|August|September|October|November|December)/g,function(w){return w.slice(0,3)}).replace(' – ','–');
     sE.textContent=(a.getAttribute('data-t')||'').split('|').join(' · ');
-    wxE.textContent='';wxGet(a.getAttribute('data-n'),function(tx){if(selM===m&&tx){wxE.textContent=tx;placeStrip()}});
+    wxE.textContent='';wxGet(a.getAttribute('data-n'),function(tx){if(selM===m&&tx){wxE.textContent=tx.replace(/ \u00b7 Open-Meteo$/,'');placeStrip()}});
     strip.classList.remove('bump');void strip.offsetWidth;strip.classList.add('on','bump');placeStrip()}
   function clampT(k,tx,ty){var W=pgEl.clientWidth,H=pgEl.clientHeight;return d3.zoomIdentity.translate(Math.max(W-k*W,Math.min(0,tx)),Math.max(H-k*H,Math.min(0,ty))).scale(k)}
   function glide(m,k,dur){var W=pgEl.clientWidth,H=pgEl.clientHeight;k=Math.max(t.k,k);

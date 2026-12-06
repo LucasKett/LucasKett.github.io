@@ -720,16 +720,16 @@ GUIDECSS='''
 '''
 FEATCSS='''
 .mstrip{display:none}
-#mo:checked~.mapbox .mstrip{display:block;position:fixed;left:10px;right:10px;bottom:var(--sb,0px);z-index:6;padding:20px 20px 14px;background:linear-gradient(#efd2a6,#e6c08c);border:1px solid #8a6a43;border-radius:3px;box-shadow:0 -4px 16px rgba(60,35,10,.24);color:#34302d;text-align:left;text-decoration:none;transform:translateY(36px);opacity:0;pointer-events:none;transition:transform .4s cubic-bezier(.2,.85,.25,1),opacity .3s;-webkit-tap-highlight-color:transparent}
+#mo:checked~.mapbox .mstrip{display:block;position:fixed;left:10px;right:10px;bottom:var(--sb,0px);z-index:6;padding:9px 40px 8px 14px;background:linear-gradient(#efd2a6,#e6c08c);border:1px solid #8a6a43;border-radius:3px;box-shadow:0 -4px 16px rgba(60,35,10,.24);color:#34302d;text-align:left;text-decoration:none;transform:translateY(36px);opacity:0;pointer-events:none;transition:transform .4s cubic-bezier(.2,.85,.25,1),opacity .3s;-webkit-tap-highlight-color:transparent}
 #mo:checked~.mapbox .mstrip.on{transform:none;opacity:1;pointer-events:auto}
 #mo:checked~.mapbox .mstrip.bump{animation:mbump .7s .4s ease-in-out}
 @keyframes mbump{0%,100%{transform:none}40%{transform:translateY(-7px)}70%{transform:translateY(-2px)}}
-.mstrip b{display:block;font:400 25px/1.1 var(--disp,serif);letter-spacing:.01em}
-.mstrip i{display:block;font:italic 14px/1.4 var(--hand,serif);color:#6b5236;margin:2px 0 6px}
-.mstrip em{display:block;font:15px/1.4 var(--hand,serif);font-style:normal}
-.mstrip .wx{display:block;font:italic 14px/1.4 var(--hand,serif);color:#6b5236;margin-top:6px}.mstrip .wx:empty{display:none}
-.mstrip .x{position:absolute;top:8px;right:8px;width:34px;height:34px;font:26px/32px Georgia,serif;text-align:center;color:#6b5236}
-.mstrip::before{content:"";position:absolute;top:7px;left:50%;width:38px;height:4px;margin-left:-19px;border-radius:2px;background:rgba(80,50,20,.28)}
+.mstrip b{display:inline;font:400 21px/1.2 var(--disp,serif);letter-spacing:.01em}
+.mstrip i{display:inline;font:italic 13px/1.3 var(--hand,serif);color:#6b5236;margin:0 0 0 8px}
+.mstrip em{display:block;font:14px/1.3 var(--hand,serif);font-style:normal;margin-top:2px}
+.mstrip .wx{display:block;font:italic 12.5px/1.3 var(--hand,serif);color:#6b5236;margin-top:2px}.mstrip .wx:empty{display:none}
+.mstrip .x{position:absolute;top:2px;right:2px;width:34px;height:34px;font:24px/32px Georgia,serif;text-align:center;color:#6b5236}
+.mstrip::before{display:none}
 .pn.sel circle:nth-of-type(2){stroke-width:2.8;fill:#8a2d1a}
 #mplay .ps{display:none}#mplay.on .ps{display:block}#mplay.on .pp,#mplay.on .pa{display:none}
 #trv .rg{fill:none;stroke:#8a2d1a;stroke-width:1.4;opacity:.6;animation:trvp 1.5s ease-out infinite;transform-box:fill-box;transform-origin:center}
