@@ -171,12 +171,13 @@ if(vp&&sv&&mo&&window.d3){
   window.seaWxGet=wxGet;
 
   function ox0(){return mks[0].px-mks[0].x*s0}function oy0(){return mks[0].py-mks[0].y*s0}
+  function placeStrip(){var sc=vp.querySelector('.mscrub'),B=10;if(sc&&sc.offsetHeight)B=Math.max(10,window.innerHeight-sc.getBoundingClientRect().top+8);strip.style.setProperty('--sb',B+'px');vp.style.setProperty('--pb',(B+strip.offsetHeight+8-84)+'px')}
   function hideStrip(){vp.style.removeProperty('--pb');strip.classList.remove('on','bump');if(selM)selM.e.classList.remove('sel');selM=null}
   function showStrip(m){if(selM)selM.e.classList.remove('sel');selM=m;m.e.classList.add('sel');var a=m.e;
     strip.setAttribute('href',a.getAttribute('href'));sB.textContent=a.getAttribute('data-n');sI.textContent=a.getAttribute('data-d');
     sE.textContent=(a.getAttribute('data-t')||'').split('|').join(' · ');
-    wxE.textContent='';wxGet(a.getAttribute('data-n'),function(tx){if(selM===m&&tx){wxE.textContent=tx;vp.style.setProperty('--pb',(strip.offsetHeight+8)+'px')}});
-    strip.classList.remove('bump');void strip.offsetWidth;strip.classList.add('on','bump');vp.style.setProperty('--pb',(strip.offsetHeight+8)+'px')}
+    wxE.textContent='';wxGet(a.getAttribute('data-n'),function(tx){if(selM===m&&tx){wxE.textContent=tx;placeStrip()}});
+    strip.classList.remove('bump');void strip.offsetWidth;strip.classList.add('on','bump');placeStrip()}
   function clampT(k,tx,ty){var W=pgEl.clientWidth,H=pgEl.clientHeight;return d3.zoomIdentity.translate(Math.max(W-k*W,Math.min(0,tx)),Math.max(H-k*H,Math.min(0,ty))).scale(k)}
   function glide(m,k,dur){var W=pgEl.clientWidth,H=pgEl.clientHeight;k=Math.max(t.k,k);
     d3.select(sv).transition().duration(dur||800).call(zm.transform,clampT(k,W/2-k*m.px,H*.3-k*m.py))}

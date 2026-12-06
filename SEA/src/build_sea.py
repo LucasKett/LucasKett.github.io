@@ -720,8 +720,8 @@ GUIDECSS='''
 '''
 FEATCSS='''
 .mstrip{display:none}
-#mo:checked~.mapbox .mstrip{display:block;position:fixed;left:0;right:0;bottom:0;z-index:6;padding:20px 20px calc(18px + env(safe-area-inset-bottom));background:linear-gradient(#efd2a6,#e6c08c);border-top:1px solid #8a6a43;box-shadow:0 -8px 22px rgba(60,35,10,.28);color:#34302d;text-align:left;text-decoration:none;transform:translateY(110%);transition:transform .4s cubic-bezier(.2,.85,.25,1);-webkit-tap-highlight-color:transparent}
-#mo:checked~.mapbox .mstrip.on{transform:none}
+#mo:checked~.mapbox .mstrip{display:block;position:fixed;left:10px;right:10px;bottom:var(--sb,0px);z-index:6;padding:20px 20px 14px;background:linear-gradient(#efd2a6,#e6c08c);border:1px solid #8a6a43;border-radius:3px;box-shadow:0 -4px 16px rgba(60,35,10,.24);color:#34302d;text-align:left;text-decoration:none;transform:translateY(36px);opacity:0;pointer-events:none;transition:transform .4s cubic-bezier(.2,.85,.25,1),opacity .3s;-webkit-tap-highlight-color:transparent}
+#mo:checked~.mapbox .mstrip.on{transform:none;opacity:1;pointer-events:auto}
 #mo:checked~.mapbox .mstrip.bump{animation:mbump .7s .4s ease-in-out}
 @keyframes mbump{0%,100%{transform:none}40%{transform:translateY(-7px)}70%{transform:translateY(-2px)}}
 .mstrip b{display:block;font:400 25px/1.1 var(--disp,serif);letter-spacing:.01em}
@@ -923,7 +923,7 @@ html.tb [data-tab=plan] .tp-about,html.tb [data-tab=about] .tp-plan{display:none
 .tp-about .about{margin-top:12px}
 """
 GUIDECSS+=""".mscrub{display:none}
-#mo:checked~.mapbox.sc .mscrub{display:grid;grid-template-columns:38px 1fr;gap:10px;align-items:center;position:fixed;left:10px;right:10px;bottom:var(--pb,calc(max(18px,env(safe-area-inset-bottom)) + 43px));z-index:7;padding:8px 14px 6px 8px;background:rgba(236,200,150,.95);border:1px solid var(--c);border-radius:3px;transition:bottom .4s cubic-bezier(.2,.85,.25,1);touch-action:none;box-shadow:0 2px 8px rgba(60,35,10,.18)}
+#mo:checked~.mapbox.sc .mscrub{display:grid;grid-template-columns:38px 1fr;gap:10px;align-items:center;position:fixed;left:10px;right:10px;bottom:calc(max(18px,env(safe-area-inset-bottom)) + 43px);z-index:7;padding:8px 14px 6px 8px;background:rgba(236,200,150,.95);border:1px solid var(--c);border-radius:3px;touch-action:none;box-shadow:0 2px 8px rgba(60,35,10,.18)}
 #mo:checked~.mapbox.sc .mzoom{bottom:calc(var(--pb,calc(max(18px,env(safe-area-inset-bottom)) + 43px)) + 84px);transition:bottom .4s cubic-bezier(.2,.85,.25,1)}
 .mscrub button{width:38px;height:38px;padding:0;display:flex;align-items:center;justify-content:center;border:1px solid var(--c);border-radius:3px;background:rgba(246,214,170,.9);-webkit-tap-highlight-color:transparent}
 .msb{min-width:0}.msl{display:flex;align-items:baseline;gap:8px;height:21px;white-space:nowrap;overflow:hidden}
