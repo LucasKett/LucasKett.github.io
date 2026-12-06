@@ -31,7 +31,7 @@ def L(txt):
         a=m.group(1); q=m.group(2) or a
         return '<a href="%s">%s</a>'%(gq(q).replace('&','&amp;'),a)
     return re.sub(r'\[\[([^\]|]+)(?:\|([^\]]+))?\]\]',r,txt)
-def M(q): return '<a href="%s">Map</a>'%mq(q)
+def M(q): return '<a class="mi" href="%s" aria-label="Map"><svg class="wi" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 14.5s4.8-4.1 4.8-8.2a4.8 4.8 0 0 0-9.6 0c0 4.1 4.8 8.2 4.8 8.2z"/><circle cx="8" cy="6.3" r="1.7"/></svg></a>'%mq(q)
 import guide as GD
 GD.init(L,M,gq)
 
@@ -688,6 +688,7 @@ GUIDECSS='''
 .eats .it i{font-style:normal;font-variant:small-caps;letter-spacing:.1em;color:#8a2d1a;font-size:12.5px;margin-right:3px}
 .cost{margin:4px 0 2px;font-size:13.5px;line-height:1.35}
 .mp a{font-size:12px;font-variant:small-caps;letter-spacing:.08em}
+a.mi{margin-left:2px}a.mi .wi{margin:0;width:15px;height:15px;stroke-width:1.3;color:#6e2a1c}
 .rank{list-style:none;margin:0;padding:0}
 .rank li{display:block;padding:9px 0;border-top:1px solid rgba(80,50,20,.2)}
 .rank li:first-child{border-top:0}
