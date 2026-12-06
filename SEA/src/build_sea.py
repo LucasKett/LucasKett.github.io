@@ -871,7 +871,7 @@ y[1].animate([{transform:P+'rotateY(-104deg)',filter:'brightness(.7)',opacity:0}
 js=''
 html='''<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><script>document.documentElement.className+=' inkjs'</script>
-<title>Southeast Asia: Hanoi to Australia (book sample)</title>
+<title>Southeast Asia Travel Plan</title>
 <style>%s</style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>%s
 <pattern id="hd" width="2.6" height="2.6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V2.6" stroke="#3b3734" stroke-width=".42"/></pattern>
@@ -1009,7 +1009,7 @@ _ic=_Im.new('RGBA',(512,512),(36,26,18,255))
 _w=int(512*.66); _h=int(_w*_lg.size[1]/_lg.size[0]); _l=_lg.resize((_w,_h),_Im.LANCZOS)
 _ic.alpha_composite(_l,((512-_w)//2,(512-_h)//2))
 _ic.convert('RGB').save(OUT+'/icon-512.png'); _ic.convert('RGB').resize((192,192),_Im.LANCZOS).save(OUT+'/icon-192.png'); _ic.convert('RGB').resize((180,180),_Im.LANCZOS).save(OUT+'/icon.png')
-open(OUT+'/manifest.webmanifest','w').write(_js.dumps({'name':'Southeast Asia: Hanoi to Australia','short_name':'SE Asia','start_url':'/SEA/','scope':'/SEA/','display':'standalone','background_color':'#241a12','theme_color':'#241a12','icons':[{'src':'/SEA/icon-192.png','sizes':'192x192','type':'image/png'},{'src':'/SEA/icon-512.png','sizes':'512x512','type':'image/png'}]}))
+open(OUT+'/manifest.webmanifest','w').write(_js.dumps({'name':'Southeast Asia Travel Plan','short_name':'SE Asia','start_url':'/SEA/','scope':'/SEA/','display':'standalone','background_color':'#241a12','theme_color':'#241a12','icons':[{'src':'/SEA/icon-192.png','sizes':'192x192','type':'image/png'},{'src':'/SEA/icon-512.png','sizes':'512x512','type':'image/png'}]}))
 _files=sorted('/SEA/assets/'+f for f in os.listdir(_ad))+['/SEA/icon.png','/SEA/manifest.webmanifest']
 _ver=hashlib.md5((html+''.join(_files)).encode()).hexdigest()[:10]
 SW="""const V='sea-%s';
