@@ -73,7 +73,7 @@ TRIP.stops.push(
  dates:"Tue 8 – Fri 11 Dec",len:"3 nights",
  blurb:"The Jinsha (the upper Yangtze) cuts between the Jade Dragon and Haba snow mountains, nearly 4 km deep. The High Trail runs along the north side for about 22–25 km. Two nights in Lijiang first, then a night halfway along the trail while the big bag rides ahead to Tina's.",
  plan:[["Tue 8 Dec","Bus from Shaxi to [[Lijiang|Naxi old-town city]], about 2.5 h."],
-  ["Wed 9 Dec","A day in Lijiang: [[Yuhu village|stone Naxi village under Jade Dragon Snow Mountain, Joseph Rock's old base|Yuhu village Lijiang]], [[Black Dragon Pool|park with the snow-mountain reflection|Black Dragon Pool Lijiang]] in the late afternoon, sunset from [[Wangu Tower|wooden tower on Lion Hill|Wangu Tower Lijiang]]."],
+  ["Wed 9 Dec","A day in Lijiang: [[Yuhu village|stone Naxi village under Jade Dragon Snow Mountain, Joseph Rock's old base|Yuhu village Lijiang]], [[Black Dragon Pool|park with the snow-mountain reflection|Black Dragon Pool Lijiang]] in the late afternoon."],
   ["Thu 10 Dec","07:35 Tina's bus from Changshui Road (about 2 h); the big bag rides on to Tina's. Get off at the trailhead or at [[Naxi Family Guesthouse|trailhead guesthouse, 纳西雅阁|Naxi Yage Guesthouse Tiger Leaping Gorge]] and eat there. The [[28 Bends|steep switchback climb|28 Bends Tiger Leaping Gorge]] (1–1.5 h, 500–600 m up), then on to Tea Horse or Halfway for the night. About 4–5 h walking."],
   ["Fri 11 Dec","About 2 h down past the waterfall to Tina's, collect the bag, then north to Shangri-La for Yubeng (see the next stop)."]],
  food:[{name:"Guesthouse kitchens",zh:"虎跳峡 客栈",what:"meals at Naxi Family, Tea Horse and Halfway",note:"Prices on the trail run double or triple town prices. Bring snacks and cash."}],

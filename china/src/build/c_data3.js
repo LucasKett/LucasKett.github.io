@@ -91,7 +91,7 @@ TRIP.days = [
 ["2026-12-06",16,"Shaxi → Shibaoshan → Shaxi","Cliff temples.",0],
 ["2026-12-07",16,"Shaxi","Yujin Bridge and the river villages.",0],
 ["2026-12-08",17,"Shaxi → Lijiang","Bus, leave the big bag at the hostel.",1],
-["2026-12-09",17,"Lijiang","Yuhu village, Black Dragon Pool, Wangu Tower at sunset.",0],
+["2026-12-09",17,"Lijiang","Yuhu village, then Black Dragon Pool in the late afternoon.",0],
 ["2026-12-10",17,"Lijiang → Tiger Leaping Gorge","Tina's bus at 07:35, the 28 Bends, a night at Halfway or Tea Horse.",1],
 ["2026-12-11",18,"Gorge → Tina's → Shangri-La","Down to Tina's, collect the bag, afternoon bus north.",1],
 ["2026-12-12",18,"Shangri-La → Feilai Temple","Over the Baima Snow Mountain pass; sunset on Meili.",1],
