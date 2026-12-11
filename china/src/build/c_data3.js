@@ -17,7 +17,7 @@ TRIP.wp = {
   emei:[103.48,29.60], xichang:[102.26,27.89], panzhihua:[101.72,26.58], guangtong:[101.85,25.33],
   zhangye:[100.45,38.93], wuwei:[102.64,37.93], jianchuan:[99.90,26.54], xiaguan:[100.23,25.60], yunlong:[99.37,25.88], chuxiong:[101.55,25.04], hanzhong:[107.02,33.07], guangyuan:[105.84,32.44], mianyang:[104.68,31.47],
   huanglong:[103.83,32.74], langmusi:[102.63,34.09], zoige:[102.96,33.58], chuanzhusi:[103.64,32.79], jiuzhai:[103.92,33.26], maoxian:[103.85,31.68], wenchuan:[103.59,31.48], dujiangyan:[103.62,31.00],
-  lijiang:[100.23,26.87], qiaotou:[100.08,27.18], jiuxiang:[103.38,25.08], shangrila:[99.70,27.83], benzilan:[99.30,28.24], deqin:[98.91,28.48], feilai:[98.88,28.44], ninong:[98.84,28.41],
+  lijiang:[100.23,26.87], qiaotou:[100.08,27.18], jiuxiang:[103.38,25.08], shangrila:[99.70,27.83], benzilan:[99.30,28.24], deqin:[98.91,28.48], feilai:[98.88,28.44], ninong:[98.862,28.369], xidang:[98.812,28.4255],
   manhao:[103.37,23.03], mengla:[103.03,22.58], jinshuihe:[103.33,22.62], jph1:[103.62,22.62]
 };
 
@@ -158,7 +158,7 @@ TRIP.extras = [
 ];
 
 TRIP.countryLabels = [["CHINA",109.2,33.6],["MONGOLIA",104.0,43.5],["KAZAKHSTAN",80.6,43.9],["KYRGYZSTAN",75.6,40.95],["TAJIKISTAN",73.6,38.25],["PAKISTAN",74.2,34.0],["INDIA",80.0,24.6],["NEPAL",84.0,28.35],["MYANMAR",96.2,22.2],["LAOS",102.4,20.75],["VIETNAM",106.9,22.25],["BANGLADESH",90.2,23.9]];
-/* [text, lon, lat, style, minimum zoom]. Style: "" region, "water" lake or river, "mtn" mountain range, "peak" (text carries the height). */
+/* [text, lon, lat, style, minimum zoom]. Style: "" region, "water" lake or river, "mtn" mountain range, "peak" (text carries the height), "spot" (a small dot for a place on the way). */
 TRIP.contextLabels = [
 ["Taklamakan Desert",83.0,38.8,"",1],["Tibetan Plateau",88.0,32.5,"",1],["Gobi",97.0,42.3,"",1],
 ["Tian Shan",84.5,43.0,"mtn",1],["Kunlun Mountains",84.5,36.1,"mtn",1.3],["Himalaya",88.5,28.5,"mtn",1.5],
@@ -170,7 +170,7 @@ TRIP.contextLabels = [
 ["Mount Everest 8,849 m",86.925,27.988,"peak",2],["Muztagh Ata 7,546 m",75.116,38.278,"peak",2.2],["Mount Gongga 7,556 m",101.88,29.6,"peak",2.2],
 ["Ailao Mountains",101.95,23.7,"mtn",2.5],["Tarim River",84.3,41.05,"water",2.5],["Bosten Lake",87.05,41.92,"water",2.5],["K2 8,611 m",76.51,35.88,"peak",2.5],
 ["Liangshan Mountains",102.75,28.2,"mtn",2.8],["Daba Mountains",108.3,32.2,"mtn",2.8],
-["Jade Dragon Snow Mtn 5,596 m",100.18,27.1,"peak",3],["Fansipan 3,143 m",103.775,22.303,"peak",3],["Mount Taibai 3,767 m",107.77,33.96,"peak",3],["Kongur 7,649 m",75.31,38.59,"peak",3],["Bogda Peak 5,445 m",88.32,43.8,"peak",3],
+["Jade Dragon Snow Mtn 5,596 m",100.18,27.1,"peak",3],["Shangri-La",99.70,27.83,"spot",3],["Kawagebo 6,740 m",98.684,28.437,"peak",4],["Feilai Temple",98.88,28.44,"spot",7],["Xidang",98.812,28.4255,"spot",10],["Ninong",98.862,28.369,"spot",10],["Fansipan 3,143 m",103.775,22.303,"peak",3],["Mount Taibai 3,767 m",107.77,33.96,"peak",3],["Kongur 7,649 m",75.31,38.59,"peak",3],["Bogda Peak 5,445 m",88.32,43.8,"peak",3],
 ["Jinsha (upper Yangtze)",101.45,26.75,"water",3],["Mekong (Lancang)",99.29,25.25,"water",3],["Salween (Nu)",98.9,26.45,"water",3],["Wuliang Mountains",100.75,24.45,"mtn",3],["Hoang Lien Son",103.95,21.95,"mtn",3],["Trans-Alay Range",73.0,39.3,"mtn",3],["Turpan Depression −154 m",89.6,42.65,"",3],
 ["Red River",104.75,21.85,"water",3],["Wei River",107.9,34.38,"water",3.5],["Jialing River",105.93,31.75,"water",3.5],["Mount Hua 2,155 m",110.08,34.48,"peak",3.5],["Mount Emei 3,099 m",103.33,29.52,"peak",3.5],
 ["Erhai Lake",100.22,25.79,"water",4],["Dianchi Lake",102.69,24.86,"water",4],["Cangshan 4,122 m",100.1,25.68,"peak",4],

@@ -404,6 +404,22 @@ function drawLabels(L) {
       }
       return;
     }
+    if (c[3] === 'spot') {
+      /* a small dot with the name beside it, for places on the way that aren't stops */
+      const db = [p[0] - 4, p[1] - 4, 8, 8];
+      if (!inB(db) || hit(db)) return;
+      const w = textW(c[0], xf);
+      for (const q of [[7, 4, 'start'], [-7, 4, 'end'], [0, 15, 'middle'], [0, -7, 'middle']]) {
+        const x = p[0] + q[0], y = p[1] + q[1], x0 = q[2] === 'start' ? x : q[2] === 'end' ? x - w : x - w / 2;
+        const lb = [x0 - 2, y - 10, w + 4, 13];
+        if (!inB(lb) || hit(lb)) continue;
+        boxes.push(db, lb);
+        gLab.append('circle').attr('class', 'spt').attr('cx', p[0].toFixed(1)).attr('cy', p[1].toFixed(1)).attr('r', 3);
+        gLab.append('text').attr('class', 'xlab spot').attr('x', x.toFixed(1)).attr('y', y.toFixed(1)).attr('text-anchor', q[2]).text(c[0]);
+        break;
+      }
+      return;
+    }
     const txt = c[3] === 'mtn' ? c[0].toUpperCase() : c[0];
     const w = c[3] === 'mtn' ? textW(txt, mf) + txt.length * 1.2 : textW(txt, xf);
     const b = [p[0] - w / 2 - 2, p[1] - 11, w + 4, 14];

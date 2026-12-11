@@ -142,11 +142,32 @@ function miniMap(s) {
   return '<svg class="minimap' + rgc(s.n) + '" viewBox="0 0 ' + MM.W + ' ' + MM.H + '" role="img" aria-label="' + esc(s.name) + ' on the route"><use href="#mmbase"/>' +
     (hot ? '<path class="mm-hot" d="' + hot + '"/>' : '') + '<circle class="mm-here" cx="' + c[0] + '" cy="' + c[1] + '" r="4.2"/></svg>';
 }
+/* a small to-scale sketch of the area around a stop: real positions for the places, simplified lines for roads and trails */
+function localMap(s) {
+  const m = s.local, b = m.box, k = Math.cos((b[1] + b[3]) / 2 * Math.PI / 180), W = 340, sx = W / ((b[2] - b[0]) * k), H = Math.round((b[3] - b[1]) * sx);
+  const xy = p => [((p[0] - b[0]) * k * sx).toFixed(1), ((b[3] - p[1]) * sx).toFixed(1)];
+  const line = q => 'M' + q.map(p => xy(p).join(' ')).join('L');
+  let g = '<path class="lm-rv" d="' + line(m.river) + '"/>';
+  g += m.lines.map(l => '<path class="lm-' + l[0] + '" d="' + line(l[1]) + '"/>').join('');
+  const OFF = { n: [0, -9, 'middle'], s: [0, 16, 'middle'], e: [8, 3.6, 'start'], w: [-8, 3.6, 'end'], se: [8, 14, 'start'] };
+  m.pts.forEach(p => {
+    const c = xy([p[1], p[2]]), x = +c[0], y = +c[1], o = OFF[p[4]] || OFF.e;
+    if (p[3] === 'peak') g += '<path class="lm-pk" d="M' + (x - 6) + ',' + (y + 5) + 'L' + x + ',' + (y - 6) + 'L' + (x + 6) + ',' + (y + 5) + 'Z"/>';
+    else if (p[3] === 'pass') g += '<path class="lm-ps" d="M' + (x - 4) + ',' + (y + 3) + 'L' + x + ',' + (y - 4) + 'L' + (x + 4) + ',' + (y + 3) + 'Z"/>';
+    else g += '<circle class="lm-' + p[3] + '" cx="' + x + '" cy="' + y + '" r="' + (p[3] === 'stay' ? 4.6 : 3.4) + '"/>';
+    g += '<text class="lm-t' + (p[3] === 'stay' ? '' : ' minor') + '" x="' + (x + o[0]) + '" y="' + (y + o[1]) + '" text-anchor="' + o[2] + '">' + esc(p[0]) + '</text>';
+  });
+  if (m.water) { const c = xy([m.water[1], m.water[2]]); g += '<text class="lm-t water" x="' + (+c[0] + 6) + '" y="' + c[1] + '">' + esc(m.water[0]) + '</text>'; }
+  const key = (cls, label) => '<span><svg viewBox="0 0 22 8" aria-hidden="true"><path class="lm-' + cls + '" d="M2 4H20"/></svg>' + label + '</span>';
+  return '<figure class="lmap"><svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Map of the area around ' + esc(s.name) + '">' + g + '</svg>' +
+    '<figcaption class="lm-key">' + key('road', 'Bus and minibus road') + key('shuttle', 'Shuttle road') + key('walk', 'Walking trail') + '</figcaption></figure>';
+}
 function stopCard(s) {
   const n = s.n, legs = legsFor(n);
   let body = '<div class="s-intro">' + miniMap(s) + '<p class="d-what"><a href="' + esc(gsearch(s.q)) + '" target="_blank" rel="noopener">' + esc(s.name) + '</a>' + (s.what ? ' (' + esc(s.what) + ')' : '') + '</p>' +
     '<p class="blurb">' + rich(s.blurb) + '</p></div>';
   if (s.plan && s.plan.length) body += '<ul class="plan">' + s.plan.map(p => '<li><span class="when">' + esc(p[0]) + '</span><span>' + rich(p[1]) + '</span></li>').join('') + '</ul>';
+  if (s.local) body += localMap(s);
   if (legs.length) body += sub('Getting here and on', legs.map(L => legCard(L, n)).join(''), legs.length);
   let sleep = '';
   if (s.sleep && s.sleep.length) sleep = '<div class="opts">' + s.sleep.map(o => sleepOpt(o, s)).join('') + '</div>';
