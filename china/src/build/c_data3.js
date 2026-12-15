@@ -45,10 +45,7 @@ TRIP.legs = [
 {id:"c19",a:16,b:17,date:"2026-12-08",head:"Shaxi → Lijiang",steps:[["Shaxi", "Jianchuan", "minibus or hitch", "About 1 h · £1.70"], ["Jianchuan", "Lijiang", "bus or hitch", "About 1.5 h · about £2.20–2.80"]],segs:[["road",[16,"jianchuan","lijiang"]]],title:"Bus to Lijiang",time:"About 2.5 h",tt:"About 130 km",price:[2.4,4.5],ptxt:"Minibus + bus via Jianchuan about ¥35–40",est:true,status:"check"},
 {id:"c19b",a:17,b:17,date:"2026-12-10",head:"Lijiang → Tiger Leaping Gorge",steps:[["Changshui Road pick-up (祥和国土资源所)", "High Trail trailhead or Naxi Family", "Tina's bus", "07:35 · about 2 h · £5.60 · the big bag rides on to Tina's"]],segs:[["road",["lijiang","qiaotou",17]]],title:"Tina's bus to the trailhead",time:"07:35 from Changshui Road; about 2 h",tt:"About 60 km",price:[5.6,5.6],ptxt:"¥50",est:true,status:"ahead"},
 {id:"c20",a:17,b:18,date:"2026-12-11",head:"Tiger Leaping Gorge → Shangri-La",steps:[["Halfway", "Tina's", "walk", "About 2 h · collect the big bag"], ["Tina's", "Shangri-La", "bus", "12:00, 13:40, 15:30 or 16:30 · about 2 h 20 · £6.20"]],segs:[["road",[17,"qiaotou","shangrila"]]],title:"Down to Tina's, then the afternoon bus to Shangri-La",time:"About 2 h on foot; buses 12:00, 13:40, 15:30 or 16:30, about 2 h 20",tt:"About 100 km",price:[6.2,6.2],ptxt:"¥55",est:true,status:"check"},
-{id:"c20b",a:18,b:18,date:"2026-12-12",head:"Shangri-La → Feilai Temple",steps:[["Shangri-La bus station", "Feilai Temple", "bus or hitch", "09:00, 10:30, 12:30, 14:30 · just under 4 h · £7.20"]],segs:[["road",["shangrila","benzilan","deqin","feilai"]]],title:"Bus or hitch over the Baima Snow Mountain pass to Feilai Temple",time:"Buses 09:00, 10:30, 12:30, 14:30; just under 4 h",tt:"About 180 km",price:[7.2,7.2],ptxt:"¥64",est:true,status:"ahead"},
-{id:"c20c",a:18,b:18,date:"2026-12-13",head:"Feilai Temple → Yubeng",steps:[["Feilai Temple", "Ninong", "minibus", "08:30 or 10:30 · about 1 h · £2.20"], ["Ninong", "Yubeng", "walk", "5–6 h, about 10 km"]],segs:[["road",["feilai","ninong"]],["day",["ninong",18]]],title:"Minibus to Ninong, then walk in to Yubeng",time:"08:30 or 10:30, about 1 h; then 5–6 h on foot",tt:"About 30 km by road, about 10 km on foot",price:[2.2,2.2],ptxt:"¥20 minibus",est:true,status:"ahead"},
-{id:"c20d",a:18,b:18,date:"2026-12-15",head:"Yubeng → Shangri-La",steps:[["Yubeng", "Ninong", "walk", "About 5 h"], ["Ninong", "Shangri-La", "bus", "11:30, 13:30 or 16:30 · about 4.5 h · £9.40"]],segs:[["day",[18,"ninong"]],["road",["ninong","deqin","benzilan","shangrila"]]],title:"Walk out to Ninong, bus to Shangri-La",time:"About 5 h on foot; bus 11:30, 13:30 or 16:30, about 4.5 h",tt:"About 10 km on foot, about 200 km by road",price:[9.4,9.4],ptxt:"¥84",est:true,status:"ahead"},
-{id:"c20e",a:18,b:13,date:"2026-12-16",head:"Shangri-La → Kunming",steps:[["Shangri-La", "Lijiang", "train", "1 h 18 · £5.50–7.10"], ["Lijiang", "Kunming Railway Station", "night train K6141", "23:11 → 06:10 · hard sleeper · £13.70"]],segs:[["rail",["shangrila","lijiang"]],["rail",["lijiang","xiaguan","chuxiong",13]]],title:"Train to Lijiang, then night train K6141, hard sleeper",time:"1 h 18 to Lijiang; K6141 23:11 → 06:10 Kunming main station",tt:"About 140 km, then about 520 km by rail",price:[19.2,20.8],ptxt:"¥49–63 + ¥122.5 hard sleeper",est:true,status:"ahead"},
+{id:"c20e",a:18,b:13,date:"2026-12-14",head:"Shangri-La → Kunming",steps:[["Shangri-La", "Kunming", "train", "10:05 → about 16:00 · £31.70–34.40"]],segs:[["rail",["shangrila","lijiang"]],["rail",["lijiang","xiaguan","chuxiong",13]]],title:"Direct train from Shangri-La",time:"10:05 → about 16:00",tt:"About 660 km by rail",price:[31.7,34.4],ptxt:"¥282–306",est:true,status:"ahead"},
 {id:"c21",a:13,b:19,date:"2026-12-17",head:"Kunming → Jianshui",steps:[["Kunming Railway Station", "Jianshui", "train C577", "07:30 → 09:47 · £8.40"]],segs:[["rail",[13,"yuxi",19]]],title:"Train C577 from Kunming main station",time:"07:30 → 09:47 Jianshui",tt:"About 220 km",price:[8.4,8.4],ptxt:"¥75 second class at face value",est:true,status:"ahead"},
 {id:"c22",a:19,b:20,date:"2026-12-19",head:"Jianshui → Yuanyang",steps:[["Jianshui bus station", "Xinjie", "bus", "Hourly 07:00–17:00 (2019) · 2–2.5 h · £3.50–4.10"], ["Xinjie", "Pugaolao", "minivan", "About 45 min · £0.60–1.70"]],segs:[["road",[19,"nansha","xinjie",20]]],title:"Bus to Xinjie, then a minivan up to Pugaolao",time:"About 2–2.5 h + 45 min; buses hourly 07:00–17:00 (2019 listing)",tt:"About 150 km",price:[4.0,5.8],ptxt:"¥31–37 bus + ¥5–15 minivan",est:true,status:"ahead"},
 {id:"c23",a:20,b:14,date:"2026-12-22",head:"Yuanyang → Lao Cai",steps:[["Pugaolao", "Xinjie", "minivan", "Leave by about 06:30 · 45 min · £0.60–1.70"], ["Xinjie", "Hekou", "bus", "07:30 to make Hanoi tonight · about 4.5 h · £3.80"], ["Hekou", "Lao Cai", "walk", "Over the bridge"]],segs:[["road",[20,"xinjie","nansha","manhao",14]]],title:"Early bus to Hekou, walk over the bridge",time:"07:30 from Xinjie; about 4.5 h",tt:"About 185 km",price:[4.4,5.5],ptxt:"¥34 bus + ¥5–15 minivan",est:true,status:"check"},
@@ -94,11 +91,11 @@ TRIP.days = [
 ["2026-12-09",17,"Lijiang","Yuhu village, then Black Dragon Pool in the late afternoon.",0],
 ["2026-12-10",17,"Lijiang → Tiger Leaping Gorge","Tina's bus at 07:35, the 28 Bends, a night at Halfway or Tea Horse.",1],
 ["2026-12-11",18,"Gorge → Tina's → Shangri-La","Down to Tina's, collect the bag, afternoon bus north.",1],
-["2026-12-12",18,"Shangri-La → Feilai Temple","Over the Baima Snow Mountain pass; sunset on Meili.",1],
-["2026-12-13",18,"Feilai Temple → Ninong → Yubeng","Sunrise on Kawagebo, minibus, 5–6 h walk in.",1],
-["2026-12-14",18,"Yubeng","Sacred Waterfall if it's not iced over.",0],
-["2026-12-15",18,"Yubeng → Ninong → Shangri-La","Walk out, afternoon bus.",1],
-["2026-12-16",18,"Shangri-La → Lijiang → night train","Train to Lijiang, K6141 at 23:11.",1],
+["2026-12-12",18,"Shangri-La","A day in Shangri-La.",0],
+["2026-12-13",18,"Shangri-La","A day in Shangri-La.",0],
+["2026-12-14",13,"Shangri-La → Kunming","Direct train, 10:05 → about 16:00.",1],
+["2026-12-15",13,"Kunming","Bamboo Temple; Dounan flower auction from 13:00.",0],
+["2026-12-16",13,"Kunming","A day at the Stone Forest.",0],
 ["2026-12-17",19,"Kunming → Jianshui","C577 at 07:30, in 09:47. Zhu Family Garden, tofu at night.",1],
 ["2026-12-18",19,"Jianshui","Little train to Tuanshan past the Twin Dragon Bridge.",0],
 ["2026-12-19",20,"Jianshui → Yuanyang","Bus to Xinjie, minivan up to Pugaolao; Bada at sunset.",1],
@@ -132,8 +129,7 @@ TRIP.bookings = [
 {id:"shaxibed",title:"Shaxi bed, 3 nights",when:"Sat 5 – Tue 8 Dec",due:"2026-12-04",on:"2026-12-05",stop:16,note:"Horse Pen 46 through Hostelling International, or arrive and ask around. Ask about heating."},
 {id:"ljbed",done:true,title:"Lijiang hostel, 2 nights",when:"Tue 8 – Thu 10 Dec",due:"2026-12-06",on:"2026-12-08",stop:17,note:"Flower Honesty."},
 {id:"gorgebed",title:"Trail guesthouse, 1 night",when:"Thu 10 Dec",due:"2026-12-09",on:"2026-12-10",stop:17,note:"Halfway, +86 153 3432 8827 (WeChat on the same number), or Tea Horse."},
-{id:"kmtrains",title:"Night train K6141 Lijiang → Kunming, and C577 Kunming → Jianshui",when:"Wed 16 – Thu 17 Dec",due:"2026-12-13",on:"2026-12-16",stop:13,note:"K6141 23:11 → 06:10, hard sleeper ¥122.5; C577 07:30 from the same station, ¥75. Plus the Shangri-La → Lijiang train, ¥49–63."},
-{id:"ylbeds",title:"Beds: Shangri-La (Fri 11, Tue 15), Feilai Temple (Sat 12), Yubeng (Sun 13 – Tue 15)",when:"Fri 11 – Wed 16 Dec",due:"2026-12-09",on:"2026-12-11",stop:18,note:"Not researched yet."},
+{id:"kmtrains",title:"Train C577 Kunming → Jianshui",when:"Thu 17 Dec",due:"2026-12-16",on:"2026-12-17",stop:13,note:"07:30 from Kunming main station, £8.40."},
 {id:"jsbed",title:"Jianshui hostel, 2 nights",when:"Thu 17 – Sat 19 Dec",due:"2026-12-15",on:"2026-12-17",stop:19,note:"B-Star International Youth Hostel, Trip.com, +86 193 8736 2003."},
 {id:"jstrain",sells:true,title:"Jianshui little train to Tuanshan",when:"Fri 18 Dec, 09:00 or 14:30",due:"2026-12-15",on:"2026-12-18",stop:19,note:"About 3 days ahead on Trip.com or the WeChat account, with your passport. Sells out."},
 {id:"yybed",title:"Yuanyang guesthouse, 3 nights",when:"Sat 19 – Tue 22 Dec",due:"2026-12-16",on:"2026-12-19",stop:20,note:"Jacky's Guesthouse on Booking.com or +86 135 2973 2170. Ask him about an early lift to Xinjie for the 07:30 Hekou bus on Tue 22."},
@@ -149,7 +145,6 @@ TRIP.fees = [
 ["Wulong: Three Natural Bridges, plus Longshui Gorge if done",14,23.5,12],
 ["Jizu Mountain entry",6.16,6.16,15],
 ["Tiger Leaping Gorge entry",5.04,5.04,17],
-["Yubeng entry",6.16,6.16,18],
 ["Jianshui little train to Tuanshan",11.2,13.4,19],
 ["Yuanyang terraces ticket (3 days), plus Azheke",11.2,14.6,20],
 ];
@@ -170,7 +165,7 @@ TRIP.contextLabels = [
 ["Mount Everest 8,849 m",86.925,27.988,"peak",2],["Muztagh Ata 7,546 m",75.116,38.278,"peak",2.2],["Mount Gongga 7,556 m",101.88,29.6,"peak",2.2],
 ["Ailao Mountains",101.95,23.7,"mtn",2.5],["Tarim River",84.3,41.05,"water",2.5],["Bosten Lake",87.05,41.92,"water",2.5],["K2 8,611 m",76.51,35.88,"peak",2.5],
 ["Liangshan Mountains",102.75,28.2,"mtn",2.8],["Daba Mountains",108.3,32.2,"mtn",2.8],
-["Jade Dragon Snow Mtn 5,596 m",100.18,27.1,"peak",3],["Shangri-La",99.70,27.83,"spot",3],["Kawagebo 6,740 m",98.684,28.437,"peak",4],["Feilai Temple",98.88,28.44,"spot",7],["Xidang",98.812,28.4255,"spot",10],["Ninong",98.862,28.369,"spot",10],["Fansipan 3,143 m",103.775,22.303,"peak",3],["Mount Taibai 3,767 m",107.77,33.96,"peak",3],["Kongur 7,649 m",75.31,38.59,"peak",3],["Bogda Peak 5,445 m",88.32,43.8,"peak",3],
+["Jade Dragon Snow Mtn 5,596 m",100.18,27.1,"peak",3],["Fansipan 3,143 m",103.775,22.303,"peak",3],["Mount Taibai 3,767 m",107.77,33.96,"peak",3],["Kongur 7,649 m",75.31,38.59,"peak",3],["Bogda Peak 5,445 m",88.32,43.8,"peak",3],
 ["Jinsha (upper Yangtze)",101.45,26.75,"water",3],["Mekong (Lancang)",99.29,25.25,"water",3],["Salween (Nu)",98.9,26.45,"water",3],["Wuliang Mountains",100.75,24.45,"mtn",3],["Hoang Lien Son",103.95,21.95,"mtn",3],["Trans-Alay Range",73.0,39.3,"mtn",3],["Turpan Depression −154 m",89.6,42.65,"",3],
 ["Red River",104.75,21.85,"water",3],["Wei River",107.9,34.38,"water",3.5],["Jialing River",105.93,31.75,"water",3.5],["Mount Hua 2,155 m",110.08,34.48,"peak",3.5],["Mount Emei 3,099 m",103.33,29.52,"peak",3.5],
 ["Erhai Lake",100.22,25.79,"water",4],["Dianchi Lake",102.69,24.86,"water",4],["Cangshan 4,122 m",100.1,25.68,"peak",4],
@@ -270,8 +265,6 @@ TRIP.sourcesList = [
 ["Booking.com: Jacky's Guesthouse, Yuanyang","https://www.booking.com/hotel/cn/jacky-39-s-guesthouse.html"],
 ["Trip.com: Jacky's Guesthouse reviews (2026)","https://uk.trip.com/hotels/yuanyang-hotel-detail-3031384/jacky-s-guesthouse"],
 ["Wikipedia: Jianshui and Yuanyang climate","https://en.wikipedia.org/wiki/Jianshui_County"],
-["Nick Kembel: Yubeng hiking guide (updated Nov 2026)","https://www.nickkembel.com/yubeng-china-hiking-visiting-guide/"],
-["Sohu: three ways into Yubeng (Oct 2025)","https://www.sohu.com/a/941529050_121873745"],
 ["Jiemian: Lijiang–Shangri-La railway","https://m.jiemian.com/article/10448396.html"],
 ["Hitchmap: China hitchhiking spots","https://hitchmap.com/country/China.html"],
 ["SMZDM: Tiger Leaping Gorge status (Oct 2026)","https://post.smzdm.com/p/agg52n86/"],
@@ -293,7 +286,7 @@ TRIP.regions = [
 ];
 TRIP.visa = "2027-01-02";
 TRIP.py = {1:"Yī'ěrkèshítǎn kǒu'àn",2:"Kāshí",3:"Tǔlǔfān běi zhàn",4:"Dūnhuáng",5:"Dūnhuáng Yǎdān",6:"Lánzhōu",7:"Xiàhé, Lābǔléng sì",8:"Lángmùsì, Sōngpān",9:"Chéngdū",10:"Sānxīngduī bówùguǎn",
-11:"Chóngqìng",12:"Wǔlóng, Tiānshēng sān qiáo",13:"Kūnmíng",14:"Hékǒu kǒu'àn",15:"Jīzú shān, Jīndǐng sì",16:"Shāxī gǔzhèn",17:"Hǔtiào xiá",18:"Yǔbēng cūn",19:"Jiànshuǐ gǔchéng",20:"Yuányáng tītián"};
+11:"Chóngqìng",12:"Wǔlóng, Tiānshēng sān qiáo",13:"Kūnmíng",14:"Hékǒu kǒu'àn",15:"Jīzú shān, Jīndǐng sì",16:"Shāxī gǔzhèn",17:"Hǔtiào xiá",18:"Xiānggélǐlā",19:"Jiànshuǐ gǔchéng",20:"Yuányáng tītián"};
 /* Climate normals 1991–2020 from Wikipedia's tables: month -> [mean daily max, mean daily min, wet days], rounded. Shown for the next stop only. */
 TRIP.wx = {
 6:{alt:1517,m:{11:[10,-1,2],12:[4,-7,1]}},
