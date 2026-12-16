@@ -72,8 +72,25 @@ a{color:inherit}
 /* sessions */
 .js .session{display:none}
 .js .session.active{display:block}
+.optnav{display:none;gap:8px;margin:0 0 14px}
+.js .optnav{display:grid;grid-template-columns:repeat(3,1fr)}
+.optbtn{appearance:none;font:inherit;color:var(--ink);background:var(--surface);border:1.5px solid var(--line);border-radius:14px;padding:10px 6px;min-height:64px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:pointer;position:relative;text-align:center}
+.optbtn .ol{font-weight:700;font-size:.95rem}
+.optbtn .on{font-size:.8rem;color:var(--muted);line-height:1.2}
+.optbtn[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
+.optbtn[aria-pressed="true"] .on{color:var(--brand-ink)}
+.optbtn.done::after{content:"";position:absolute;top:7px;right:8px;width:9px;height:9px;border-radius:50%;background:var(--accent)}
+.js .opt{display:none}
+.js .opt.on{display:block}
+.opt{margin-top:18px}
+.opthead{font-family:var(--display);font-size:1.3rem;font-weight:600;margin-bottom:8px}
+.js .opthead{display:none}
+.ringrow{display:flex;align-items:center;justify-content:space-between;margin:0 0 12px}
+.optsum{color:var(--muted);font-weight:700}
+.rowt{appearance:none;border:0;background:var(--brand);color:var(--brand-ink);font:700 1rem var(--body);border-radius:12px;min-height:48px;padding:0 18px;margin-top:12px;cursor:pointer;display:none}
+.js .rowt{display:inline-block}
 .session{margin-top:14px}
-.shead{display:flex;gap:16px;align-items:flex-start;justify-content:space-between;padding:6px 0 14px}
+.shead{display:flex;gap:16px;align-items:flex-start;justify-content:space-between;padding:6px 0 10px}
 .kicker{font-size:.88rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:700}
 .shead h2{font-size:clamp(1.8rem,6.5vw,2.3rem);margin:6px 0 8px}
 .why{color:var(--muted);max-width:30em}
@@ -154,7 +171,7 @@ footer{margin-top:36px;color:var(--muted);font-size:.9rem}
 .timer .lbl small{display:block;color:var(--muted);font-weight:400;font-size:.82rem}
 .timer button{appearance:none;border:0;border-radius:12px;min-height:46px;padding:0 10px;flex:none;font:700 1rem var(--body);background:var(--soft);color:var(--ink);cursor:pointer}
 .timer button.stop{background:transparent;color:var(--muted)}
-.timer .count{font:600 1.7rem var(--display);min-width:3.4ch;text-align:center;font-variant-numeric:tabular-nums}
+.timer .count{margin-left:8px;font:600 1.7rem var(--display);min-width:3.4ch;text-align:center;font-variant-numeric:tabular-nums}
 .timer.run{background:var(--brand);color:var(--brand-ink);border-top-color:var(--brand)}
 .timer.run .lbl small{color:var(--brand-ink)}
 .timer.run button{background:rgba(255,255,255,.2);color:var(--brand-ink)}
@@ -166,7 +183,10 @@ body.hastimer{padding-bottom:90px}
 @media print{
   :root,:root[data-theme="dark"]{--bg:#fff;--surface:#fff;--ink:#111;--muted:#444;--line:#bbb;--brand:#0e6b5b;--brand-ink:#fff;--soft:#eef4f1;--accent:#a85a0c;--accent-soft:#f6ece0;--fig:#0e6b5b;--figfar:#8fb8ae;--prop:#666;--mat:#cfe3db;--step:#9bb3aa}
   body{font-size:12pt;background:#fff}
-  .days,.weekbar,.overall,.timer,.ring,.print-note,.prog summary{display:none!important}
+  .days,.weekbar,.overall,.timer,.ring,.print-note,.prog summary,.optnav,.rowt,.optsum{display:none!important}
+  .opt:not([data-opt="0"]){display:none!important}
+  .js .opt[data-opt="0"]{display:block!important}
+  .js .opthead{display:block}
   .js .session,.session{display:block!important;break-before:page}
   .session:first-of-type{break-before:auto}
   .ex{break-inside:avoid;border-radius:8px;padding:10px}
@@ -202,23 +222,24 @@ body.hastimer{padding-bottom:90px}
 <header class="hero"><img src="icon.svg" width="72" height="72" alt="">
  <p class="kicker">Hello, Linda</p>
  <h1>Daily Twelve</h1>
- <p class="lede">A short daily routine for strong bones, steady balance and easy movement. About twelve minutes at home, building gently over eight weeks.</p>
+ <p class="lede">A short daily routine for strong bones, steady balance and easy movement. Around fifteen minutes at home, building over eight weeks.</p>
  <a class="btn" href="plan.html">Open today's session</a></header>
 
 <section class="block" aria-labelledby="h-inc"><h2 id="h-inc">What is included</h2>
  <ul class="inc">
-  <li><b>A session for every day.</b> Ten to fifteen minutes each, with a different focus through the week.</li>
+  <li><b>Three workouts for every day.</b> Same focus, different moves. Pick whichever you fancy and tick off what you do.</li>
   <li><b>Two pictures for every move.</b> The start and the finish, with a few plain steps and a tip.</li>
   <li><b>An eight-week build.</b> Reps, holds and weights go up every two weeks. By the end it should feel properly hard.</li>
-  <li><b>A tick for each exercise.</b> The page counts your finished sessions and fills in the week as you go.</li>
+  <li><b>A tick for each exercise.</b> Finish any one of the day's three workouts and the day is counted.</li>
+  <li><b>A rowing session on Saturday.</b> Starting at 5 minutes and building to 20.</li>
   <li><b>A timer</b> for rests and holds, always at the bottom of the screen.</li>
  </ul>
- <ul class="weeklist"><li><b>Monday</b><span>Legs &amp; hips · 14 min</span></li><li><b>Tuesday</b><span>Mobility flow · 12 min</span></li><li><b>Wednesday</b><span>Upper body · 13 min</span></li><li><b>Thursday</b><span>Balance &amp; core · 12 min</span></li><li><b>Friday</b><span>Full body · 14 min</span></li><li><b>Saturday</b><span>Bone boost · 13 min</span></li><li><b>Sunday</b><span>Strength circuit · 13 min</span></li></ul>
+ <ul class="weeklist"><li><b>Monday</b><span>Legs &amp; hips · 14 min</span></li><li><b>Tuesday</b><span>Core &amp; mobility · 13 min</span></li><li><b>Wednesday</b><span>Upper body · 14 min</span></li><li><b>Thursday</b><span>Balance &amp; core · 13 min</span></li><li><b>Friday</b><span>Full body · 14 min</span></li><li><b>Saturday</b><span>Bone boost and rowing · 14-29 min</span></li><li><b>Sunday</b><span>Strength circuit · 14 min</span></li></ul>
 </section>
 
 <section class="block" aria-labelledby="h-kit"><h2 id="h-kit">What you need</h2>
- <ul class="kit"><li>A sturdy chair without wheels</li><li>An exercise mat or thick towel</li><li>Light dumbbells (1-2 kg) to start</li><li>Dumbbells up to 5 kg for the later weeks</li><li>A light resistance band</li><li>A bottom stair or low step</li><li>A free stretch of wall</li></ul>
- <p class="small">Two tins of beans will do instead of dumbbells for the first week. Adjustable dumbbells cover both.</p>
+ <ul class="kit"><li>A sturdy chair without wheels</li><li>An exercise mat or thick towel</li><li>Dumbbells: 3 kg to start, up to 5 kg for the later weeks</li><li>A light resistance band</li><li>A bottom stair or low step</li><li>A rowing machine</li><li>A free stretch of wall</li></ul>
+ <p class="small">Adjustable dumbbells cover every weight in the plan.</p>
  <div class="notebox"><b>How hard?</b> Choose a weight where the last two repetitions feel properly hard but your form stays clean. Muscle and bone respond to effort, so the weights go up over the eight weeks. Once they reach 5 kg, extra reps and slow lowering keep it hard.</div>
 </section>
 
