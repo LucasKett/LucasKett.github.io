@@ -158,6 +158,11 @@ def wtd_body(d):
     if d.get('dated'):
         lab, nm, q, ds, tx, ev, mq_ = d['dated']
         h += '<h3 class="sh2">%s</h3><div class="fort"><div class="it"><b>%s</b> <span>(%s)</span> <span class="mp">%s</span><p>%s</p></div>%s</div>' % (lab, L('[[%s|%s]]' % (nm, q)), ds, M(mq_), tx, _ev(ev, False))
+    if d.get('nights'):
+        h += '<h3 class="sh2">Nights out</h3><div class="eats">'
+        for when, nm, q, tx, mq_ in d['nights']:
+            h += '<div class="it"><i>%s</i> <b>%s</b> <span>%s</span> <span class="mp">%s</span></div>' % (when, L('[[%s|%s]]' % (nm, q)), tx, M(mq_))
+        h += '</div>'
     h += '<h3 class="sh2">Where to eat</h3><div class="eats">'
     for kind, nm, q, tx in d['eat']:
         h += '<div class="it"><i>%s</i> <b>%s</b> <span>%s</span> <span class="mp">%s</span></div>' % (kind, L('[[%s|%s]]' % (nm, q)), tx, M(q))
@@ -384,6 +389,10 @@ WTD[0] = dict(
    '', 'Thang Long Water Puppet Theatre', False),
  ],
  dated=('26 December','Tailor measurements','made to measure suit tailor Hanoi','if the suit is cut here','Measurements for the navy suit, if it happens in Hanoi rather than Hoi An.','','tailor Hanoi made to measure'),
+ nights=[
+  ('Sat 26 Dec', 'The Boxing Day Rave', 'The Boxing Day Rave Hidden Tay Ho Hanoi', 'drum &amp; bass, techno and dubstep by West Lake, at Hidden Tay Ho; 21:00–06:00, about £7', 'Hidden Tay Ho 51a Ng. 52 Tô Ngọc Vân Hanoi'),
+  ('nightly', 'Binh Minh Jazz Club', 'Binh Minh Jazz Club Hanoi', 'live jazz from 21:00, about £3–4', 'Binh Minh Jazz Club Hanoi'),
+ ],
  eat=[
   ('bun cha', 'Bun cha Huong Lien', 'Bun cha Huong Lien Hanoi', 'grilled pork patties with noodles and herbs, Hanoi’s lunch dish'),
   ('beef noodle soup', 'Pho bo', 'pho bo Hanoi Old Quarter', 'beef noodle soup, the northern clear-broth version; any busy street stall'),
