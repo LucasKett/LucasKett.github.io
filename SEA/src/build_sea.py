@@ -39,12 +39,12 @@ GD.init(L,M,gq)
 C=[]
 def ch(**k): C.append(k)
 
-ch(t='Hanoi',sub='capital city of lakes and a thousand-year-old Old Quarter',d='22 – 27 December',frm='2026-12-22',to='2026-12-27',
+ch(t='Hanoi',sub='capital city of lakes and a thousand-year-old Old Quarter',d='21 – 27 December',frm='2026-12-21',to='2026-12-27',
  you='Hanoi (about eight million people) is a city arranged around a lake, its Old Quarter streets each once named for the trade sold in them.',
  nxt='Ninh Binh, 27 Dec: limousine bus 1 h 10 to 2 h, $7–10 (£5–8).',
  beds=[('Hanoi Backpackers Hostel & Rooftop Bar','party hostel by the lake, dorms from about $7 (£5)','Hanoi Backpackers Hostel and Rooftop Bar Hanoi')],
  wx='Cool and drizzly, December to January; bring a layer.',
- legs=['<b>21 Dec</b> Hekou → Lao Cai (border town): on foot across the border bridge; the crossing is open until 23:00.','<b>22 Dec</b> Lao Cai → Hanoi: bus or limousine van, 4–6 h, $7–20 (£5–15), running through the day.','<b>27 Dec</b> Hanoi → Ninh Binh: limousine bus 1 h 10 to 2 h, $7–10 (£5–8); soft-seat train £4–6. Reviews of [[12go]] bookings are mixed (drop-off swaps, delays).'],
+ legs=['<b>20 Dec</b> Lao Cai → Hanoi: night sleeper bus about 5.5 h, arriving after midnight on 21 Dec near Hoan Kiem Lake.','<b>27 Dec</b> Hanoi → Ninh Binh: limousine bus 1 h 10 to 2 h, $7–10 (£5–8); soft-seat train £4–6. Reviews of [[12go]] bookings are mixed (drop-off swaps, delays).'],
  see=['[[Temple of Literature|Temple of Literature Hanoi]] (Vietnam’s first university, 1070)','[[Hỏa Lò Prison|Hoa Lo Prison Hanoi]] (colonial jail turned museum)','[[Hoàn Kiếm Lake|Hoan Kiem Lake Hanoi]] (the old heart of the city, best on foot after dark)','26 Dec: [[tailor measurements|made to measure suit tailor Hanoi]] if the suit happens here (Hoi An is the alternative).'],
  eat='[[bún chả|bun cha Hanoi]] (grilled pork, noodles), [[phở|pho Hanoi]], [[cà phê trứng|egg coffee Hanoi]] (egg-yolk coffee)',
  join=('24–25 December','Christmas with strangers','Pick a social Old Quarter hostel and join its Christmas crawl or dinner; [[Mad Monkey Hanoi]], [[Hanoi Backpackers Hostel]] and [[Old Quarter View|Old Quarter View Hostel Hanoi]] are the usual party picks.',''))
@@ -309,9 +309,9 @@ def chapter(i,c):
 ROM=['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII']
 ctry=['vn','vn','vn','vn','vn','kh','la','th','la','vn','vn','vn']
 cname=['Vietnam','Vietnam','Vietnam','Vietnam','Vietnam','Cambodia','Laos','Thailand','Laos','Vietnam','Vietnam','Vietnam']
-rd=['22–27 Dec','27–29 Dec','29 Dec–6 Jan','6–11 Jan','11–19 Jan','19–26 Jan','26 Jan–1 Feb','1–19 Feb','19–28 Feb','28 Feb–6 Mar','6–9 Mar','9–13 Mar']
+rd=['21–27 Dec','27–29 Dec','29 Dec–6 Jan','6–11 Jan','11–19 Jan','19–26 Jan','26 Jan–1 Feb','1–19 Feb','19–28 Feb','28 Feb–6 Mar','6–9 Mar','9–13 Mar']
 rn=['Hanoi','Ninh Binh','Hue &amp; Hoi An','Da Lat','Saigon &amp; Mekong','Phnom Penh &amp; Angkor','Southern Laos','Chiang Mai','Slow Boat, Nong Khiaw','Dien Bien Phu, Sapa','Ha Giang','Hanoi, then Australia']
-rdays=[5,2,8,5,8,7,6,18,9,6,3,4]
+rdays=[6,2,8,5,8,7,6,18,9,6,3,4]
 mh=[30,30,37,30,37,32,30,83,41,30,30,30]
 li=''
 for i in range(12):
@@ -793,6 +793,7 @@ body{font:15px/1.34 var(--hand)}
 '''
 
 import prose; prose.apply(GD,C)
+import today as TDY; TDY.attach(GD)
 chs=''.join(chapter(i,c) for i,c in enumerate(C))
 z=''.join('#p%d{z-index:%d}'%(n,60-n) for n in range(1,41))
 extra_css='''
@@ -870,6 +871,16 @@ else{var y=ov(pgs[ti].querySelector('.leaf'));
 y[1].animate([{transform:P+'rotateY(-104deg)',filter:'brightness(.7)',opacity:0},{transform:P+'rotateY(-100deg)',filter:'brightness(.7)',opacity:1,offset:.15},{transform:P+'rotateY(0)',filter:'brightness(1)',opacity:1}],D).onfinish=function(){jump(ti);requestAnimationFrame(function(){y[0].remove();busy=0})}}
 });}catch(e){}})()</script>'''
 js=''
+import re as _rs, datetime as _dtm
+def _shift(t):
+    f=lambda m:str(int(m.group(1))+(1 if int(m.group(1))>=2 else 0))
+    t=_rs.sub(r'id="p(\d+)"',lambda m:'id="p%s"'%f(m),t)
+    return _rs.sub(r'href="#p(\d+)"',lambda m:'href="#p%s"'%f(m),t)
+_NAV='<nav class="turn tabs"><a href="#p1">Cover</a><a href="#p2">Today</a><a href="#p3">Route</a><a href="#p4">Map</a></nav>'
+route,mapp,chs=[_rs.sub(r'<nav class="turn tabs">.*?</nav>',_NAV,_shift(x),flags=_rs.S) for x in (route,mapp,chs)]
+_baked=os.environ.get('SEA_TODAY') or _dtm.datetime.now(_dtm.timezone(_dtm.timedelta(hours=7))).date().isoformat()
+todaypg,TDJ=TDY.build(C,GD,L,auto,M,hop,lambda ci:PN(ci)+1,_baked)
+cover=cover+todaypg
 html='''<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><script>document.documentElement.className+=' inkjs'</script>
 <title>Southeast Asia Travel Plan</title>
@@ -881,7 +892,7 @@ html='''<!DOCTYPE html>
 <pattern id="hh" width="2.4" height="2.4" patternUnits="userSpaceOnUse"><path d="M0 0H2.4" stroke="#3b3734" stroke-width=".4"/></pattern>
 <pattern id="hs" width="3" height="3" patternUnits="userSpaceOnUse"><circle cx="1.2" cy="1.2" r=".35" fill="#3b3734"/></pattern></defs></svg>
 <main class="book">
-<div class="dock"><nav class="tabs2"><a href="#p2" class="t1">Route</a><a href="#p3" class="t2">Map</a><a href="#p4" class="t3 tdy">Today</a></nav></div>
+<div class="dock"><nav class="tabs2"><a href="#p2" class="t1">Today</a><a href="#p3" class="t2">Route</a><a href="#p4" class="t3">Map</a></nav></div>
 %s%s%s%s</main>%s</body></html>'''%(css2,hat,cover,route,mapp,chs,js)
 
 # Bake "today" in at build time (works with no JavaScript; the page needs a rebuild each day to move on)
@@ -903,7 +914,6 @@ else:
         if TODAY<_cp[0][1]: _tl,_tp='Start',_cp[0][0]
         else: _tl,_tp='End',_cp[-1][0]
         print('before/after trip',TODAY,'->',_tl,_tp)
-if _tp: html=_re.sub(r'(<a href=")#p4("[^>]*>)Today(</a>)',lambda m:m.group(1)+'#'+_tp+m.group(2)+_tl+m.group(3),html)
 
 # Optional aged-paper variant (test page): AGE=1 python3 build_sea.py, writes to AGE_OUT
 if os.environ.get('AGE'):
@@ -946,7 +956,7 @@ GUIDECSS+=""".mscrub{display:none}
 .mmo{position:relative;height:13px;margin:0 8px;font:italic 11px/13px var(--hand,serif);color:#6b5236}
 .mmo span{position:absolute;padding-left:3px;border-left:1px solid #8a7355;line-height:11px;top:0}
 """
-html=html.replace('</style></head>',HANDCSS+FEATCSS+GUIDECSS+'</style></head>',1)
+html=html.replace('</style></head>',HANDCSS+FEATCSS+GUIDECSS+TDY.CSS+'</style></head>',1)
 
 # ---------- page turn (CSS only, sibling selectors) ----------
 import re as _r2
@@ -968,7 +978,7 @@ FL+='.leaf{animation:none!important}.pg:target .in{animation:none!important}.mg{
 FL+='.dock{display:block;position:fixed;left:0;right:0;bottom:0;width:auto;flex:none;z-index:400;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .35s}\n'
 FL+='.tabs2{position:static;width:auto;opacity:1!important;animation:none!important;padding:8px 54px 12px;pointer-events:none}.tabs2 a{pointer-events:auto}.tabs2 a{animation:none!important}\n'
 FL+=','.join('#p%d:target~.dock'%i for i in range(2,_n+1))+'{opacity:1;visibility:visible}\n'
-FL+='#p2:target~.dock .t1,#p3:target~.dock .t2,'+','.join('#p%d:target~.dock .t3'%i for i in range(4,_n+1))+'{background-color:var(--paper2);font-weight:700}\n'
+FL+='#p2:target~.dock .t1,#p3:target~.dock .t2,#p4:target~.dock .t3{background-color:var(--paper2);font-weight:700}\n'
 FL+='html.fm,html.fm body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none;touch-action:none;background:#241a12}html.fm .book{display:block;position:fixed;inset:0;height:auto;overflow:hidden;scroll-snap-type:none}#flip{position:fixed;inset:0}html.fm .pg{flex:none;scroll-snap-align:none}html.fm .page{background:#e9d3ac;overflow:hidden}html.fm .page .leaf{height:100%!important;width:100%!important;transform:none!important;animation:none!important;filter:none!important;position:relative;overflow-y:hidden;overflow-x:hidden;touch-action:none;overscroll-behavior:none}html.fm .dog{display:none}html.fm .dock{opacity:0;visibility:hidden}html.fm.dk .dock{opacity:1;visibility:visible}html.fm .tabs2 a.on{background-color:var(--paper2);font-weight:700}\n'
 FL+='.dog{position:absolute;bottom:0;width:64px;height:64px;z-index:350;display:block}\n'
 FL+='.dogr{right:0;clip-path:polygon(100% 0,100% 100%,0 100%);background:linear-gradient(315deg,var(--paper2) 0 38%,rgba(70,40,12,.34) 52%,transparent 53%)}\n'
@@ -982,7 +992,7 @@ def _dog(mo):
 html=_r2.sub(r'<div class="pg" id="pg(\d+)"[^>]*><section',_dog,html)
 
 _D=os.path.dirname(os.path.abspath(__file__))
-html=html.replace('</body>','<script src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.js"></script><script>'+open(os.path.join(_D,'d3z.js')).read()+'</script><script>'+open(os.path.join(_D,'book.js')).read()+'</script></body>',1)
+html=html.replace('</body>','<script>window.TD='+TDJ+'</script><script src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.js"></script><script>'+open(os.path.join(_D,'d3z.js')).read()+'</script><script>'+open(os.path.join(_D,'book.js')).read()+'</script></body>',1)
 html=html.replace('MOTTLEDATA',_dataurl('mottle'))
 html=html.replace('LOTUSGOLD',_dataurl('lotus_gold'))
 html=html.replace('CLOTHDATA','data:image/webp;base64,'+base64.b64encode(open(IMG+'/cloth.webp','rb').read()).decode())

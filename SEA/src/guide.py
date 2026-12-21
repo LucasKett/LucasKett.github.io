@@ -158,10 +158,10 @@ def wtd_body(d):
     if d.get('dated'):
         lab, nm, q, ds, tx, ev, mq_ = d['dated']
         h += '<h3 class="sh2">%s</h3><div class="fort"><div class="it"><b>%s</b> <span>(%s)</span> <span class="mp">%s</span><p>%s</p></div>%s</div>' % (lab, L('[[%s|%s]]' % (nm, q)), ds, M(mq_), tx, _ev(ev, False))
-    if d.get('nights'):
-        h += '<h3 class="sh2">Nights out</h3><div class="eats">'
-        for when, nm, q, tx, mq_ in d['nights']:
-            h += '<div class="it"><i>%s</i> <b>%s</b> <span>%s</span> <span class="mp">%s</span></div>' % (when, L('[[%s|%s]]' % (nm, q)), tx, M(mq_))
+    if d.get('events'):
+        h += '<h3 class="sh2">On while you are here</h3><div class="fort">'
+        for wn, nm, q, tx, mq_ in d['events']:
+            h += '<div class="it"><b>%s</b> <span>(%s)</span> <span class="mp">%s</span><p>%s</p></div>' % (L('[[%s|%s]]' % (nm, q)), wn, M(mq_), tx)
         h += '</div>'
     h += '<h3 class="sh2">Where to eat</h3><div class="eats">'
     for kind, nm, q, tx in d['eat']:
@@ -357,7 +357,7 @@ TL[0] = ([('Citadel to capital', '3rd c. BC&ndash;1397'), ('Rule from abroad', '
  (3, '2008', 'Much bigger', 'Ha Tay, Me Linh and part of Hoa Binh are merged into the city.', 'seal'),
 ])
 WTD[0] = dict(
- intro='Hanoi is the one place on this leg you pass through twice; this is the first visit, 22 to 27 December. The Old Quarter alone fills a day or two.',
+ intro='Hanoi is the one place on this leg you pass through twice; this is the first visit, 21 to 27 December. The Old Quarter alone fills a day or two.',
  ranked=[
   ('Old Quarter and Hoan Kiem Lake', 'Hanoi Old Quarter Hoan Kiem Lake', 'a maze of trade streets around the lake', 'A day or two',
    'Every guide starts here: hundreds of interlocking alleys, one trade to a street, and the lake as the calm centre. Walk with no plan and let it pull you around.',
@@ -389,10 +389,6 @@ WTD[0] = dict(
    '', 'Thang Long Water Puppet Theatre', False),
  ],
  dated=('26 December','Tailor measurements','made to measure suit tailor Hanoi','if the suit is cut here','Measurements for the navy suit, if it happens in Hanoi rather than Hoi An.','','tailor Hanoi made to measure'),
- nights=[
-  ('Sat 26 Dec', 'The Boxing Day Rave', 'The Boxing Day Rave Hidden Tay Ho Hanoi', 'drum &amp; bass, techno and dubstep by West Lake, at Hidden Tay Ho; 21:00–06:00, about £7', 'Hidden Tay Ho 51a Ng. 52 Tô Ngọc Vân Hanoi'),
-  ('nightly', 'Binh Minh Jazz Club', 'Binh Minh Jazz Club Hanoi', 'live jazz from 21:00, about £3–4', 'Binh Minh Jazz Club Hanoi'),
- ],
  eat=[
   ('bun cha', 'Bun cha Huong Lien', 'Bun cha Huong Lien Hanoi', 'grilled pork patties with noodles and herbs, Hanoi’s lunch dish'),
   ('beef noodle soup', 'Pho bo', 'pho bo Hanoi Old Quarter', 'beef noodle soup, the northern clear-broth version; any busy street stall'),

@@ -14,7 +14,7 @@ CH = {
  sub='a lake city, and a thousand-year-old quarter of trades',
  you='Hanoi, home to about eight million people, is arranged around a lake; in the Old Quarter each street was once named for the trade sold in it.',
  story='Thăng Long, the Ascending Dragon, became a capital in 1010 and has seldom been without the burden since. At its centre lies Hoàn Kiếm Lake, where, by legend, a golden turtle rose to reclaim the sword with which Lê Lợi drove out the Ming in 1428. Round it the Old Quarter keeps its medieval guild plan, a lane for silver, a lane for silk, a lane for tin, now given over to motorbikes, pavement kitchens and knee-high stools. Egg coffee dates from the 1940s, when milk ran short. The city is loud and cheap, and at dusk unexpectedly beautiful.',
- intro='Hanoi is the one place on this leg passed through twice; this is the first visit, 22 to 27 December. The Old Quarter alone fills a day or two.',
+ intro='Hanoi is the one place on this leg passed through twice; this is the first visit, 21 to 27 December. The Old Quarter alone fills a day or two.',
  items={
   'Old Quarter and Hoan Kiem Lake': ('trade streets around the lake',
      'Hundreds of interlocking alleys, one trade to a street, with the lake as the still centre. It rewards walking without a plan.',

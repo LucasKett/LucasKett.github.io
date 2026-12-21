@@ -288,14 +288,14 @@ if(vp&&sv&&mo&&window.d3){
 var pgsAll=[].slice.call(document.querySelectorAll('.pg')),rb=null;
 [].forEach.call(document.querySelectorAll('.plates svg'),function(sv2){[].forEach.call(sv2.querySelectorAll('path,ellipse,circle,line,polyline'),function(e,j){e.setAttribute('pathLength','1');e.style.setProperty('--d',Math.min(900,j*26)+'ms')})});
 window.__pg=function(i){
-  try{if(i>=3)localStorage.setItem('seaPg',String(i+1))}catch(x){}
+  try{if(i>=4)localStorage.setItem('seaPg',String(i+1))}catch(x){}
   if(rb)rb.style.display=i>0?'none':'';
   var p=pgsAll[i];if(!p)return;
   pgsAll.forEach(function(q){if(q!==p){var f=q.querySelector('.frame[data-tab]');if(f&&f.getAttribute('data-tab')!=='plan')f.setAttribute('data-tab','plan')}});
   pgsAll.forEach(function(q){if(q!==p)[].forEach.call(q.querySelectorAll('.plates svg'),function(s3){clearTimeout(s3.__t);s3.classList.remove('inkin','inkdone')})});
   [].forEach.call(p.querySelectorAll('.plates svg'),function(s2){s2.classList.remove('inkin','inkdone');void s2.getBoundingClientRect();s2.classList.add('inkin');clearTimeout(s2.__t);s2.__t=setTimeout(function(){s2.classList.remove('inkin');s2.classList.add('inkdone')},3200)})};
 (function(){var sv3=0;try{sv3=+localStorage.getItem('seaPg')||0}catch(x){}
-  if(sv3>3&&(!location.hash||location.hash==='#p1')&&pgsAll[sv3-1]){var h=pgsAll[sv3-1].querySelector('.ch-title');rb=document.createElement('a');rb.className='rib';rb.href='#p'+sv3;rb.textContent=h?h.textContent:'Resume';rb.addEventListener('click',function(){rb.style.display='none'});document.body.appendChild(rb)}})();
+  if(sv3>4&&(!location.hash||location.hash==='#p1')&&pgsAll[sv3-1]){var h=pgsAll[sv3-1].querySelector('.ch-title');rb=document.createElement('a');rb.className='rib';rb.href='#p'+sv3;rb.textContent=h?h.textContent:'Resume';rb.addEventListener('click',function(){rb.style.display='none'});document.body.appendChild(rb)}})();
 if(!FM){window.addEventListener('hashchange',function(){window.__pg(cur()-1)});window.__pg(cur()-1)}
 /* ---------- page turning with StPageFlip (library loaded from jsDelivr; without it the old CSS page turn stays) ---------- */
 if(FM){try{
@@ -309,7 +309,7 @@ if(FM){try{
     flippingTime:650,maxShadowOpacity:.55,drawShadow:true,mobileScrollSupport:false,swipeDistance:25,clickEventForward:true,useMouseEvents:false,autoSize:true});
   pf.loadFromHTML(el.querySelectorAll('.page'));
   var tabs=dock&&[].slice.call(dock.querySelectorAll('.tabs2 a'));
-  function state(i){de.classList.toggle('dk',i>0);window.__pg&&window.__pg(i);if(tabs)tabs.forEach(function(a,k){a.classList.toggle('on',(i===1&&k===0)||(i===2&&k===1)||(i>=3&&k===2))});try{history.replaceState(null,'','#p'+(i+1))}catch(x){}}
+  function state(i){de.classList.toggle('dk',i>0);window.__pg&&window.__pg(i);if(tabs)tabs.forEach(function(a,k){a.classList.toggle('on',(i===1&&k===0)||(i===2&&k===1)||(i===3&&k===2))});try{history.replaceState(null,'','#p'+(i+1))}catch(x){}}
   state(sp);
   pf.on('flip',function(e){state(e.data);setTimeout(function(){window.__sm&&window.__sm()},50)});
   setTimeout(function(){window.__sm&&window.__sm()},300);
@@ -364,3 +364,39 @@ if(FM){try{
   [].forEach.call(document.querySelectorAll('.pg[data-from]'),function(p){var dd=p.querySelector('dl.kv dd');if(!dd)return;var a=p.getAttribute('data-from'),z=p.getAttribute('data-to'),nm=null;
     Object.keys(d).forEach(function(k){if(!nm&&d[k][2]>=a&&d[k][2]<=z)nm=k});if(!nm)return;
     f(nm,function(tx){if(!tx)return;var s=document.createElement('span');s.className='wxl';s.innerHTML=' '+window.seaWxFmt(tx);dd.appendChild(s)})})})();
+
+/* the Today page follows the date on the device; before or after the trip it shows the first or last day */
+(function(){try{
+var T=window.TD,b=document.getElementById('td-b');if(!T||!b)return;
+function pd(s){var q=s.split('-');return new Date(Date.UTC(+q[0],+q[1]-1,+q[2]))}
+function fd(s,o){o.timeZone='UTC';return pd(s).toLocaleDateString('en-GB',o)}
+function G(o,k){return o[k]||[]}
+var n=new Date(),real=n.getFullYear()+'-'+('0'+(n.getMonth()+1)).slice(-2)+'-'+('0'+n.getDate()).slice(-2);
+var day=real<T.first?T.first:real>T.last?T.last:real,live=real===day;
+var si=0;T.stops.forEach(function(s,i){if(s[0]<=day)si=i});
+var S=T.stops[si],P=si?T.stops[si-1]:null,lab=S[1],trav=!!P&&S[0]===day,dn=Math.round((pd(day)-pd(S[0]))/864e5);
+var items=G(T.it,lab),plan=G(T.pl,lab),eats=G(T.ea,lab);
+var moves=T.lg.filter(function(x){return x[0]===day}).map(function(x){return x[1]});
+var h='';
+if(trav)h+='<h3 class="sh2">On the move</h3>'+(moves.length?moves.join(''):'<p class="about">'+P[1]+' \u2192 '+lab+'</p>');
+h+='<h3 class="sh2">'+(trav?'Arriving':'You are here')+'</h3><p class="about">'+T.you[lab]+'</p><p class="wxl2" id="td-wx">'+T.wx[lab]+'</p>';
+var tn=T.ev.filter(function(e){return e[0]===day&&e[1]===lab}).map(function(e){return e[2]}).concat(G(T.nl,lab));
+if(tn.length)h+='<h3 class="sh2">Tonight</h3>'+tn.join('');
+if(items.length)h+='<h3 class="sh2">'+(trav?'On arrival':'Something cool')+'</h3>'+items[dn%items.length];
+var nx=T.lg.filter(function(x){return x[0]>day})[0];
+if(nx){var dd=Math.round((pd(nx[0])-pd(day))/864e5);h+='<h3 class="sh2">Going next</h3>'+nx[1]+'<p class="nx">'+(dd===1?'Tomorrow':'In '+dd+' days')+', '+fd(nx[0],{weekday:'long',day:'numeric',month:'long'})+'</p>'}
+var pp=[],ee=[],j;for(j=1;j<=2&&plan.length>2;j++)pp.push(plan[(dn+j)%plan.length]);
+for(j=0;j<2&&eats.length;j++)ee.push(eats[(dn+j)%eats.length]);
+var lim=pd(day).getTime()+6*864e5,up=T.ev.filter(function(e){var t=pd(e[0]).getTime();return e[1]===lab&&t>pd(day).getTime()&&t<=lim});
+var x='';
+if(pp.length)x+='<h3 class="sh2">Also</h3><div class="fort">'+pp.join('')+'</div>';
+if(up.length)x+='<h3 class="sh2">Coming up</h3>'+up.map(function(e){return '<p class="nx">'+fd(e[0],{weekday:'long',day:'numeric',month:'long'})+'</p>'+e[2]}).join('');
+if(ee.length)x+='<h3 class="sh2">Where to eat</h3><div class="eats">'+ee.join('')+'</div>';
+if(x)h+='<details class="after"><summary>Plan for the day</summary><div class="plan">'+x+'</div></details>';
+b.innerHTML=h;
+document.getElementById('td-t').textContent=fd(day,{weekday:'long',day:'numeric',month:'long'});
+document.getElementById('td-s').textContent=trav?(moves.length&&T.tl[day]?T.tl[day]:P[1]+' \u2192 '+lab)+' \u00b7 travel day':lab+' \u00b7 day '+(dn+1);
+if(live){fetch('https://api.open-meteo.com/v1/forecast?latitude='+S[2]+'&longitude='+S[3]+'&daily=weathercode,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=auto&forecast_days=1')
+.then(function(r){return r.ok?r.json():null}).then(function(q){var d=q&&q.daily;if(!d)return;var c=d.weathercode[0],w=c===0?'clear':c<=2?'partly cloudy':c===3?'overcast':c<=48?'fog':c<=57?'drizzle':c<=67?'rain':c<=77?'snow':c<=82?'showers':'thunderstorms',p=d.precipitation_probability_max[0],t=document.getElementById('td-wx');
+if(t)t.textContent=lab+' '+Math.round(d.temperature_2m_min[0])+'\u2013'+Math.round(d.temperature_2m_max[0])+'\u00b0, '+w+(p>=30?', '+p+'% chance of rain':'')+'.'}).catch(function(){})}
+}catch(e){}})();
