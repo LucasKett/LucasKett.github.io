@@ -25,7 +25,7 @@ html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none;touch-ac
 .fdock{position:fixed;left:0;right:0;bottom:max(10px,env(safe-area-inset-bottom));display:flex;justify-content:center;gap:10px;z-index:50;pointer-events:none}
 .fdock a{pointer-events:auto;font:600 13px Georgia,serif;font-variant:small-caps;letter-spacing:.06em;color:#2b2118;background:#ead6ad;border:1.5px solid #3b3128;padding:6px 12px;text-decoration:none}
 </style>'''
-dockhtml='<div class="fdock"><a href="#p2">Today</a><a href="#p3">Route</a><a href="#p4">Map</a></div>'
+dockhtml='<div class="fdock"><a href="#p2">Route</a><a href="#p3">Map</a><a href="#p4">Today</a></div>'
 js='''<script src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.js"></script>
 <script>
 (function(){

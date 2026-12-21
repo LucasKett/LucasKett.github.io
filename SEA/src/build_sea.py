@@ -844,7 +844,6 @@ anim_old=re.search(r'  #p1\{z-index:9\}.*?\.pg\{view-timeline:--pg inline\}',css
 css=css.replace('scroll-behavior:smooth;','overscroll-behavior-x:contain;')
 css2=css.replace(anim_old,'  '+z+'.pg{view-timeline:--pg inline}')
 
-css2=css2.replace('.tabs2 .t3{animation-range:250vw 350vw}','.tabs2 .t3{animation-range:250vw 1450vw;animation-name:actlong}')
 css2=css2.replace('  @keyframes dockin','  @keyframes actlong{0%{background-color:var(--paper)}4%,96%{background-color:var(--paper2);color:#000}100%{background-color:var(--paper)}}\n  @keyframes dockin')
 import base64
 def _dataurl(k): return 'data:image/webp;base64,'+base64.b64encode(open(IMG+'/%s.webp'%k,'rb').read()).decode()
@@ -872,15 +871,16 @@ y[1].animate([{transform:P+'rotateY(-104deg)',filter:'brightness(.7)',opacity:0}
 });}catch(e){}})()</script>'''
 js=''
 import re as _rs, datetime as _dtm
-def _shift(t):
-    f=lambda m:str(int(m.group(1))+(1 if int(m.group(1))>=2 else 0))
-    t=_rs.sub(r'id="p(\d+)"',lambda m:'id="p%s"'%f(m),t)
-    return _rs.sub(r'href="#p(\d+)"',lambda m:'href="#p%s"'%f(m),t)
-_NAV='<nav class="turn tabs"><a href="#p1">Cover</a><a href="#p2">Today</a><a href="#p3">Route</a><a href="#p4">Map</a></nav>'
-route,mapp,chs=[_rs.sub(r'<nav class="turn tabs">.*?</nav>',_NAV,_shift(x),flags=_rs.S) for x in (route,mapp,chs)]
+def _shift(t):   # the Today page takes p4, so the chapters move on by one; the tab bars keep their own links
+    bump=lambda m:'%s="%s%d"'%(m.group(1),m.group(2),int(m.group(3))+(int(m.group(3))>=4))
+    out=[]
+    for k,x in enumerate(_rs.split(r'(<nav class="turn tabs">.*?</nav>)',t,flags=_rs.S)):
+        out.append(x.replace(' class="tdy"','') if k%2 else _rs.sub(r'(href)="(#p)(\d+)"',bump,_rs.sub(r'(id)="(p)(\d+)"',bump,x)))
+    return ''.join(out)
+route,mapp,chs=[_shift(x) for x in (route,mapp,chs)]
 _baked=os.environ.get('SEA_TODAY') or _dtm.datetime.now(_dtm.timezone(_dtm.timedelta(hours=7))).date().isoformat()
-todaypg,TDJ=TDY.build(C,GD,L,auto,M,hop,lambda ci:PN(ci)+1,_baked)
-cover=cover+todaypg
+todaypg,TDJ=TDY.build(C,GD,L,auto,M,hop,lambda ci:PN(ci)+1,_baked,lambda ci:'<div class="plates">'+''.join(plate(ci,j) for j in range(3))+'</div>')
+mapp=mapp+todaypg
 html='''<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><script>document.documentElement.className+=' inkjs'</script>
 <title>Southeast Asia Travel Plan</title>
@@ -892,7 +892,7 @@ html='''<!DOCTYPE html>
 <pattern id="hh" width="2.4" height="2.4" patternUnits="userSpaceOnUse"><path d="M0 0H2.4" stroke="#3b3734" stroke-width=".4"/></pattern>
 <pattern id="hs" width="3" height="3" patternUnits="userSpaceOnUse"><circle cx="1.2" cy="1.2" r=".35" fill="#3b3734"/></pattern></defs></svg>
 <main class="book">
-<div class="dock"><nav class="tabs2"><a href="#p2" class="t1">Today</a><a href="#p3" class="t2">Route</a><a href="#p4" class="t3">Map</a></nav></div>
+<div class="dock"><nav class="tabs2"><a href="#p2" class="t1">Route</a><a href="#p3" class="t2">Map</a><a href="#p4" class="t3">Today</a></nav></div>
 %s%s%s%s</main>%s</body></html>'''%(css2,hat,cover,route,mapp,chs,js)
 
 # Bake "today" in at build time (works with no JavaScript; the page needs a rebuild each day to move on)
@@ -904,8 +904,8 @@ for pid,fr,to in _cp:
     if fr<=TODAY<to:
         _tp=pid
         m=_re.search(r'<div class="pg" id="%s" data-from'%pid,html)
-        a=html.find('>',m.start())+1; b=html.find('</figure>',a)+9
-        html=html[:b]+'<b>You are here.</b> '+html[b:]
+        a=html.find('<div class="plates">',m.start())
+        html=html[:a]+'<div class="plates yh"><b class="yah">You are here</b>'+html[a+len('<div class="plates">'):]
         html=_re.sub(r'(<li class="[^"]*?)("[^>]*>(?:(?!</li>).)*?href="#%s")'%pid,r'\1 on\2',html,count=1,flags=_re.S)
         print('baked today',TODAY,'->',pid)
         break

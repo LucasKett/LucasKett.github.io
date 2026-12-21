@@ -58,7 +58,7 @@ def attach(GD):
         + [('every night', n[0], n[1], n[2], n[3]) for n in NIGHTLY['Hanoi']]
 
 
-def build(C, GD, L, auto, M, hop, pnf, baked):
+def build(C, GD, L, auto, M, hop, pnf, baked, plates):
     def iso(day, mon):
         return '%d-%02d-%02d' % (2026 if mon == 12 else 2027, mon, int(day))
 
@@ -94,7 +94,7 @@ def build(C, GD, L, auto, M, hop, pnf, baked):
             other = [k for l2, v in KEYS.items() if l2 != lab and any(s[1] == l2 and s[4] == ci for s in STOPS) for k in v]
             sel = [r for r in ranked if any(k in (r[0] + ' ' + r[1] + ' ' + r[7]).lower() for k in keys)
                    or not any(k in (r[0] + ' ' + r[1] + ' ' + r[7]).lower() for k in other)]
-            if len(sel) >= 3:
+            if len(sel) >= 2:
                 ranked = sel
         it[lab], pl[lab] = [], []
         for (nm, q, ds, wh, why, how, ev, mq, thin) in ranked:
@@ -111,23 +111,26 @@ def build(C, GD, L, auto, M, hop, pnf, baked):
     nl = {st: ['<div class="fort"><div class="it"><b>%s</b> <span>(%s)</span> <span class="mp">%s</span></div></div>' % (L('[[%s|%s]]' % (n, q)), t, M(mq)) for (n, q, t, mq) in v] for st, v in NIGHTLY.items()}
 
     stops = [[f, l, la, lo, ci, 'p%d' % pnf(ci)] for (f, l, la, lo, ci) in STOPS]
-    TD = dict(first=FIRST, last=LAST, stops=stops, tl=tl, lg=[[d, h] for d, t, h in legs], it=it, pl=pl, ea=ea, you=you, wx=wx, ev=ev, nl=nl)
+    TD = dict(first=FIRST, last=LAST, stops=stops, tl=tl, it=it, pl=pl, ea=ea, you=you, wx=wx, ev=ev, nl=nl)
     data = json.dumps(TD, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
 
     # ---- the page itself; the date on the device decides what fills it (book.js), the build date fills it first
     day = max(FIRST, min(LAST, baked))
     s = [x for x in STOPS if x[0] <= day][-1]
-    nxt = [h for d, t, h in legs if d > day]
-    first = '<h3 class="sh2">You are here</h3><p class="about">%s</p>' % you[s[1]]
-    first += ('<h3 class="sh2">Going next</h3>%s' % nxt[0]) if nxt else ''
-    page = ('<div class="pg" id="p2"><section class="leaf"><div class="in"><div class="frame ch2" id="tdv">'
+    dn = (datetime.date.fromisoformat(day) - datetime.date.fromisoformat(s[0])).days
+    tn = [h for (d, st, h) in ev if d == day and st == s[1]] + nl.get(s[1], [])
+    first = '<p class="wxl2" id="td-wx">%s</p><h3 class="sh2">Today&rsquo;s pick</h3>%s' % (wx[s[1]], it[s[1]][dn % len(it[s[1]])] if it.get(s[1]) else '')
+    first += ('<h3 class="sh2">Tonight</h3>' + ''.join(tn)) if tn else ''
+    first += '<h3 class="sh2">You are here</h3><p class="about">%s</p>' % you[s[1]]
+    page = ('<div class="pg" id="p4"><section class="leaf"><div class="in"><div class="frame ch2" id="tdv">'
             '<div class="run"><span>Southeast Asia</span><span>Today</span></div>'
-            '<h2 class="ch-title" id="td-t">Today</h2><div class="ch-sub" id="td-s">%s</div>'
-            '<div id="td-b" class="wtd">%s</div></div></div></section></div>\n') % (s[1], first)
+            '<h2 class="ch-title" id="td-t">Today</h2><div class="ch-sub" id="td-s">%s &middot; day %d</div>'
+            '<div id="td-pl">%s</div><div id="td-b" class="wtd">%s</div></div></div></section></div>\n') % (s[1], dn + 1, plates(s[4]), first)
     return page, data
 
 
 CSS = """
+.plates.yh{position:relative;margin-top:28px}.plates .yah{position:absolute;left:0;top:-22px;font:600 13px/1 var(--hand,serif);letter-spacing:.1em;font-variant:small-caps;color:#6b5236}
 #tdv .ch-sub{margin-bottom:2px}
 #tdv .wxl2{margin:6px 0 0;font:italic 15px/1.35 var(--hand,serif);color:#6b5236}
 #tdv .nx{margin:3px 0 0;font:italic 14px/1.3 var(--hand,serif);color:#6b5236}
