@@ -252,7 +252,7 @@ WTD[2] = dict(
    'Evidence: strong; none of the blogs covers January conditions, so mud and rain are unknown.', 'Hoi An rice fields', False),
   ('A tailor', 'Yaly Couture Hoi An tailor', 'Hoi An: the tailoring town', 'Two or three fittings',
    'A made-to-measure suit is about £68, with one to three fittings and 24–48 hours’ turnaround. Yaly Couture and A Dong Silk are the usual picks; stalls on the tourist streets draw complaints about fit.',
-   'Hoi An is the tailoring town if you would rather do the suit here than in Hanoi. Do not order if you leave the next day.',
+   'Hoi An is the tailoring town and the suit is made here. Start in the first days of the stay so there is room for the fittings.',
    'Evidence: thin; one roundup for prices and names, and I found no first-hand reviews.', 'Yaly Couture Hoi An', True),
   ('My Son', 'My Son Sanctuary Hoi An', 'Hoi An: ruined Cham temples, bombed in the war', 'Half day',
    'The complex was bombed in the Vietnam War, leaving only ruins, and it is the same kind of sight as Angkor later on, so it ranks below the rest.',
@@ -388,7 +388,6 @@ WTD[0] = dict(
    '',
    '', 'Thang Long Water Puppet Theatre', False),
  ],
- dated=('26 December','Tailor measurements','made to measure suit tailor Hanoi','if the suit is cut here','Measurements for the navy suit, if it happens in Hanoi rather than Hoi An.','','tailor Hanoi made to measure'),
  eat=[
   ('bun cha', 'Bun cha Huong Lien', 'Bun cha Huong Lien Hanoi', 'grilled pork patties with noodles and herbs, Hanoi’s lunch dish'),
   ('beef noodle soup', 'Pho bo', 'pho bo Hanoi Old Quarter', 'beef noodle soup, the northern clear-broth version; any busy street stall'),

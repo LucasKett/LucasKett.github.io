@@ -38,24 +38,100 @@ KEYS = {
     'Sapa': ['sapa', 'fansipan', 'muong hoa', 'ta van', 'giang ta chai', 'lao chai', 'homestay'],
 }
 
-# dated things on in a town: (date, stop, name, search, text, map search)
-EVENTS = [
-    ('2026-12-24', 'Hanoi', 'Christmas Eve at St Joseph’s Cathedral', 'St Joseph Cathedral Hanoi Christmas Eve',
-     'The whole city turns up on Nha Chung street for the bells, carols and lights round the neo-Gothic cathedral. Free; Hang Ma street, a few minutes’ walk away, is hung with decorations.',
-     'St Joseph Cathedral Hanoi'),
-    ('2026-12-26', 'Hanoi', 'The Boxing Day Rave', 'The Boxing Day Rave Hidden Tay Ho Hanoi',
-     'All-night at Hidden in Tay Ho, 21:00 to 06:00: psytrance, house, techno, drum and bass, UKG and dubstep; about £7.',
-     'Hidden Tay Ho 51a Ng. 52 Tô Ngọc Vân Hanoi'),
-]
-NIGHTLY = {
-    'Hanoi': [('Binh Minh Jazz Club', 'Binh Minh Jazz Club Hanoi', 'live jazz every night from 21:00, about £3–4', 'Binh Minh Jazz Club Hanoi')],
-}
+# dated things on in a town, read from events.json (the daily events scout adds to that file):
+# EVENTS = [(date, stop, name, search, text, map search)], NIGHTLY = {stop: [(name, search, text, map search)]}
+# Everything in the file is plain text from the web, so it is cleaned here: no markup, no link syntax, bounded lengths,
+# only stops on the route, only dates inside the trip, nothing already past.
+import os, html as _html
+
+_HERE = os.path.dirname(os.path.abspath(__file__))
+_MONTH = {12: 'Dec', 1: 'Jan', 2: 'Feb', 3: 'Mar'}
+
+
+def _today():
+    t = os.environ.get('SEA_TODAY')
+    return t or datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=7))).date().isoformat()
+
+
+def _words(s, n):
+    """text shown on the page: escaped, no link syntax"""
+    return _html.escape(re.sub(r'[\[\]|<>]', '', str(s or '')).strip()[:n], quote=False)
+
+
+def _query(s, n):
+    """text used in a search or map link"""
+    return re.sub(r'[\[\]|<>&"?#]', '', str(s or '')).strip()[:n]
+
+
+def _load():
+    try:
+        with open(os.path.join(_HERE, 'events.json'), encoding='utf-8') as f:
+            raw = json.load(f)
+        if not isinstance(raw, dict):
+            raise ValueError
+    except Exception:
+        return [], {}
+    stops = {s[1] for s in STOPS}
+    today = _today()
+    evs, seen, per = [], set(), {}
+    for e in (raw.get('events') or [])[:80]:
+        try:
+            d, st = str(e['date']), str(e['stop'])
+            datetime.date.fromisoformat(d)
+            name, text = _words(e['name'], 80), _words(e['text'], 320)
+        except Exception:
+            continue
+        if st not in stops or not (FIRST <= d <= LAST) or d < today or not name or not text:
+            continue
+        q = _query(e.get('search'), 100) or _query(name, 80)
+        m = _query(e.get('map'), 100) or q
+        k = (d, st, name.lower())
+        if k in seen or per.get(st, 0) >= 8:
+            continue
+        seen.add(k)
+        per[st] = per.get(st, 0) + 1
+        evs.append((d, st, name, q, text, m))
+    evs.sort(key=lambda x: (x[0], x[1], x[2]))
+    nl = {}
+    for st, v in (raw.get('nightly') or {}).items():
+        if st not in stops or not isinstance(v, list):
+            continue
+        for n in v[:4]:
+            try:
+                name, text = _words(n['name'], 80), _words(n['text'], 160)
+            except Exception:
+                continue
+            if name and text:
+                q = _query(n.get('search'), 100) or _query(name, 80)
+                nl.setdefault(st, []).append((name, q, text, _query(n.get('map'), 100) or q))
+    return evs, nl
+
+
+EVENTS, NIGHTLY = _load()
+
+
+def _chapter(date, stop):
+    """the chapter that holds a stop on a date (Hanoi is in two chapters, in December and in March)"""
+    c = [s for s in STOPS if s[1] == stop]
+    return ([s for s in c if s[0] <= date] or c)[-1][4]
 
 
 def attach(GD):
-    """Hanoi's chapter lists what is on while he is there."""
-    GD.WTD[0]['events'] = [('%d %s' % (int(e[0][8:]), 'Dec'), e[2], e[3], e[4], e[5]) for e in EVENTS if e[1] == 'Hanoi'] \
-        + [('every night', n[0], n[1], n[2], n[3]) for n in NIGHTLY['Hanoi']]
+    """Each chapter lists what is on while he is there."""
+    by = {}
+    for (d, st, n, q, t, mq) in EVENTS:
+        ci = _chapter(d, st)
+        lab = '%d %s' % (int(d[8:]), _MONTH[int(d[5:7])])
+        if len({s[1] for s in STOPS if s[4] == ci}) > 1:
+            lab += ', ' + st
+        by.setdefault(ci, []).append((lab, n, q, t, mq))
+    for st, v in NIGHTLY.items():
+        ci = _chapter(FIRST, st)
+        lab = 'every night' + (', ' + st if len({s[1] for s in STOPS if s[4] == ci}) > 1 else '')
+        by.setdefault(ci, []).extend((lab, n, q, t, mq) for (n, q, t, mq) in v)
+    for ci, lst in by.items():
+        if ci in GD.WTD:
+            GD.WTD[ci]['events'] = lst
 
 
 def build(C, GD, L, auto, M, hop, pnf, baked, plates):

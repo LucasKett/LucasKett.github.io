@@ -94,7 +94,7 @@ CH = {
      'Free where a guesthouse lends bikes; mornings are best.'),
   'A tailor': (None,
      'A made-to-measure suit is about £68, with one to three fittings and 24–48 hours’ turnaround. Yaly Couture and A Dong Silk are the usual names; the stalls on the tourist streets draw complaints about fit.',
-     'Hoi An is the tailoring town if the suit is to be done here rather than in Hanoi. Not worth ordering with only a day left.'),
+     'Hoi An is the tailoring town and the suit is made here. Start in the first days of the stay so there is room for the fittings.'),
   'My Son': (None,
      'Cham temples, bombed in the Vietnam War and now ruins. It is the same kind of sight as Angkor, later on, so it ranks below the rest.', None),
   'Cham Islands': (None,

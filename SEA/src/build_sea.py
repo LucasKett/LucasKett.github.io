@@ -45,7 +45,7 @@ ch(t='Hanoi',sub='capital city of lakes and a thousand-year-old Old Quarter',d='
  beds=[('Hanoi Backpackers Hostel & Rooftop Bar','party hostel by the lake, dorms from about $7 (£5)','Hanoi Backpackers Hostel and Rooftop Bar Hanoi')],
  wx='Cool and drizzly, December to January; bring a layer.',
  legs=['<b>20 Dec</b> Lao Cai → Hanoi: night sleeper bus about 5.5 h, arriving after midnight on 21 Dec near Hoan Kiem Lake.','<b>27 Dec</b> Hanoi → Ninh Binh: limousine bus 1 h 10 to 2 h, $7–10 (£5–8); soft-seat train £4–6. Reviews of [[12go]] bookings are mixed (drop-off swaps, delays).'],
- see=['[[Temple of Literature|Temple of Literature Hanoi]] (Vietnam’s first university, 1070)','[[Hỏa Lò Prison|Hoa Lo Prison Hanoi]] (colonial jail turned museum)','[[Hoàn Kiếm Lake|Hoan Kiem Lake Hanoi]] (the old heart of the city, best on foot after dark)','26 Dec: [[tailor measurements|made to measure suit tailor Hanoi]] if the suit happens here (Hoi An is the alternative).'],
+ see=['[[Temple of Literature|Temple of Literature Hanoi]] (Vietnam’s first university, 1070)','[[Hỏa Lò Prison|Hoa Lo Prison Hanoi]] (colonial jail turned museum)','[[Hoàn Kiếm Lake|Hoan Kiem Lake Hanoi]] (the old heart of the city, best on foot after dark)'],
  eat='[[bún chả|bun cha Hanoi]] (grilled pork, noodles), [[phở|pho Hanoi]], [[cà phê trứng|egg coffee Hanoi]] (egg-yolk coffee)',
  join=('24–25 December','Christmas with strangers','Pick a social Old Quarter hostel and join its Christmas crawl or dinner; [[Mad Monkey Hanoi]], [[Hanoi Backpackers Hostel]] and [[Old Quarter View|Old Quarter View Hostel Hanoi]] are the usual party picks.',''))
 
@@ -64,7 +64,7 @@ ch(t='Hue & Hoi An',sub='an imperial citadel, then a town of silk and lanterns',
  beds=[('Amy Hostel Hue','£8 for 2 nights, Booking.com (no rating shown)','Amy Hostel Hue'),('Bonjour Hostel','Hue fallback, £7','Bonjour Hostel Hue'),('Dom Hostel and Bar','Hoi An, runs pub crawls, £11 for 2 nights','Dom Hostel and Bar Hoi An'),('Two Horses Hostel','Hoi An fallback, £12','Two Horses Hostel Hoi An')],
  wx='Rainy and cool in Hue; mild with showers in Hoi An.',
  legs=['<b>29 Dec</b> Ninh Binh → Hue: sleeper bus about 11–12 h, €24–25 (£21).','<b>31 Dec</b> Hue → Hoi An: bus 3–3.5 h through the tunnel, $8–11 (£6–8). The Hai Van Pass needs a private car or tour; trains stop at Da Nang.','<b>6 Jan</b> Hoi An → Da Lat: sleeper bus 13–17 h, $15–23 (£12–17). Fallback: flight Da Nang → Da Lat about 1 h 05, from about $40 (£30).'],
- see=['[[Imperial Citadel|Imperial City Hue]] (walled palace compound)','[[Khải Định tomb|Khai Dinh Tomb]] (mosaic-lined tomb outside Hue)','[[Old Town lanterns|Hoi An Ancient Town lanterns]] (the yellow lane by the river after dark)','[[An Bang Beach]] (a short bike ride from town)','[[Suit tailoring|tailor suit Hoi An]] only if it is not done in Hanoi: navy or mid-blue linen look, half-lined with a bold lining (the Hoi An location is my guess).'],
+ see=['[[Imperial Citadel|Imperial City Hue]] (walled palace compound)','[[Khải Định tomb|Khai Dinh Tomb]] (mosaic-lined tomb outside Hue)','[[Old Town lanterns|Hoi An Ancient Town lanterns]] (the yellow lane by the river after dark)','[[An Bang Beach]] (a short bike ride from town)','[[Suit tailoring|tailor suit Hoi An]] (the suit is made here: navy or mid-blue linen look, half-lined with a bold lining; start in the first days so there is time for fittings)'],
  eat='[[bún bò Huế|bun bo Hue]] (spicy beef noodle soup), [[bánh bèo|banh beo Hue]] (steamed rice saucers), [[cao lầu|cao lau Hoi An]] (Hoi An’s own noodles), [[bánh mì Hội An|banh mi Hoi An]]',
  join=('31 December','New Year’s Eve in Hoi An','Dom Hostel runs pub crawls and the old town fills for the night.',''))
 
@@ -148,7 +148,7 @@ ch(t='Hanoi & Australia',sub='the long way round, then a Singapore layover',d='9
  beds=[('Hanoi Backpackers Hostel & Rooftop Bar','same hostel as December','Hanoi Backpackers Hostel and Rooftop Bar Hanoi')],
  wx='Cool and drizzly; clearing slowly toward spring.',
  legs=['<b>9 Mar</b> Ha Giang → Hanoi: night sleeper bus about 6 h, $10–15 (£8–11), arriving 04:00–06:00 on 10 Mar.','<b>13 Mar</b> Hanoi → Singapore → Australia: Scoot about £157–166, with a layover of 17 h 45 to 20 h 45 in Singapore (Australian city not confirmed; prices from an earlier search, to be re-checked).'],
- see=['Collect the suit, if it was cut in December.','[[Singapore]] layover: long enough to leave the airport.'],
+ see=['[[Singapore]] layover: long enough to leave the airport.'],
  eat='Return to the December list: [[bún chả|bun cha Hanoi]], [[phở|pho Hanoi]], [[cà phê trứng|egg coffee Hanoi]].')
 
 assert len(C)==12

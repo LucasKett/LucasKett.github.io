@@ -1,19 +1,31 @@
 name: Rebuild SEA page daily
 on:
-  # schedule paused (4 Dec 2026): re-enable by restoring
-  #   schedule:
-  #     - cron: '5 17 * * *'   # 00:05 Vietnam time
+  # restarted 22 Dec 2026 (paused since 4 Dec)
+  schedule:
+    - cron: '5 17 * * *'   # 00:05 Vietnam time
+  # the events scout pushes new events here; rebuild so they show at once
+  push:
+    branches: [main]
+    paths: ['SEA/src/events.json']
   workflow_dispatch:
 permissions:
   contents: write
+concurrency:
+  group: sea-rebuild
+  cancel-in-progress: false
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: AGE="$GITHUB_WORKSPACE/SEA" python3 SEA/src/build_sea.py
+      - run: python3 -m pip install --quiet pillow numpy scipy scikit-image
+      - run: PYTHONDONTWRITEBYTECODE=1 AGE="$GITHUB_WORKSPACE/SEA" python3 SEA/src/build_sea.py
       - run: |
           git config user.name "sea-bot"
           git config user.email "sea-bot@users.noreply.github.com"
-          git add -A SEA/index.html SEA/assets
-          git diff --cached --quiet || git commit -m "SEA page: update today marker" && git push
+          git add -A SEA/index.html SEA/assets SEA/sw.js SEA/manifest.webmanifest
+          if ! git diff --cached --quiet; then
+            git commit -m "SEA page: update today marker"
+            git pull --rebase --autostash origin main
+            git push
+          fi
