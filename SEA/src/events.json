@@ -1,19 +1,11 @@
 {
   "events": [
     {
-      "date": "2026-12-24",
-      "stop": "Hanoi",
-      "name": "Christmas Eve at St Joseph’s Cathedral",
-      "search": "St Joseph Cathedral Hanoi Christmas Eve",
-      "text": "The whole city turns up on Nha Chung street for the bells, carols and lights round the neo-Gothic cathedral. Free; Hang Ma street, a few minutes’ walk away, is hung with decorations.",
-      "map": "St Joseph Cathedral Hanoi"
-    },
-    {
       "date": "2026-12-26",
       "stop": "Hanoi",
       "name": "The Boxing Day Rave",
       "search": "The Boxing Day Rave Hidden Tay Ho Hanoi",
-      "text": "All-night at Hidden in Tay Ho, 21:00 to 06:00: psytrance, house, techno, drum and bass, UKG and dubstep; about £7.",
+      "text": "All-night at Hidden in Tay Ho, 21:00 to 06:00: psytrance, house, techno, drum and bass, UKG and dubstep. About £4 in advance, £7 on the door; 18+.",
       "map": "Hidden Tay Ho 51a Ng. 52 Tô Ngọc Vân Hanoi"
     }
   ],
