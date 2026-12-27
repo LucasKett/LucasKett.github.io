@@ -1,12 +1,20 @@
 {
   "events": [
     {
-      "date": "2026-12-26",
-      "stop": "Hanoi",
-      "name": "The Boxing Day Rave",
-      "search": "The Boxing Day Rave Hidden Tay Ho Hanoi",
-      "text": "All-night at Hidden in Tay Ho, 21:00 to 06:00: psytrance, house, techno, drum and bass, UKG and dubstep. About £4 in advance, £7 on the door; 18+.",
-      "map": "Hidden Tay Ho 51a Ng. 52 Tô Ngọc Vân Hanoi"
+      "date": "2026-12-31",
+      "stop": "Hoi An",
+      "name": "New Year's Eve countdown on Song Hoai Square",
+      "search": "Hội An countdown 2027 Quảng trường Sông Hoài",
+      "text": "Free open-air night on Song Hoai Square by the old town river: music and dance from 19:30, then the main New Year show from 22:00 to 00:30 with the countdown and fireworks. The lantern lanes around it fill with locals for the night.",
+      "map": "Quảng trường Sông Hoài Hội An"
+    },
+    {
+      "date": "2027-01-01",
+      "stop": "Hoi An",
+      "name": "New Year's Day street arts by the Japanese Bridge",
+      "search": "Hội An giao lưu nghệ thuật đường phố Chùa Cầu 1/1/2027",
+      "text": "Free street arts exchange at the Japanese Bridge from 19:00 on New Year's Day, in the old town. A good low-key follow-on from the night before.",
+      "map": "Chùa Cầu Hội An"
     }
   ],
   "nightly": {
