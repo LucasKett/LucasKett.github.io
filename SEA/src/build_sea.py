@@ -77,31 +77,31 @@ ch(t='Da Lat',sub='a cool hill town of pines, French villas and canyons',d='6 �
  see=['[[Datanla canyoning|Datanla canyoning]] (abseiling and jumping through a waterfall gorge)','[[Crazy House|Crazy House Da Lat]] (a fantasy guesthouse that looks grown, not built)'],
  eat='[[bánh tráng nướng|banh trang nuong Da Lat]] (rice-paper “pizza” grilled on charcoal), [[nem nướng|nem nuong Da Lat]] (grilled pork rolls)')
 
-ch(t='Saigon & Mekong',sub='a motorbike metropolis, then the river delta',d='11 – 19 January',frm='2027-01-11',to='2027-01-19',
+ch(t='Saigon & Mekong',sub='a motorbike metropolis, then the river delta',d='11 – 17 January',frm='2027-01-11',to='2027-01-17',
  you='Saigon, formally Ho Chi Minh City (about nine million people), is Vietnam’s commercial engine; south of it the Mekong splits into a web of canals and orchards.',
- nxt='Phnom Penh, 19 Jan: river boat from Chau Doc 5 h, $49–51 (£37–38).',
+ nxt='Phnom Penh, 17 Jan: river boat from Chau Doc 5 h, $49–51 (£37–38).',
  beds=[('9 Hostel and Bar','£11 for 2 nights, Booking.com (no rating shown)','9 Hostel and Bar Saigon'),('Vy Da Central Market Hostel','fallback, £11','Vy Da Central Market Hostel Saigon')],
  wx='Hot and dry.',
- legs=['<b>11 Jan</b> Da Lat → Saigon: bus 7–8 h, $11–17 (£9–13).','Saigon → Can Tho (Mekong river city): [[Futa|Futa Bus Lines]] bus 3.5–4 h, $7–8 (£5–6).','Can Tho → Chau Doc (border town on the river): bus about 3 h, $5–10 (£4–8).','<b>19 Jan</b> Chau Doc → Phnom Penh: boat 5 h, one a day, $49–51 (£37–38); the minibus is 7–8 h, $20–33 (£15–25). Skipping the delta, Saigon → Phnom Penh direct is [[Giant Ibis]] 6–7 h, $18–28 (£14–21).'],
+ legs=['<b>11 Jan</b> Da Lat → Saigon: bus 7–8 h, $11–17 (£9–13).','<b>14 Jan</b> Saigon → Can Tho (Mekong river city): [[Futa|Futa Bus Lines]] bus 3.5–4 h, $7–8 (£5–6).','<b>16 Jan</b> Can Tho → Chau Doc (border town on the river): bus about 3 h, $5–10 (£4–8).','<b>17 Jan</b> Chau Doc → Phnom Penh: boat 5 h, one a day, $49–51 (£37–38); the minibus is 7–8 h, $20–33 (£15–25). Skipping the delta, Saigon → Phnom Penh direct is [[Giant Ibis]] 6–7 h, $18–28 (£14–21).'],
  see=['[[War Remnants Museum|War Remnants Museum]]','[[Cu Chi tunnels]] (the wartime underground village, half a day out)','[[Chợ Lớn|Cholon Saigon]] (the Chinatown quarter with its old temples)','[[Cai Rang floating market|Cai Rang floating market]] (Can Tho, wholesale boats at dawn)','[[Bến Tre canals|Ben Tre canals]] (coconut country by sampan)',''],
  eat='[[bánh mì|banh mi Saigon]], [[hủ tiếu|hu tieu Saigon]] (pork and noodle soup, the southern breakfast)',
  join=('a night out','Techno in Saigon','Obs and Arcan are the clubs worth looking at for underground techno; check [[Obs|Obs Saigon club]] and [[Arcan|Arcan Saigon club]] nearer the time.',''))
 
-ch(t='Phnom Penh & Angkor',sub='a riverside capital, then the greatest temple city',d='19 – 26 January',frm='2027-01-19',to='2027-01-26',
+ch(t='Phnom Penh & Angkor',sub='a riverside capital, then the greatest temple city',d='17 – 24 January',frm='2027-01-17',to='2027-01-24',
  you='Phnom Penh (about two million people) sits where the Mekong and Tonle Sap meet, and carries the Khmer Rouge years openly; Siem Reap (around 250,000) is the gateway to Angkor, built by the Khmer kings from the 9th century.',
- nxt='Don Det, 26 Jan: direct minivan 8–11 h, $21–25 (£16–19).',
+ nxt='Don Det, 24 Jan: direct minivan 8–11 h, $21–25 (£16–19).',
  beds=[('Bliss & Beats Hostel','rated 8.1 from 1,203 reviews, £10 for 2 nights, Booking.com','Bliss and Beats Hostel Phnom Penh'),('The Place Hostel','Phnom Penh fallback, £12','THE PLACE Hostel Phnom Penh'),('Lub d Siem Reap','rated 9.4 from 1,131 reviews, £15 for 3 nights','Lub d Siem Reap'),('White Rabbit Hostel','Siem Reap fallback, 8.6 from 842 reviews, £12','White Rabbit Hostel Siem Reap')],
  wx='Dry season: hot afternoons, bright mornings.',
- legs=['<b>19 Jan</b> Chau Doc → Phnom Penh: boat 5 h, one a day, $49–51 (£37–38); the minibus is 7–8 h, $20–33 (£15–25).','<b>21 Jan</b> Phnom Penh → Siem Reap: [[Giant Ibis]] about 6 h, $16–21 (£12–16).','<b>26 Jan</b> Siem Reap → Don Det: direct minivan 8–11 h, $21–25 (£16–19).','Angkor pass: 3-day $62 (£47), usable on any three days within ten; 1-day $37 (£28). Buy from the official [[angkorenterprise.gov.kh|Angkor Enterprise ticket site]].'],
+ legs=['<b>17 Jan</b> Chau Doc → Phnom Penh: boat 5 h, one a day, $49–51 (£37–38); the minibus is 7–8 h, $20–33 (£15–25).','<b>19 Jan</b> Phnom Penh → Siem Reap: [[Giant Ibis]] about 6 h, $16–21 (£12–16).','<b>24 Jan</b> Siem Reap → Don Det: direct minivan 8–11 h, $21–25 (£16–19).','Angkor pass: 3-day $62 (£47), usable on any three days within ten; 1-day $37 (£28). Buy from the official [[angkorenterprise.gov.kh|Angkor Enterprise ticket site]].'],
  see=['[[Tuol Sleng|Tuol Sleng Genocide Museum]] (a school turned prison; sombre and essential)','[[Royal Palace|Royal Palace Phnom Penh]] (silver-floored pagoda and throne hall)','[[Angkor Wat|Angkor Wat sunrise]] (sunrise over the main causeway)','[[Bayon|Bayon temple]] (200 stone faces), [[Ta Prohm]] (temple strangled by roots)','[[Beng Mealea]] (jungle ruin, half-collapsed), [[Banteay Srei]] (small pink-sandstone carvings)'],
  eat='[[fish amok|fish amok Cambodia]] (coconut fish steamed in banana leaf), [[num banh chok|num banh chok Siem Reap]] (Khmer noodles, a morning dish)')
 
-ch(t='Southern Laos',sub='four thousand islands and a coffee plateau',d='26 January – 1 February',frm='2027-01-26',to='2027-02-01',
+ch(t='Southern Laos',sub='four thousand islands and a coffee plateau',d='24 January – 1 February',frm='2027-01-24',to='2027-02-01',
  you='Don Det is one of the Si Phan Don (“four thousand islands”), a hammock-and-bicycle stretch of the Mekong near the Cambodian border; Pakse (about 90,000 people) is the market town below the Bolaven Plateau.',
  nxt='Chiang Mai, 1–2 Feb: night bus to Vientiane 12 h, $22 (£16.50), then bus 13.5 h, ฿1,290 (£29).',
  beds=[('Crazy Gecko Dondet','rated 8.3 from 187 reviews, guesthouse, £37 for 2 nights, Booking.com','Crazy Gecko Don Det'),('KhounSap Guesthouse','fallback, £15 for 2 nights; only 3 reviews, thin evidence','KhounSap Guesthouse Don Det'),('KL’s Coffee & Hostel','Pakse, £7 for 2 nights, Booking.com (no rating shown)','KL’s Coffee and Hostel Pakse'),('Pakse Green Adventure Hostel Two','Pakse alternative, £8','Pakse Green Adventure Hostel Two')],
  wx='Dry and hot; cooler by the river at night.',
- legs=['<b>26 Jan</b> Siem Reap → Don Det: direct minivan 8–11 h, $21–25 (£16–19). To Pakse instead: about $30 (£23), 10 h.','Don Det → Pakse: about 2.5 h, $11 (£8).','<b>31 Jan</b> Pakse → Vientiane: night bus about 12 h, $22 (£16.50). Flying is about 1 h.','<b>1 Feb</b> Vientiane → Chiang Mai: bus via Nong Khai (border town) about 13.5 h, ฿1,287–1,293 (£29), arriving 2 Feb. The flight from ฿4,052 (£93) is not worth it.'],
+ legs=['<b>24 Jan</b> Siem Reap → Don Det: direct minivan 8–11 h, $21–25 (£16–19). To Pakse instead: about $30 (£23), 10 h.','Don Det → Pakse: about 2.5 h, $11 (£8).','<b>31 Jan</b> Pakse → Vientiane: night bus about 12 h, $22 (£16.50). Flying is about 1 h.','<b>1 Feb</b> Vientiane → Chiang Mai: bus via Nong Khai (border town) about 13.5 h, ฿1,287–1,293 (£29), arriving 2 Feb. The flight from ฿4,052 (£93) is not worth it.'],
  see=['[[Don Det|Don Det Laos]] by bicycle (lanes, rice paddies, the [[old French railway bridge|Don Det Don Khon railway bridge]]) and the sunset from the island’s western shore','[[Bolaven Plateau|Bolaven Plateau]] (waterfalls and coffee farms, a day out of Pakse)'],
  eat='[[laap|laap Laos]] (minced meat salad, the national dish), [[grilled Mekong fish|grilled Mekong fish Don Det]]')
 
@@ -309,10 +309,10 @@ def chapter(i,c):
 ROM=['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII']
 ctry=['vn','vn','vn','vn','vn','kh','la','th','la','vn','vn','vn']
 cname=['Vietnam','Vietnam','Vietnam','Vietnam','Vietnam','Cambodia','Laos','Thailand','Laos','Vietnam','Vietnam','Vietnam']
-rd=['21–27 Dec','27–29 Dec','29 Dec–6 Jan','6–11 Jan','11–19 Jan','19–26 Jan','26 Jan–1 Feb','1–19 Feb','19–28 Feb','28 Feb–6 Mar','6–9 Mar','9–13 Mar']
+rd=['21–27 Dec','27–29 Dec','29 Dec–6 Jan','6–11 Jan','11–17 Jan','17–24 Jan','24 Jan–1 Feb','1–19 Feb','19–28 Feb','28 Feb–6 Mar','6–9 Mar','9–13 Mar']
 rn=['Hanoi','Ninh Binh','Hue &amp; Hoi An','Da Lat','Saigon &amp; Mekong','Phnom Penh &amp; Angkor','Southern Laos','Chiang Mai','Slow Boat, Nong Khiaw','Dien Bien Phu, Sapa','Ha Giang','Hanoi, then Australia']
-rdays=[6,2,8,5,8,7,6,18,9,6,3,4]
-mh=[30,30,37,30,37,32,30,83,41,30,30,30]
+rdays=[6,2,8,5,6,7,8,18,9,6,3,4]
+mh=[30,30,37,30,30,32,37,83,41,30,30,30]
 li=''
 for i in range(12):
     side='r' if i%2==0 else 'l'
