@@ -39,34 +39,34 @@ GD.init(L,M,gq)
 C=[]
 def ch(**k): C.append(k)
 
-ch(t='Hanoi',sub='capital city of lakes and a thousand-year-old Old Quarter',d='21 – 27 December',frm='2026-12-21',to='2026-12-27',
+ch(t='Hanoi',sub='capital city of lakes and a thousand-year-old Old Quarter',d='21 – 28 December',frm='2026-12-21',to='2026-12-28',
  you='Hanoi (about eight million people) is a city arranged around a lake, its Old Quarter streets each once named for the trade sold in them.',
- nxt='Ninh Binh, 27 Dec: limousine bus 1 h 10 to 2 h, $7–10 (£5–8).',
+ nxt='Phong Nha, 28 Dec: night sleeper bus about 10–11 h, about £12.',
  beds=[('Hanoi Backpackers Hostel & Rooftop Bar','party hostel by the lake, dorms from about $7 (£5)','Hanoi Backpackers Hostel and Rooftop Bar Hanoi')],
  wx='Cool and drizzly, December to January; bring a layer.',
- legs=['<b>20 Dec</b> Lao Cai → Hanoi: night sleeper bus about 5.5 h, arriving after midnight on 21 Dec near Hoan Kiem Lake.','<b>27 Dec</b> Hanoi → Ninh Binh: limousine bus 1 h 10 to 2 h, $7–10 (£5–8); soft-seat train £4–6. Reviews of [[12go]] bookings are mixed (drop-off swaps, delays).'],
+ legs=['<b>20 Dec</b> Lao Cai → Hanoi: night sleeper bus about 5.5 h, arriving after midnight on 21 Dec near Hoan Kiem Lake.','<b>28 Dec</b> Hanoi → Phong Nha: night sleeper bus about 10–11 h, about £12, getting in between 03:00 and 05:00 on 29 Dec. Reviews of [[12go]] bookings are mixed (drop-off swaps, delays).'],
  see=['[[Temple of Literature|Temple of Literature Hanoi]] (Vietnam’s first university, 1070)','[[Hỏa Lò Prison|Hoa Lo Prison Hanoi]] (colonial jail turned museum)','[[Hoàn Kiếm Lake|Hoan Kiem Lake Hanoi]] (the old heart of the city, best on foot after dark)'],
  eat='[[bún chả|bun cha Hanoi]] (grilled pork, noodles), [[phở|pho Hanoi]], [[cà phê trứng|egg coffee Hanoi]] (egg-yolk coffee)',
  join=('24–25 December','Christmas with strangers','Pick a social Old Quarter hostel and join its Christmas crawl or dinner; [[Mad Monkey Hanoi]], [[Hanoi Backpackers Hostel]] and [[Old Quarter View|Old Quarter View Hostel Hanoi]] are the usual party picks.',''))
 
-ch(t='Ninh Binh',sub='a river valley of limestone towers and rowed caves',d='27 – 29 December',frm='2026-12-27',to='2026-12-29',
- you='Ninh Binh (around 160,000 people) was the capital of Vietnam for a few decades around the year 1000, and the countryside south of it is a drowned karst landscape of rice paddies and rock spires.',
- nxt='Hue, 29 Dec: overnight sleeper bus 11–12 h, €24–25 (£21).',
- beds=[('The Luna Tam Coc Hostel','rated 8.8 from 148 reviews, £11 for 2 nights, Booking.com','The Luna Tam Coc Hostel Ninh Binh'),('Trang An Freedom Hood','fallback, £10 for 2 nights','Trang An Freedom Hood Ninh Binh')],
- wx='Cool and misty; a low sky over the rocks.',
- legs=['<b>27 Dec</b> Hanoi → Ninh Binh: limousine bus 1 h 10 to 2 h, $7–10 (£5–8).','<b>29 Dec</b> Ninh Binh → Hue: sleeper bus ([[HK Buslines]] or [[G8|G8 sleeper bus Vietnam]]) about 11–12 h overnight, €24–25 (£21). The train takes about 11.5 h from US$21 (£16); skip the £70+ cabin trains.'],
- see=['[[Tam Coc|Tam Coc boat ride]] (rowed through three low caves between paddies)','[[Hang Mua|Hang Mua viewpoint]] (about 500 stone steps to a ridge over the valley)'],
- eat='[[dê núi|dê núi Ninh Binh]] (mountain goat, the local pride), [[cơm cháy|com chay Ninh Binh]] (crisp scorched rice)')
+ch(t='Phong Nha',sub='a jungle national park of vast caves and karst',d='28 – 31 December',frm='2026-12-28',to='2026-12-31',
+ you='Phong Nha is a one-street village on the Son River at the edge of a UNESCO national park, where limestone about 400 million years old hides some of the largest caves on earth.',
+ nxt='Hue, 31 Dec: sleeper bus about 4 h, from about £6.60.',
+ beds=[('Vu’s Homestay','pool, 24-hour reception that takes 3–4 am bus arrivals, Hostelworld','Vu’s Homestay Phong Nha'),('Easy Tiger Hostel','fallback and the social hub: pool bar, dorms about £3.60 a night, books by email','Easy Tiger Hostel Phong Nha')],
+ wx='Cool, 15–22°C, with rain possible; high water can stop the cave boats.',
+ legs=['<b>28 Dec</b> Hanoi → Phong Nha: night sleeper bus about 10–11 h, about £12, getting in between 03:00 and 05:00 on 29 Dec.','<b>31 Dec</b> Phong Nha → Hue: sleeper bus about 4 h from about £6.60, or a limousine van 3–4 h at about £11.'],
+ see=['[[Paradise Cave|Paradise Cave Phong Nha]] (a lit boardwalk through a 31 km cave)','[[Eight Ladies’ Cave|Eight Ladies Cave Quang Binh]] (a Ho Chi Minh Trail memorial on Route 20)','[[Phong Nha Cave|Phong Nha Cave boat tour]] (a boat into the river cave)'],
+ eat='[[bánh xèo|banh xeo Phong Nha]] (crisp rice pancake with herbs), [[mì Quảng|mi Quang Phong Nha]] (turmeric noodles), [[homestay dinner|Phong Nha homestay family dinner]]')
 
-ch(t='Hue & Hoi An',sub='an imperial citadel, then a town of silk and lanterns',d='29 December – 6 January',frm='2026-12-29',to='2027-01-06',
+ch(t='Hue & Hoi An',sub='an imperial citadel, then a town of silk and lanterns',d='31 December – 6 January',frm='2026-12-31',to='2027-01-06',
  you='Hue (about 650,000 people) was the Nguyen emperors’ capital until 1945; Hoi An (around 120,000) was a major spice and ceramics port, and its merchant houses survive almost intact.',
  nxt='Da Lat, 6 Jan: overnight sleeper bus 13–17 h, $15–23 (£12–17).',
  beds=[('Amy Hostel Hue','£8 for 2 nights, Booking.com (no rating shown)','Amy Hostel Hue'),('Bonjour Hostel','Hue fallback, £7','Bonjour Hostel Hue'),('Dom Hostel and Bar','Hoi An, runs pub crawls, £11 for 2 nights','Dom Hostel and Bar Hoi An'),('Two Horses Hostel','Hoi An fallback, £12','Two Horses Hostel Hoi An')],
  wx='Rainy and cool in Hue; mild with showers in Hoi An.',
- legs=['<b>29 Dec</b> Ninh Binh → Hue: sleeper bus about 11–12 h, €24–25 (£21).','<b>31 Dec</b> Hue → Hoi An: bus 3–3.5 h through the tunnel, $8–11 (£6–8). The Hai Van Pass needs a private car or tour; trains stop at Da Nang.','<b>6 Jan</b> Hoi An → Da Lat: sleeper bus 13–17 h, $15–23 (£12–17). Fallback: flight Da Nang → Da Lat about 1 h 05, from about $40 (£30).'],
+ legs=['<b>31 Dec</b> Phong Nha → Hue: sleeper bus about 4 h from about £6.60, or a limousine van 3–4 h at about £11.','<b>2 Jan</b> Hue → Hoi An: bus 3–3.5 h through the tunnel, $8–11 (£6–8). The Hai Van Pass needs a private car or tour; trains stop at Da Nang.','<b>6 Jan</b> Hoi An → Da Lat: sleeper bus 13–17 h, $15–23 (£12–17). Fallback: flight Da Nang → Da Lat about 1 h 05, from about $40 (£30).'],
  see=['[[Imperial Citadel|Imperial City Hue]] (walled palace compound)','[[Khải Định tomb|Khai Dinh Tomb]] (mosaic-lined tomb outside Hue)','[[Old Town lanterns|Hoi An Ancient Town lanterns]] (the yellow lane by the river after dark)','[[An Bang Beach]] (a short bike ride from town)','[[Suit tailoring|tailor suit Hoi An]] (the suit is made here: navy or mid-blue linen look, half-lined with a bold lining; start in the first days so there is time for fittings)'],
  eat='[[bún bò Huế|bun bo Hue]] (spicy beef noodle soup), [[bánh bèo|banh beo Hue]] (steamed rice saucers), [[cao lầu|cao lau Hoi An]] (Hoi An’s own noodles), [[bánh mì Hội An|banh mi Hoi An]]',
- join=('31 December','New Year’s Eve in Hoi An','Dom Hostel runs pub crawls and the old town fills for the night.',''))
+ join=('31 December','New Year’s Eve in Hue','Hue held its countdown concert on the Cultural and Sports Square last New Year’s Eve.',''))
 
 ch(t='Da Lat',sub='a cool hill town of pines, French villas and canyons',d='6 – 11 January',frm='2027-01-06',to='2027-01-11',
  you='Da Lat (about 260,000 people) sits at 1,500 metres and was founded by the French as a hill station; it is Vietnam’s flower-and-coffee town and its adventure capital.',
@@ -309,9 +309,9 @@ def chapter(i,c):
 ROM=['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII']
 ctry=['vn','vn','vn','vn','vn','kh','la','th','la','vn','vn','vn']
 cname=['Vietnam','Vietnam','Vietnam','Vietnam','Vietnam','Cambodia','Laos','Thailand','Laos','Vietnam','Vietnam','Vietnam']
-rd=['21–27 Dec','27–29 Dec','29 Dec–6 Jan','6–11 Jan','11–17 Jan','17–24 Jan','24 Jan–1 Feb','1–19 Feb','19–28 Feb','28 Feb–6 Mar','6–9 Mar','9–13 Mar']
-rn=['Hanoi','Ninh Binh','Hue &amp; Hoi An','Da Lat','Saigon &amp; Mekong','Phnom Penh &amp; Angkor','Southern Laos','Chiang Mai','Slow Boat, Nong Khiaw','Dien Bien Phu, Sapa','Ha Giang','Hanoi, then Australia']
-rdays=[6,2,8,5,6,7,8,18,9,6,3,4]
+rd=['21–28 Dec','28–31 Dec','31 Dec–6 Jan','6–11 Jan','11–17 Jan','17–24 Jan','24 Jan–1 Feb','1–19 Feb','19–28 Feb','28 Feb–6 Mar','6–9 Mar','9–13 Mar']
+rn=['Hanoi','Phong Nha','Hue &amp; Hoi An','Da Lat','Saigon &amp; Mekong','Phnom Penh &amp; Angkor','Southern Laos','Chiang Mai','Slow Boat, Nong Khiaw','Dien Bien Phu, Sapa','Ha Giang','Hanoi, then Australia']
+rdays=[7,3,6,5,6,7,8,18,9,6,3,4]
 mh=[30,30,37,30,30,32,37,83,41,30,30,30]
 li=''
 for i in range(12):
@@ -373,9 +373,9 @@ vn_poly=vn_north+vn_coast+[(104.5,10.4)]+vb[::-1][1:-1]
 kh_poly=kb+[(102.5,12.2),(103.1,11.5),(103.6,10.6),(104.5,10.4)]+vb[::-1][1:7]
 la_poly=lb+[kb[2],kb[1]]+vb[8::-1]+ln[::-1][1:-1]
 th_poly=lb+kb[3:-1]+[(102.5,12.3),(102.5,12.2),(101.5,12.6),(100.9,13.4),(100.5,13.5),(100.1,13.1),(99.9,12.4),(99.4,11.0),(99.2,10.2),(99.35,9.2),(99.9,8.5),(100.1,7.9),(100.6,7.2),(100.1,6.45),(99.6,7.4),(99.0,7.95),(98.5,8.4),(98.3,9.2)]+mm
-route_order=['Hanoi','Ninh Binh','Hue','Hoi An','Da Lat','Saigon','Can Tho','Chau Doc','Phnom Penh','Siem Reap','Don Det','Pakse','Vientiane','Chiang Mai','Chiang Khong','Luang Prabang','Nong Khiaw','Dien Bien Phu','Sapa','Ha Giang','Hanoi']
-G={'Hanoi':(105.85,21.03),'Ninh Binh':(105.97,20.25),'Hue':(107.59,16.46),'Hoi An':(108.34,15.88),'Da Lat':(108.44,11.94),'Saigon':(106.70,10.78),'Can Tho':(105.78,10.04),'Chau Doc':(105.12,10.70),'Phnom Penh':(104.92,11.56),'Siem Reap':(103.86,13.36),'Don Det':(105.93,13.98),'Pakse':(105.78,15.12),'Vientiane':(102.6,17.97),'Chiang Mai':(98.99,18.79),'Chiang Khong':(100.4,20.27),'Luang Prabang':(102.14,19.89),'Nong Khiaw':(102.61,20.57),'Dien Bien Phu':(103.02,21.39),'Sapa':(103.84,22.34),'Ha Giang':(104.98,22.82)}
-CP={'Hanoi':3,'Ninh Binh':4,'Hue':5,'Hoi An':5,'Da Lat':6,'Saigon':7,'Can Tho':7,'Chau Doc':7,'Phnom Penh':8,'Siem Reap':8,'Don Det':9,'Pakse':9,'Vientiane':9,'Chiang Mai':10,'Chiang Khong':11,'Luang Prabang':11,'Nong Khiaw':11,'Dien Bien Phu':12,'Sapa':12,'Ha Giang':13}
+route_order=['Hanoi','Phong Nha','Hue','Hoi An','Da Lat','Saigon','Can Tho','Chau Doc','Phnom Penh','Siem Reap','Don Det','Pakse','Vientiane','Chiang Mai','Chiang Khong','Luang Prabang','Nong Khiaw','Dien Bien Phu','Sapa','Ha Giang','Hanoi']
+G={'Hanoi':(105.85,21.03),'Phong Nha':(106.31,17.61),'Hue':(107.59,16.46),'Hoi An':(108.34,15.88),'Da Lat':(108.44,11.94),'Saigon':(106.70,10.78),'Can Tho':(105.78,10.04),'Chau Doc':(105.12,10.70),'Phnom Penh':(104.92,11.56),'Siem Reap':(103.86,13.36),'Don Det':(105.93,13.98),'Pakse':(105.78,15.12),'Vientiane':(102.6,17.97),'Chiang Mai':(98.99,18.79),'Chiang Khong':(100.4,20.27),'Luang Prabang':(102.14,19.89),'Nong Khiaw':(102.61,20.57),'Dien Bien Phu':(103.02,21.39),'Sapa':(103.84,22.34),'Ha Giang':(104.98,22.82)}
+CP={'Hanoi':3,'Phong Nha':4,'Hue':5,'Hoi An':5,'Da Lat':6,'Saigon':7,'Can Tho':7,'Chau Doc':7,'Phnom Penh':8,'Siem Reap':8,'Don Det':9,'Pakse':9,'Vientiane':9,'Chiang Mai':10,'Chiang Khong':11,'Luang Prabang':11,'Nong Khiaw':11,'Dien Bien Phu':12,'Sapa':12,'Ha Giang':13}
 CP={k:v+1 for k,v in CP.items()}
 col={'vn':'#9a4b3c','kh':'#a07428','la':'#4d7a6e','th':'#58708a'}
 INK='#34302d'; BR='#6b5236'; RIV='#4f6f78'
@@ -583,7 +583,7 @@ for nm,lo,la,dx,dy,an in [] and [('Bangkok',100.5,13.75,-6,4,'end'),('Nha Trang'
     svg+='<g class="mk tw" data-x="%.1f" data-y="%.1f" transform="translate(%.1f %.1f)"><circle cx="0" cy="0" r="1.9" fill="#ecc58f" stroke="%s" stroke-width="1"/>'%(x,y,x,y,INK)+T(dx,dy,nm,7.8,BR,True,an,0,0,.95,True)+'</g>'
 svg+='</g>'
 SIGHTS=[('Temple of Literature',105.836,21.028,4,(-3,-4,'end')),('Hoa Lo Prison',105.846,21.022,4,(-3,6,'end')),('Hoan Kiem Lake',105.853,21.029,4,(3,-4,'start')),
-('Tam Coc',105.935,20.215,5,(3,3,'start')),('Hang Mua',105.929,20.226,5,(-3,-2,'end')),
+('Paradise Cave',106.21,17.53,5,(-3,3,'end')),('Phong Nha Cave',106.30,17.59,5,(3,3,'start')),
 ('Imperial Citadel',107.578,16.469,6,(3,-3,'start')),('Khai Dinh tomb',107.590,16.400,6,(3,5,'start')),('Hoi An Old Town',108.328,15.877,6,(3,5,'start')),('An Bang Beach',108.358,15.909,6,(3,-2,'start')),
 ('Datanla',108.449,11.905,7,(3,3,'start')),('Crazy House',108.430,11.935,7,(-3,-1,'end')),
 ('War Remnants Museum',106.692,10.779,8,(-3,-3,'end')),('Cho Lon',106.660,10.752,8,(-3,6,'end')),('Cu Chi tunnels',106.462,11.142,8,(-3,0,'end')),('Cai Rang market',105.747,10.005,8,(-3,6,'end')),('Ben Tre',106.375,10.241,8,(-3,3,'end')),
@@ -594,7 +594,7 @@ SIGHTS=[('Temple of Literature',105.836,21.028,4,(-3,-4,'end')),('Hoa Lo Prison'
 ('A1 Hill',103.016,21.386,13,(3,0,'start')),('Lao Chai to Ta Van',103.88,22.300,13,(3,5,'start')),('Fansipan',103.775,22.303,13,(-3,-2,'end')),
 ('Quan Ba',104.99,23.07,14,(-3,5,'end')),('Yen Minh',105.17,23.12,14,(-1,6,'middle')),('Dong Van',105.36,23.28,14,(3,-2,'start')),('Ma Pi Leng Pass',105.40,23.23,14,(3,5,'start')),('Lung Cu',105.32,23.36,14,(-3,-3,'end')),
 ('Singapore layover',103.82,1.35,15,(4,-4,'start'))]
-off={'Hanoi':(9,4,'start'),'Ninh Binh':(-9,5,'end'),'Hue':(-9,14,'end'),'Hoi An':(10,-4,'start'),'Da Lat':(-8,4,'end'),'Saigon':(9,5,'start'),'Can Tho':(2,15,'middle'),'Chau Doc':(9,-5,'start'),'Phnom Penh':(-8,4,'end'),'Siem Reap':(-8,4,'end'),'Don Det':(9,-6,'start'),'Pakse':(-8,3,'end'),'Vientiane':(8,5,'start'),'Chiang Mai':(-4,17,'start'),'Chiang Khong':(0,0,'end'),'Luang Prabang':(8,16,'start'),'Nong Khiaw':(-9,4,'end'),'Dien Bien Phu':(-8,-3,'end'),'Sapa':(-8,-5,'end'),'Ha Giang':(0,-10,'middle')}
+off={'Hanoi':(9,4,'start'),'Phong Nha':(-9,5,'end'),'Hue':(-9,14,'end'),'Hoi An':(10,-4,'start'),'Da Lat':(-8,4,'end'),'Saigon':(9,5,'start'),'Can Tho':(2,15,'middle'),'Chau Doc':(9,-5,'start'),'Phnom Penh':(-8,4,'end'),'Siem Reap':(-8,4,'end'),'Don Det':(9,-6,'start'),'Pakse':(-8,3,'end'),'Vientiane':(8,5,'start'),'Chiang Mai':(-4,17,'start'),'Chiang Khong':(0,0,'end'),'Luang Prabang':(8,16,'start'),'Nong Khiaw':(-9,4,'end'),'Dien Bien Phu':(-8,-3,'end'),'Sapa':(-8,-5,'end'),'Ha Giang':(0,-10,'middle')}
 big=('Hanoi','Hue','Da Lat','Saigon','Phnom Penh','Siem Reap','Pakse','Chiang Mai','Luang Prabang','Sapa','Ha Giang')
 for n,(lo,la) in G.items():
     if n in ('Can Tho','Chau Doc','Vientiane','Chiang Khong','Dien Bien Phu'): continue
@@ -612,7 +612,7 @@ for n,(lo,la) in G.items():
     svg+='<a href="#p%d" class="mk pn" data-n="%s" data-d="%s" data-t="%s" data-x="%.1f" data-y="%.1f" transform="translate(%.1f %.1f)"><circle cx="0" cy="0" r="7" fill="#000" fill-opacity="0" stroke="none"/><circle cx="0" cy="0" r="%s" fill="%s" stroke="%s" stroke-width="1.3"/><text class="hd %s" x="%.1f" y="%.1f" font-size="%s" text-anchor="%s" fill="%s" stroke="#ecc58f" stroke-width="3.2" stroke-opacity=".9" paint-order="stroke" %s>%s</text></a>'%(PN(CP[n]-4),n,_dd,'|'.join(x_.replace('"','') for x_ in _top[:3]),x,y,x,y,'4.6' if bg else '3.4',INK if bg else '#ecc58f',INK,'cl' if bg else 'cs',dx,dy,'13.5' if bg else '10.5',an,INK,'' if bg else 'font-style="italic"',lab)
 # sights layer (positions approximate; shown when zoomed in)
 svg+='<g class="L-sight">'
-SQ={'A1 Hill':'A1 Hill Dien Bien Phu','Hang Mua':'Hang Mua Ninh Binh','Crazy House':'Crazy House Da Lat','Datanla':'Datanla Falls Da Lat','Pha Daeng':'Pha Daeng peak Nong Khiaw','Muang Ngoi':'Muang Ngoi Neua','Royal Palace':'Royal Palace Phnom Penh','Cho Lon':'Cho Lon Saigon','Old city, Chiang Mai':'Chiang Mai old city','Singapore layover':'Singapore layover things to do','Imperial Citadel':'Hue Imperial Citadel','Khai Dinh tomb':'Khai Dinh tomb Hue','Lao Chai to Ta Van':'Lao Chai to Ta Van trek Sapa','Quan Ba':'Quan Ba Ha Giang','Yen Minh':'Yen Minh Ha Giang','Dong Van':'Dong Van Ha Giang','Lung Cu':'Lung Cu flag tower'}
+SQ={'A1 Hill':'A1 Hill Dien Bien Phu','Paradise Cave':'Paradise Cave Phong Nha','Phong Nha Cave':'Phong Nha Cave boat tour','Crazy House':'Crazy House Da Lat','Datanla':'Datanla Falls Da Lat','Pha Daeng':'Pha Daeng peak Nong Khiaw','Muang Ngoi':'Muang Ngoi Neua','Royal Palace':'Royal Palace Phnom Penh','Cho Lon':'Cho Lon Saigon','Old city, Chiang Mai':'Chiang Mai old city','Singapore layover':'Singapore layover things to do','Imperial Citadel':'Hue Imperial Citadel','Khai Dinh tomb':'Khai Dinh tomb Hue','Lao Chai to Ta Van':'Lao Chai to Ta Van trek Sapa','Quan Ba':'Quan Ba Ha Giang','Yen Minh':'Yen Minh Ha Giang','Dong Van':'Dong Van Ha Giang','Lung Cu':'Lung Cu flag tower'}
 for nm,lo,la,pg_,(dx,dy,an) in SIGHTS:
     x,y=P(lo,la)
     svg+='<a href="%s" target="_blank" rel="noopener" class="mk sg" data-x="%.1f" data-y="%.1f" transform="translate(%.1f %.1f)"><g transform="scale(2.4)"><circle cx="0" cy="0" r="1.2" fill="#ecc58f" stroke="%s" stroke-width=".8"/><text class="hd sl" x="%.1f" y="%.1f" font-size="3.8" font-style="italic" text-anchor="%s" fill="%s" stroke="#ecc58f" stroke-width="1.4" stroke-opacity=".85" paint-order="stroke">%s</text></g></a>'%(gq(SQ.get(nm,nm)),x,y,x,y,INK,dx,dy,an,INK,nm)

@@ -190,6 +190,72 @@ def hangmua():
     return s
 add('hangmua', 'Hang Mua ridge and stairway', hangmua())
 
+# ---------- Phong Nha ----------
+def _roofy(x):
+    best = 60
+    for (x0, y0, cx, cy, x1, y1) in ((3, 60, 3, 14, 50, 9), (50, 9, 97, 14, 97, 60)):
+        for k in range(0, 101):
+            t = k / 100.; X = (1-t)**2*x0 + 2*t*(1-t)*cx + t*t*x1; Y = (1-t)**2*y0 + 2*t*(1-t)*cy + t*t*y1
+            if abs(X - x) < 1.2: best = min(best, Y)
+    return best
+
+def paradise():
+    s = O('M3 98V60Q3 14 50 9Q97 14 97 60V98', 1.2)
+    s += rocks([(8, 44), (10, 64), (14, 82), (91, 44), (88, 64), (84, 82), (22, 28), (78, 28)], 24, 4)
+    # stalactites hang from the roof, each rooted on the arch
+    for x, l in ((13, 16), (20, 24), (28, 18), (36, 26), (43, 14), (58, 14), (65, 28), (72, 18), (80, 24), (87, 14)):
+        y0 = _roofy(x)
+        s += O('M%.1f %.1fQ%.1f %.1f %.1f %.1fQ%.1f %.1f %.1f %.1f' % (x - 3, y0 - .5, x - 1.2, y0 + l * .55, x, y0 + l, x + 1.2, y0 + l * .55, x + 3, y0 - .5), .9)
+        s += T('M%.1f %.1fL%.1f %.1f' % (x - .6, y0 + 3, x - .3, y0 + l - 4), .35)
+    # the great column, pinched at the waist where drip met mound
+    s += O('M45 10Q49 32 48.5 54Q47 78 42 98', 1.1) + O('M55 10Q51 32 51.5 54Q53 78 58 98', 1.1)
+    s += T('M47 18Q50 34 50 50M50 60Q50 78 48 92', .4)
+    # stalagmites, rounded like candles
+    for x, h_ in ((22, 20), (31, 12), (71, 14), (80, 22)):
+        s += O('M%d 98Q%d %d %d %dQ%d %d %d 98' % (x - 6, x - 4, 98 - h_ * .7, x, 98 - h_, x + 4, 98 - h_ * .7, x + 6), .9)
+    # boardwalk with rail, and a walker for scale
+    s += O('M5 94H95', 1.0) + T('M5 90H95M12 94V90M24 94V90M36 94V90M64 94V90M76 94V90M88 94V90', .5)
+    s += C(38, 79, 1.7, .8) + O('M38 81V88M34.5 83.5L41.5 83.5M38 88L36 93M38 88L40 93', .8)
+    return s
+add('paradise', 'Paradise Cave, stalactites and boardwalk', paradise())
+
+def caveboat():
+    s = O('M0 66V30Q4 10 20 8Q32 8 37 28L45 35L56 33L63 22Q69 6 84 6Q98 8 100 24V66', 1.2)
+    s += rocks([(6, 30), (10, 48), (18, 22), (86, 22), (92, 44), (76, 38), (28, 30), (70, 28)], 30, 4.5)
+    s += T('M8 22Q14 38 10 56M17 14Q23 30 20 46M84 12Q90 28 88 46M74 18Q80 32 77 44', .45)
+    s += clump(18, 10, 9, 3.4, 7, .8) + clump(84, 7, 8, 3, 7, .8) + clump(50, 34, 6, 2.4, 6, .7)
+    # the cave mouth, an uneven opening with teeth along the lip
+    s += O('M24 80Q22 62 30 54Q38 46 47 49Q57 44 65 53Q74 61 72 80', 1.1)
+    for x in (34, 41, 55, 62):
+        s += O('M%d %dl2 7l2 -7' % (x - 2, 50 + (4 if x in (34, 62) else 1)), .8)
+    s += T('M30 74Q30 62 36 58M66 74Q66 62 60 58', .4)
+    # long-tail boat: low hull, canopy, a seated figure and the tail shaft
+    s += O('M28 87Q50 91 74 84L70 79H33Z', 1.0) + T('M34 83H69', .4)
+    s += O('M42 79Q50 66 60 79', .9) + T('M46 79Q51 70 56 79', .4) + C(51, 75, 1.6, .8)
+    s += O('M74 84L94 90', 1.0) + O('M94 90l3 1', .8) + T('M95 87l3 -2M95 94l3 2', .5)
+    s += ripples(0, 100, 90, 100, 4) + T('M6 85q4 -2 8 0M84 80q4 -2 8 0', .4)
+    s += T('M10 4q4 -4 8 0q4 -4 8 0M62 2q4 -4 8 0q4 -4 8 0', .5)
+    return s
+add('caveboat', 'Boat into Phong Nha Cave, Son River', caveboat())
+
+def hcmroad():
+    s = O('M0 46L12 16Q18 6 24 18L38 46', 1.15) + O('M58 42L74 10Q84 -2 92 14L100 36', 1.15)
+    s += rocks([(10, 34), (18, 30), (28, 38), (66, 30), (82, 26), (92, 32)], 22, 4)
+    s += T('M14 20Q18 30 16 40M22 22Q26 32 24 42M76 14Q80 24 78 34M86 16Q90 24 88 32', .45)
+    s += clump(8, 47, 9, 3.6, 7, .8) + clump(94, 40, 7, 3.2, 7, .8)
+    # the road, winding up and away
+    s += O('M20 99Q62 88 46 72Q30 60 56 50Q70 44 62 38', 1.1) + O('M74 99Q96 88 72 74Q58 64 72 54Q80 48 70 40', 1.1)
+    s += T('M47 98Q74 88 59 74Q46 62 64 53Q73 48 66 40', .5, .8)
+    s += clump(12, 68, 11, 4.6, 8, .9) + clump(90, 66, 8, 3.6, 7, .8) + clump(14, 88, 9, 3.6, 7, .8)
+    # a scooter with its rider on the bend
+    s += C(38, 86, 3, .9) + C(53, 86, 3, .9)
+    s += O('M38 86L40 79Q42 77 46 78L50 78Q53 78 53 86', .9) + O('M41 78L47 72H51L50 78', .9) + O('M50 74L54 73M54 73L55 79', .9)
+    s += C(47, 64.5, 2.1, .9) + O('M47 67Q46 72 47 75', .9) + T('M47 69L53 73', .6)
+    s += T('M8 14q4 -4 8 0q4 -4 8 0M44 8q4 -4 8 0q4 -4 8 0', .5)
+    return s
+add('hcmroad', 'Ho Chi Minh Road through the karst', hcmroad())
+
+
 # ---------- Hue / Hoi An ----------
 def pagoda():
     s = O('M26 94H74', 1.1) + O('M22 98H78', 1.0) + bricks(26, 94.2, 74, 98, 1.8, 5, .3)

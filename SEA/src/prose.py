@@ -14,7 +14,7 @@ CH = {
  sub='a lake city, and a thousand-year-old quarter of trades',
  you='Hanoi, home to about eight million people, is arranged around a lake; in the Old Quarter each street was once named for the trade sold in it.',
  story='Thăng Long, the Ascending Dragon, became a capital in 1010 and has seldom been without the burden since. At its centre lies Hoàn Kiếm Lake, where, by legend, a golden turtle rose to reclaim the sword with which Lê Lợi drove out the Ming in 1428. Round it the Old Quarter keeps its medieval guild plan, a lane for silver, a lane for silk, a lane for tin, now given over to motorbikes, pavement kitchens and knee-high stools. Egg coffee dates from the 1940s, when milk ran short. The city is loud and cheap, and at dusk unexpectedly beautiful.',
- intro='Hanoi is the one place on this leg passed through twice; this is the first visit, 21 to 27 December. The Old Quarter alone fills a day or two.',
+ intro='Hanoi is the one place on this leg passed through twice; this is the first visit, 21 to 28 December. The Old Quarter alone fills a day or two.',
  items={
   'Old Quarter and Hoan Kiem Lake': ('trade streets around the lake',
      'Hundreds of interlocking alleys, one trade to a street, with the lake as the still centre. It rewards walking without a plan.',
@@ -40,27 +40,11 @@ CH = {
  }),
 
 1: dict(
- sub='limestone towers above flooded rice, and caves reached by rowing boat',
- you='Ninh Binh (around 160,000 people) was Vietnam’s capital for a few decades around the year 1000; to the south the land is drowned karst, all rice paddy and rock spire.',
- story='Hoa Lư was the capital of Vietnam from 968 to 1010, before the court moved north to what is now Hanoi. Round it the plain is flooded paddy, and limestone towers rise straight out of the water; some are hollowed into caves that the boats slip through, the rowers often steering with their feet. Trang An and Tam Cốc are the finest stretches. The stairway at Hang Múa, about 500 steps, ends above the whole river maze. Kong: Skull Island (2017) was filmed here. After the capital it is green and quiet.',
- intro='Two nights cover it. Trang An and the viewpoint justify the stop; the rest is a bonus.',
- items={
-  'Trang An boat ride': (None,
-     'A local rows you in a small boat through low caves beneath the karst. Of the two boat rides it is the calmer and better organised, which is why it comes before Tam Coc.',
-     'About £7–9; setting off around 07:00 brings the quiet. Three routes to choose from.'),
-  'Hang Mua viewpoint': ('about 500 steps up, over the whole valley',
-     'The province’s great view: the river winding through paddies below, with peaks on every side. The steps are steep, uneven and unshaded.',
-     'About £3, open 06:00–19:00. Best at opening: by 16:00 it can be crowded enough to feel unsafe. Shoes with grip help.'),
-  'Hoa Lu': (None,
-     'Temples to the Dinh and Le emperors stand in a valley ringed by cliffs. This is the history that ties Ninh Binh to Hanoi, which became the capital when the court left here.', None),
-  'Tam Coc boat ride': (None,
-     'The same kind of ride as Trang An, so one will do. It runs between rice fields and through three low caves; vendors selling snacks from other boats can be persistent.',
-     'Ticket about £3.50 plus about £4.50 for the boat. Heads down at the cave mouths.'),
-  'Cycle the Tam Coc lanes': (None,
-     'Distances are short, so a second day can go on a bicycle, among the paddies, Bich Dong Pagoda and the villages.', None),
-  'Bai Dinh Pagoda': (None,
-     'Very large and very new, and of the same kind as the temples met on every other leg.', None),
- },
+ sub='a jungle national park of vast caves and karst',
+ you='Phong Nha is a one-street village on the Son River at the edge of a UNESCO national park, where limestone about 400 million years old hides some of the largest caves on earth.',
+ story='Phong Nha–Kẻ Bàng is a national park of more than 850 square kilometres in Quảng Bình, built on limestone about 400 million years old, the oldest major karst in Asia, and inscribed by UNESCO in 2003. Under the jungle lies a maze of caves: Paradise Cave runs about 31 km, and the largest chamber of Sơn Đoòng is over 5 km long and 200 m high. The village of Sơn Trạch has a single road along the river, and boats still push into Phong Nha Cave. The Hồ Chí Minh Trail ran past it, and in November 1972 a bomb sealed Eight Ladies’ Cave on Route 20 with eight young volunteers inside, a memorial the road now passes.',
+ intro='',
+ items={},
  tl={}),
 
 2: dict(

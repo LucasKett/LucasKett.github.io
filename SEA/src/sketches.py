@@ -207,7 +207,7 @@ add('plane','Aeroplane',
 
 import plates as _PL
 for _k,_v in _PL.SK.items(): SK[_k]=_v
-BY=[('turtle','eggcoffee','litgate'),('karst','hangmua'),('pagoda','lantern','bridge'),('pine','crazy'),('moto','fruitboat','coconut'),('angkor','bayon','lotus'),('hammock','coffee','waterfall'),('gloves','orchid','khaosoi'),('slowboat','namou'),('terraces','hmong','fansipan'),('switch','buckwheat'),('jacket','plane')]
+BY=[('turtle','eggcoffee','litgate'),('paradise','caveboat','hcmroad'),('pagoda','lantern','bridge'),('pine','crazy'),('moto','fruitboat','coconut'),('angkor','bayon','lotus'),('hammock','coffee','waterfall'),('gloves','orchid','khaosoi'),('slowboat','namou'),('terraces','hmong','fansipan'),('switch','buckwheat'),('jacket','plane')]
 import os,base64
 REAL={'lotus':'lotus.webp','orchid':'orchid_src.png'}
 SK['orchid']=('Moth orchid, Phalaenopsis amabilis','')
