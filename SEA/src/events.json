@@ -2,19 +2,27 @@
   "events": [
     {
       "date": "2026-12-31",
-      "stop": "Hoi An",
-      "name": "New Year's Eve countdown on Song Hoai Square",
-      "search": "Hội An countdown 2027 Quảng trường Sông Hoài",
-      "text": "Free open-air night on Song Hoai Square by the old town river: music and dance from 19:30, then the main New Year show from 22:00 to 00:30 with the countdown and fireworks. The lantern lanes around it fill with locals for the night.",
-      "map": "Quảng trường Sông Hoài Hội An"
+      "stop": "Hue",
+      "name": "Hue Countdown 2027 on the Culture and Sports Square",
+      "search": "Huế Countdown 2027 Quảng trường Văn hóa Thể thao",
+      "text": "The city's open-air New Year's Eve party, 20:30 to 00:30: Vietnamese pop acts MONO, Kay Tran, Orange, Only C and Lou Hoang with a live band, the midnight countdown, then DJ sets to close. Where half of Hue spends the night, so it is the place to see in 2027.",
+      "map": "Quảng trường Văn hóa Thể thao Huế"
     },
     {
       "date": "2027-01-01",
-      "stop": "Hoi An",
-      "name": "New Year's Day street arts by the Japanese Bridge",
-      "search": "Hội An giao lưu nghệ thuật đường phố Chùa Cầu 1/1/2027",
-      "text": "Free street arts exchange at the Japanese Bridge from 19:00 on New Year's Day, in the old town. A good low-key follow-on from the night before.",
-      "map": "Chùa Cầu Hội An"
+      "stop": "Hue",
+      "name": "Quang Trung street parade with martial arts and lion dance",
+      "search": "Huế diễu hành Quang Trung núi Bân 1/1/2027",
+      "text": "From 07:00, over 350 people march in Tay Son costume with prop cannons from the Hue foreign languages university along Nguyen Khoa Chiem to the Quang Trung statue by Ban hill, stopping for martial-arts and lion-dance displays. Folk games and a coronation re-enactment at the statue through 3 January.",
+      "map": "Tượng đài Hoàng đế Quang Trung Huế"
+    },
+    {
+      "date": "2027-01-01",
+      "stop": "Hue",
+      "name": "Nguyen-dynasty New Year calendar ceremony at Ngo Mon gate",
+      "search": "Huế lễ Ban sóc Ngọ Môn 1/1/2027 Festival Huế 2027",
+      "text": "Re-enactment of the royal Ban soc ritual, where the court handed out the new year's calendar, staged at the Ngo Mon gate of the Imperial City on New Year's Day to open the Festival Hue 2027 spring season.",
+      "map": "Ngọ Môn Đại Nội Huế"
     },
     {
       "date": "2027-01-16",
